@@ -1671,16 +1671,23 @@ public final class HealthGameTests {
             level.setBlockAndUpdate(tree ? at.south() : at.below(), host.defaultBlockState());
             check(state.canSurvive(level, at), id + " does not like " + host);
             if (tree) {
+                var hanging = net.minecraft.world.level.block.state.properties.BlockStateProperties.HANGING;
+                check(!state.setValue(hanging, true).canSurvive(level, at), id + " hangs from nothing");
                 for (int up = 1; up < 4; up++) level.setBlock(at.south().above(up), host.defaultBlockState(), 2);
+                for (int x = -1; x < 2; x++) level.setBlock(at.offset(x, 3, -1), Blocks.OAK_LEAVES.defaultBlockState().setValue(net.minecraft.world.level.block.LeavesBlock.PERSISTENT, true), 2);
                 var configured = level.registryAccess().registryOrThrow(Registries.CONFIGURED_FEATURE).get(id);
-                check(configured.place(level, level.getChunkSource().getGenerator(), RandomSource.create(1), at), id + " finds no trunk");
-                int hung = 0;
-                for (BlockPos each : BlockPos.betweenClosed(at.offset(-1, 0, 0), at.offset(1, 3, 2))) if (level.getBlockState(each).is(plant.get())) {
-                    hung++;
+                boolean placed = false; // It tries places at random, and here is far less of a tree than in a forest.
+                for (int seed = 0; seed < 4; seed++) placed |= configured.place(level, level.getChunkSource().getGenerator(), RandomSource.create(seed), at);
+                check(placed, id + " finds no trunk");
+                int hung = 0, below = 0;
+                for (BlockPos each : BlockPos.betweenClosed(at.offset(-1, 0, -1), at.offset(1, 3, 2))) if (level.getBlockState(each).is(plant.get())) {
+                    if (level.getBlockState(each).getValue(hanging)) below++;
+                    else hung++;
                     level.setBlock(each, Blocks.AIR.defaultBlockState(), 2);
                 }
                 for (int up = 1; up < 4; up++) level.setBlock(at.south().above(up), Blocks.AIR.defaultBlockState(), 2);
-                check(hung > 0, id + " hangs somewhere else");
+                for (int x = -1; x < 2; x++) level.setBlock(at.offset(x, 3, -1), Blocks.AIR.defaultBlockState(), 2);
+                check(hung > 0 && below > 0, id + " grows " + hung + " times beside the bark and hangs " + below + " times");
             }
             level.setBlockAndUpdate(at, state);
             var drops = net.minecraft.world.level.block.Block.getDrops(state, level, at, null);
@@ -1876,6 +1883,45 @@ public final class HealthGameTests {
             if (more.wave > before) waves++;
         }
         check(waves >= 1, "More on the way brings nothing");
+        helper.succeed();
+    }
+
+    /** Fear on a journey takes strength, brings crises even on the way, and leaves with the last of the drug. */
+    @GameTest(template = EMPTY)
+    public static void journeysCanBringPanic(GameTestHelper helper) {
+        int scared = 0;
+        for (int seed = 0; seed < 300; seed++) {
+            HealthState s = new HealthState();
+            s.travel(Journey.PSILOCYBIN, RandomSource.create(seed));
+            for (int i = 0; i < 3600 && s.travelling(); i++) Physiology.step(s, REST, null);
+            if (s.panicking) scared++;
+        }
+        check(scared > 60 && scared < 180, "Panic on " + scared + " of 300 journeys");
+
+        HealthState calm = new HealthState(), s = new HealthState();
+        for (HealthState each : List.of(calm, s)) {
+            each.travel(Journey.PSILOCYBIN, RandomSource.create(1));
+            each.panicking = each == s;
+        }
+        check(calm.armFunction(true) > 0.8F && s.armFunction(true) < 0.6F && s.legFunction() < 0.6F, "Strength on a journey: " + calm.armFunction(true) + ", in panic " + s.armFunction(true));
+        RandomSource random = RandomSource.create(3);
+        boolean attack = false;
+        for (int i = 0; i < 480 && !attack; i++) {
+            Physiology.step(s, REST, random);
+            attack = s.episode == Episode.PANIC && s.travelling();
+        }
+        check(attack, "No panic attack in four minutes");
+        HealthState again = new HealthState();
+        again.load(s.save());
+        check(again.panicking && again.dread() == s.dread(), "A save takes the fear away");
+        again.addDrug(Drug.DIAZEPAM, 60);
+        for (int i = 0; i < 60; i++) Physiology.step(again, REST, null);
+        check(again.dread() < 0.3F, "Diazepam leaves " + again.dread() + " of the fear");
+        for (int i = 0; i < 20000 && s.panicking; i++) {
+            check(s.travelling() || s.drug(Drug.PSYCHEDELIC) > 0.4F, "Panic outlives the drug");
+            Physiology.step(s, REST, null);
+        }
+        check(!s.panicking && s.armFunction(true) > 0.95F, "Panic never ends, strength " + s.armFunction(true));
         helper.succeed();
     }
 

@@ -1,10 +1,11 @@
 {
-  "type": "catastrophic:on_trunk",
+  "type": "catastrophic:on_trees",
   "config": {
     "state": {
       "Name": "catastrophic:wild_caapi",
       "Properties": {
-        "facing": "north"
+        "facing": "north",
+        "hanging": "false"
       }
     }
   }

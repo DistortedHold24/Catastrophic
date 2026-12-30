@@ -114,62 +114,143 @@ def drops():
     return image
 
 
-ORB = 14
-# How the orb glows from 28 to 42 degrees: dark, middle, bright.
-WARMTH = [
-    ((18, 34, 92), (54, 104, 206), (186, 232, 255)), ((20, 44, 104), (62, 124, 214), (180, 230, 255)), ((22, 58, 116), (66, 146, 216), (176, 232, 250)),
-    ((20, 72, 116), (62, 162, 204), (178, 238, 240)), ((18, 84, 104), (60, 172, 176), (190, 242, 224)), ((20, 88, 74), (74, 176, 134), (208, 244, 204)),
-    ((28, 90, 60), (98, 180, 106), (224, 246, 190)), ((74, 88, 32), (168, 186, 72), (246, 244, 172)), ((118, 78, 22), (222, 170, 52), (255, 236, 150)),
-    ((132, 58, 18), (234, 134, 40), (255, 218, 122)), ((136, 38, 16), (232, 94, 34), (255, 192, 98)), ((130, 22, 18), (220, 58, 32), (255, 160, 80)),
-    ((116, 10, 20), (204, 32, 30), (255, 132, 74))]
+ORB, ORB_HIGH = 19, 23
+MIDDLE = (9, 13)  # Of the ball. The room above it is for flames.
 ORB_FRAMES = 6
-# Ice that grows in from the rim, the first letters first.
-FROST = [(3, 2), (10, 11), (2, 9), (11, 4), (4, 3), (9, 10), (3, 8), (10, 5), (6, 1), (7, 12), (5, 4), (8, 9), (4, 9), (9, 4), (6, 2), (7, 11), (1, 6), (12, 7), (4, 8), (9, 5)]
+ORB_STEPS = 13
+BALL = 7.6  # Its radius with the outline. The rest of the picture is for flames and ice.
+# The ball from freezing to burning: edge, shade, body, light, core. Grey is a body that needs nothing.
+GLASS = {
+    0: ((44, 112, 158), (88, 172, 208), (140, 214, 234), (206, 244, 252), (240, 254, 255)),
+    3: ((62, 116, 142), (102, 162, 180), (142, 198, 210), (188, 226, 234), (120, 220, 246)),
+    6: ((74, 74, 80), (108, 108, 114), (142, 142, 148), (182, 182, 188), (158, 158, 164)),
+    9: ((128, 66, 40), (178, 108, 56), (216, 152, 84), (242, 198, 130), (252, 178, 48)),
+    12: ((130, 30, 14), (200, 66, 22), (242, 118, 34), (255, 184, 72), (255, 228, 120))}
+# From the skin of a flame to its heart.
+FLAME = ((150, 24, 8), (222, 66, 12), (250, 132, 20), (255, 196, 48), (255, 240, 150))
+ICE = ((40, 116, 190), (92, 188, 236), (170, 232, 252), (246, 254, 255))
+# One arm of the crystal: how far out, how far to its side, how bright.
+ARM = [(0, 0, 3), (1, 0, 3), (2, 0, 3), (3, 0, 2), (4, 0, 3), (5, 0, 2), (6, 0, 2), (7, 0, 1), (8, 0, 1), (4, 1, 2), (5, 2, 1), (6, 1, 1), (7, 2, 0)]
+
+
+def glass(warmth):
+    low = min(warmth // 3 * 3, 9)
+    share = (warmth - low) / 3
+    return [tuple(round(a + (b - a) * share) for a, b in zip(one, other)) for one, other in zip(GLASS[low], GLASS[low + 3])]
+
+
+def outlined(cells):
+    """Pixels with a black line around them, like every sign beside the hearts."""
+    image = Image.new("RGBA", (ORB, ORB_HIGH))
+    for x, y in cells:
+        for dx, dy in ((0, 0), (1, 0), (-1, 0), (0, 1), (0, -1)):
+            if 0 <= x + dx < ORB and 0 <= y + dy < ORB_HIGH:
+                image.putpixel((x + dx, y + dy), (0, 0, 0, 255))
+    for at, color in cells.items():
+        image.putpixel(at, (*color, 255))
+    return image
+
+
+def ball(warmth, turn):
+    cells, (cx, cy) = {}, MIDDLE
+    edge, shade, body, light, core = glass(warmth)
+    far = abs(warmth - 6) / 6
+    for y in range(ORB_HIGH):
+        for x in range(ORB):
+            dx, dy = x - cx, y - cy
+            r = math.hypot(dx, dy)
+            if r > BALL - 1:
+                continue
+            lit = (-dx * 0.5 - dy) / 6  # Light from above, a little from the left.
+            color = edge if r > 5.6 and lit < 0.35 or lit < -0.85 else shade if r > 5.6 or lit < -0.35 else light if lit > 0.62 else body
+            # What glows inside swells and shrinks, and the further from normal the more there is of it.
+            glow = r + 0.5 * math.sin(turn) + 0.4 * math.sin(2 * math.atan2(dy, dx) + turn)
+            if glow < 1.2 + 2.4 * far:
+                color = core
+            elif glow < 2.6 + 2.4 * far and color == body:
+                color = light
+            cells[x, y] = color
+    for x, y in ((-4, -4), (-3, -4), (-4, -3), (-3, -3), (-2, -5)):
+        cells[cx + x, cy + y] = (255, 255, 255) if x + y == -8 else tuple((a + 255 * 2) // 3 for a in light)
+    return cells
+
+
+def flames(turn, size, bright=0):
+    """Tongues from the ground up, size 1 fills the picture. They sway once in a round."""
+    inside, c, floor = set(), MIDDLE[0], ORB_HIGH - 4
+    for at, tall, wide, lean, phase in ((0, 17, 4.6, 1.5, 0), (-3.7, 12, 3.6, -2, 2.1), (3.8, 13, 3.5, 1.8, 4.0), (-1.8, 14.5, 3, -2.2, 5.2), (2.4, 10, 3.4, 1.8, 1.1)):
+        tall = (tall + 1.3 * math.sin(turn + phase)) * size
+        for y in range(1, floor + 1):
+            up = (floor + 0.5 - y) / tall
+            if up >= 1:
+                continue
+            middle = c + at + lean * up * up + 0.9 * up * math.sin(turn + phase - 4 * up)
+            half = wide * (1 - up) ** 0.75
+            inside.update((x, y) for x in range(1, ORB - 1) if abs(x - middle) <= half and abs(x - c) <= 7.9 - 1.6 * max(0, y - floor + 2))
+    depth, rest = {}, set(inside)
+    for level in range(8):
+        skin = {(x, y) for x, y in rest if level == 7 or not {(x + 1, y), (x - 1, y), (x, y - 1)} <= rest}
+        depth.update((at, level) for at in skin)
+        rest -= skin
+    return {(x, y): FLAME[min(4, (level + 1 + bright + (y > floor - 3)) // 2)] for (x, y), level in depth.items()}
+
+
+def crystal(turn, size):
+    """Four arms and four shorter ones between them. Light runs outward along them."""
+    cells, (cx, cy) = {}, MIDDLE
+    for out, side, tone in ARM:
+        if out > size:
+            continue
+        tone = min(3, tone + (math.cos(turn - out * 0.8) > 0.6))
+        for a, b in ((out, side), (out, -side)):
+            for x, y in ((a, b), (-a, b), (b, a), (b, -a)):
+                cells[cx + x, cy + y] = ICE[tone]
+    for out in range(1, min(6, size - 1)):
+        for x, y in ((out, out), (-out, out), (out, -out), (-out, -out)):
+            cells[cx + x, cy + y] = ICE[(2, 2, 1, 2, 0, 0)[out] if math.cos(turn - out * 1.1) < 0.6 else 3]
+    return cells
 
 
 def orb(warmth, moment):
-    """A glass ball in a brass ring. What moves in it is cold and slow, or hot and rises."""
-    image = Image.new("RGBA", (ORB, ORB))
-    dark, middle, bright = WARMTH[warmth]
-    c = (ORB - 1) / 2
+    """A ball of glass that is grey when all is well. Cold freezes it into a crystal, heat sets it on fire."""
     turn = moment / ORB_FRAMES * math.tau
-    heat = max(0, warmth - 7) / 5
-    cold = max(0, 5 - warmth) / 5
-    for y in range(ORB):
-        for x in range(ORB):
-            dx, dy = x - c, y - c
-            r = math.hypot(dx, dy)
-            if r > 7:
-                continue
-            if r > 6:  # The outline.
-                image.putpixel((x, y), (26, 18, 12, 255))
-                continue
-            if r > 4.95:  # The ring, lit from the upper left.
-                lit = (-dx - dy) / 8
-                tone = (250, 222, 140) if lit > 0.75 else (206, 160, 74) if lit > 0 else (150, 104, 42) if lit > -0.75 else (98, 62, 26)
-                image.putpixel((x, y), (*tone, 255))
-                continue
-            swirl = math.sin(dx * 0.9 + math.sin(dy * 0.8 + turn) * 1.4 + (dy * 0.5 * heat)) + 0.7 * math.sin(dy * 1.1 - turn + dx * 0.4)
-            light = 0.5 + 0.22 * swirl - 0.1 * (dx + dy) / 5 - (r / 4.95) ** 3 * 0.3
-            if heat:  # Tongues of fire from below.
-                tongue = 1.6 + 2.6 * heat + 1.5 * math.sin(dx * 1.7 + turn) + 0.8 * math.sin(dx * 2.9 - 2 * turn)
-                light += 0.55 * heat if c + 4.5 - y < tongue else -0.12 * heat
-            step = max(0, min(4, int(light * 5)))
-            tones = (dark, tuple((a + b) // 2 for a, b in zip(dark, middle)), middle, tuple((a + b) // 2 for a, b in zip(middle, bright)), bright)
-            image.putpixel((x, y), (*tones[step], 255))
-    for x, y in FROST[:round(cold * len(FROST))]:
-        image.putpixel((x, y), (232, 248, 255, 255) if math.hypot(x - c, y - c) < 4.95 else (196, 226, 244, 255))
-    for x, y, a in ((4, 4, 235), (5, 3, 200), (4, 5, 130), (9, 10, 70)):  # Glass.
-        base = image.getpixel((x, y))
-        image.putpixel((x, y), tuple(int(b + (255 - b) * a / 255) for b in base[:3]) + (255,))
+    if warmth == 0:
+        return outlined(crystal(turn, 8))
+    if warmth == 12:
+        return outlined(flames(turn, 1.05))
+    image = outlined(ball(warmth, turn))
+    if warmth >= 10:  # Fire behind the glass and around it.
+        fire = outlined({at: color for at, color in flames(turn, 1.05 if warmth == 10 else 1.15, 2).items() if warmth == 11 or at[1] < MIDDLE[1]})
+        fire.alpha_composite(image)
+        image = fire
+        if warmth == 11:
+            front = {(x, y): color for (x, y), color in flames(turn + 2, 0.55).items() if y > 12}
+            for at, color in front.items():
+                image.putpixel(at, (*color, 255))
+    if warmth <= 2:  # Ice on the rim, then needles out of it.
+        cx, cy = MIDDLE
+        needles = {}
+        for i in range(8 if warmth == 1 else 0):
+            a = i / 8 * math.tau
+            for step in range(5, 9 if i % 2 == 0 else 8):
+                needles[round(cx + math.cos(a) * step), round(cy + math.sin(a) * step)] = ICE[3 if (step + moment) % 6 == 0 else 2]
+        spikes = outlined(needles)
+        spikes.alpha_composite(image)
+        image = spikes
+        rim = {(x, y): r for x in range(ORB) for y in range(ORB_HIGH) for r in [math.hypot(x - cx, y - cy)] if 5.2 < r <= BALL - 1}
+        for (x, y), r in rim.items():
+            if r > 5.9 or (x * 5 + y * 3) % 4 < 3 - warmth:
+                image.putpixel((x, y), (*ICE[3 if (x * 3 + y * 5 + moment) % 6 == 0 else 2 if y < cy + 2 else 1], 255))
+        for at, color in needles.items():
+            image.putpixel(at, (*color, 255))
     return image
 
 
 def orbs():
-    sheet = Image.new("RGBA", (ORB * len(WARMTH), ORB * ORB_FRAMES))
-    for i in range(len(WARMTH)):
+    sheet = Image.new("RGBA", (ORB * ORB_STEPS, ORB_HIGH * ORB_FRAMES))
+    for i in range(ORB_STEPS):
         for k in range(ORB_FRAMES):
-            sheet.paste(orb(i, k), (i * ORB, k * ORB))
+            sheet.paste(orb(i, k), (i * ORB, k * ORB_HIGH))
     return sheet
 
 

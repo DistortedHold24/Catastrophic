@@ -34,7 +34,7 @@ public final class Config {
     public static final ForgeConfigSpec.BooleanValue JADE_DETAILS;
     public static final ForgeConfigSpec.DoubleValue CRISES, CRISIS_PULL, CHOKING;
     public static final ForgeConfigSpec.IntValue CRISIS_REST;
-    public static final ForgeConfigSpec.DoubleValue DRUG_STRENGTH, ADDICTION;
+    public static final ForgeConfigSpec.DoubleValue DRUG_STRENGTH, ADDICTION, PANIC;
     public static final ForgeConfigSpec.IntValue TRIP, WAVES;
     public static final ForgeConfigSpec.DoubleValue MANUAL_EXPERIENCE;
     public static final ForgeConfigSpec.BooleanValue EMPTY_HANDS, JADE_MIXES;
@@ -92,6 +92,7 @@ public final class Config {
         TRIP = whole("psychedelicWaveSeconds", 240, 5, 600, "The longest that one wave of a psychedelic can bend the picture, in seconds.");
         WAVES = whole("psychedelicWaves", Journey.MOST_WAVES, 1, Journey.MOST_WAVES, "The most waves a psychedelic can come in. Each is stronger than the one before.");
         STRAYING = flag("psychedelicsWalk", true, "Whether the legs go their own way on a psychedelic, now and then, even over edges.");
+        PANIC = number("psychedelicPanic", 0.4, 0, 1, "The chance that a psychedelic brings panic, twice as high on frayed nerves. It stays, and with it the weakness, until the drug has left the blood.");
         BUILDER.pop().push("other");
         MANUAL_EXPERIENCE = times("manualExperience", "How much experience the chapters of the medical manual need. 0 opens all of them.");
         EMPTY_HANDS = flag("lostHandsHoldNothing", true, "Whether a hand that is gone can hold nothing.");

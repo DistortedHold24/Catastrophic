@@ -24,21 +24,21 @@ public final class ModPlants {
     public static final DeferredRegister<Feature<?>> FEATURES = DeferredRegister.create(ForgeRegistries.FEATURES, Catastrophic.MOD_ID);
 
     static {
-        ground("wild_psilocybe", ModItems.BY_TREATMENT.get(Treatment.PSILOCYBIN), SoundType.FUNGUS, BlockTags.DIRT);
-        ground("wild_peyote", ModItems.BY_TREATMENT.get(Treatment.MESCALINE), SoundType.WOOL, BlockTags.SAND, BlockTags.TERRACOTTA);
-        ground("wild_salvia", ModItems.BY_TREATMENT.get(Treatment.SALVINORIN), SoundType.GRASS, BlockTags.DIRT);
-        ground("wild_iboga", ModItems.BY_TREATMENT.get(Treatment.IBOGAINE), SoundType.AZALEA, BlockTags.DIRT);
-        ground("wild_chacruna", ModItems.PARTS.get("chacruna_leaves"), SoundType.AZALEA, BlockTags.DIRT);
-        BLOCKS.register("wild_caapi", () -> new TrunkPlant(look(SoundType.VINE), ModItems.PARTS.get("caapi_vine"), BlockTags.JUNGLE_LOGS));
-        BLOCKS.register("wild_yopo", () -> new TrunkPlant(look(SoundType.CAVE_VINES), ModItems.BY_TREATMENT.get(Treatment.YOPO), BlockTags.ACACIA_LOGS));
-        FEATURES.register("on_trunk", () -> new TrunkFeature(BlockStateConfiguration.CODEC));
+        ground("wild_psilocybe", 9, ModItems.BY_TREATMENT.get(Treatment.PSILOCYBIN), SoundType.FUNGUS, BlockTags.DIRT);
+        ground("wild_peyote", 6, ModItems.BY_TREATMENT.get(Treatment.MESCALINE), SoundType.WOOL, BlockTags.SAND, BlockTags.TERRACOTTA);
+        ground("wild_salvia", 14, ModItems.BY_TREATMENT.get(Treatment.SALVINORIN), SoundType.GRASS, BlockTags.DIRT);
+        ground("wild_iboga", 14, ModItems.BY_TREATMENT.get(Treatment.IBOGAINE), SoundType.AZALEA, BlockTags.DIRT);
+        ground("wild_chacruna", 14, ModItems.PARTS.get("chacruna_leaves"), SoundType.AZALEA, BlockTags.DIRT);
+        BLOCKS.register("wild_caapi", () -> new TreePlant(look(SoundType.VINE), ModItems.PARTS.get("caapi_vine"), BlockTags.JUNGLE_LOGS));
+        BLOCKS.register("wild_yopo", () -> new TreePlant(look(SoundType.CAVE_VINES), ModItems.BY_TREATMENT.get(Treatment.YOPO), BlockTags.ACACIA_LOGS));
+        FEATURES.register("on_trees", () -> new TreeFeature(BlockStateConfiguration.CODEC));
     }
 
     private ModPlants() {}
 
     @SafeVarargs
-    private static void ground(String name, RegistryObject<Item> gives, SoundType sound, TagKey<Block>... soils) {
-        BLOCKS.register(name, () -> new GroundPlant(look(sound), (Supplier<Item>) gives, soils));
+    private static void ground(String name, int high, RegistryObject<Item> gives, SoundType sound, TagKey<Block>... soils) {
+        BLOCKS.register(name, () -> new GroundPlant(look(sound).offsetType(BlockBehaviour.OffsetType.XZ), high, (Supplier<Item>) gives, soils));
     }
 
     private static BlockBehaviour.Properties look(SoundType sound) {

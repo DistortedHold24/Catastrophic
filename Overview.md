@@ -67,6 +67,8 @@ awareness, shock, toxins, immunity, sepsis, drug levels, opioid dependence, and 
   pictures. Some come in waves with quiet between them, each deeper than the last, and the sixth is the deepest there is.
   Every journey has a seed (`HealthState.tripSeed`) that decides how many waves it has, how long they are and what is in them. Now and then the legs walk on
   their own, also over edges (`client/Straying`, setting `drugs.psychedelicsWalk`).
+  The seed also decides whether a journey brings panic (`HealthState.panicking`, setting `drugs.psychedelicPanic`): a racing heart, shaking hands, arms and legs
+  without strength, and panic attacks even on the way. It fades with the drug and ends when none is left in the blood. Diazepam and dexmedetomidine hold it down.
 
 ## Episodes
 
@@ -177,7 +179,8 @@ and each medicine except opiates. It has drawings, diagrams, tables, recipes and
 closes nothing. Only `/catastrophic reset manual` does. It says nothing about psychedelics. Nobody starts with it and nobody can craft it: `server/Finds` puts
 it into some chests of villages, pillager outposts and woodland mansions.
 
-**Wild plants** (`world/`): what psychedelics are made of in nature grows where it does in the real world, on the ground (`GroundPlant`) or on trunks (`TrunkPlant`).
+**Wild plants** (`world/`): what psychedelics are made of in nature grows where it does in the real world, on the ground (`GroundPlant`) or on trees (`TreePlant`),
+where it hangs from leaves or grows beside the bark and looks different in each place. They are drawn like vanilla plants, in `tools/plant_art.py`.
 **Parts** (`ModItems.PARTS`): what medicine is built from, such as surgical steel, needles, vials and circuit boards.
 
 ## What the player sees

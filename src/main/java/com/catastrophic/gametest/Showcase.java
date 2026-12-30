@@ -60,6 +60,7 @@ import net.minecraft.world.level.LevelSettings;
 import net.minecraft.world.level.WorldDataConfiguration;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 import net.minecraft.world.level.levelgen.WorldOptions;
 import net.minecraft.world.level.levelgen.presets.WorldPresets;
 import net.minecraftforge.api.distmarker.Dist;
@@ -482,33 +483,57 @@ final class Showcase {
             ManualScreen.open(5000, 0, 14, 0);
         }));
         steps.add(new Step("40_manual_turning", 3, () -> minecraft.screen.keyPressed(InputConstants.KEY_RIGHT, 0, 0)));
+        // Each in both of its looks, and next to them what grows there anyway.
         steps.add(new Step("39_plants", 40, () -> {
             minecraft.setScreen(null);
+            minecraft.options.hideGui = true;
+            minecraft.player.setXRot(28);
+            minecraft.player.setYRot(minecraft.player.getDirection().toYRot());
             onServer((player, s) -> {
+                s.load(new HealthState().save());
                 var level = player.serverLevel();
                 Direction ahead = player.getDirection(), side = ahead.getClockWise();
-                BlockPos at = player.blockPosition().relative(ahead, 4).relative(side, -3);
+                BlockPos at = player.blockPosition().relative(ahead, 3).relative(side, -3);
+                var usual = List.of(Blocks.BROWN_MUSHROOM, Blocks.DEAD_BUSH, Blocks.ALLIUM, Blocks.SWEET_BERRY_BUSH, Blocks.FERN);
                 int i = 0;
                 for (var plant : com.catastrophic.world.ModPlants.BLOCKS.getEntries()) {
-                    BlockPos here = at.relative(side, i++);
-                    var state = plant.get().defaultBlockState();
-                    var facing = net.minecraft.world.level.block.HorizontalDirectionalBlock.FACING;
-                    boolean yopo = plant.getId().getPath().equals("wild_yopo"), peyote = plant.getId().getPath().equals("wild_peyote");
-                    if (state.hasProperty(facing)) {
-                        for (int up = 0; up < 3; up++) level.setBlock(here.relative(ahead).above(up), (yopo ? Blocks.ACACIA_LOG : Blocks.JUNGLE_LOG).defaultBlockState(), 2);
-                        level.setBlock(here.above(), state.setValue(facing, ahead.getOpposite()), 2);
-                    } else {
-                        level.setBlock(here.below(), (peyote ? Blocks.SAND : Blocks.GRASS_BLOCK).defaultBlockState(), 2);
-                        level.setBlock(here, state, 2);
+                    if (plant.get().defaultBlockState().hasProperty(BlockStateProperties.HANGING)) continue;
+                    BlockPos here = at.relative(side, i);
+                    for (int row = 0; row < 3; row++) {
+                        BlockPos each = here.relative(ahead, row);
+                        level.setBlock(each.below(), (plant.getId().getPath().equals("wild_peyote") ? Blocks.SAND : Blocks.GRASS_BLOCK).defaultBlockState(), 2);
+                        level.setBlock(each, (row < 2 ? plant.get() : usual.get(i)).defaultBlockState(), 2);
                     }
+                    i++;
                 }
             });
         }));
-        steps.add(new Step("39_plants_gone", 5, () -> onServer((player, s) -> {
-            Direction ahead = player.getDirection(), side = ahead.getClockWise();
-            BlockPos at = player.blockPosition().relative(ahead, 4).relative(side, -3);
-            for (BlockPos each : BlockPos.betweenClosed(at, at.relative(side, 7).relative(ahead).above(3))) player.serverLevel().setBlock(each, Blocks.AIR.defaultBlockState(), 2);
-        })));
+        steps.add(new Step("39_plants_gone", 5, () -> onServer((player, s) -> clearAhead(player))));
+        steps.add(new Step("39_trees", 40, () -> {
+            minecraft.player.setXRot(-12);
+            minecraft.player.setYRot(minecraft.player.getDirection().toYRot());
+            onServer((player, s) -> {
+                var level = player.serverLevel();
+                Direction ahead = player.getDirection(), side = ahead.getClockWise();
+                int i = -3;
+                for (String name : new String[] {"wild_caapi", "wild_yopo"}) {
+                    var state = net.minecraftforge.registries.ForgeRegistries.BLOCKS.getValue(new net.minecraft.resources.ResourceLocation(Catastrophic.MOD_ID, name)).defaultBlockState();
+                    boolean yopo = name.equals("wild_yopo");
+                    BlockPos trunk = player.blockPosition().relative(ahead, 4).relative(side, i);
+                    for (int up = 0; up < 4; up++) level.setBlock(trunk.above(up), (yopo ? Blocks.ACACIA_LOG : Blocks.JUNGLE_LOG).defaultBlockState(), 2);
+                    for (int x = -1; x < 3; x++) for (int z = -1; z < 2; z++) level.setBlock(trunk.above(4).relative(side, x).relative(ahead, z), (yopo ? Blocks.ACACIA_LEAVES : Blocks.JUNGLE_LEAVES).defaultBlockState().setValue(net.minecraft.world.level.block.LeavesBlock.PERSISTENT, true), 2);
+                    for (int up = 1; up < 3; up++) level.setBlock(trunk.above(up).relative(ahead, -1), state.setValue(net.minecraft.world.level.block.HorizontalDirectionalBlock.FACING, ahead.getOpposite()), 2);
+                    level.setBlock(trunk.above(2).relative(side), state.setValue(net.minecraft.world.level.block.HorizontalDirectionalBlock.FACING, side), 2);
+                    for (int x = 1; x < 3; x++) level.setBlock(trunk.above(3).relative(side, x), state.setValue(BlockStateProperties.HANGING, true), 2);
+                    i += 5;
+                }
+            });
+        }));
+        steps.add(new Step("39_trees_gone", 5, () -> {
+            minecraft.options.hideGui = false;
+            minecraft.player.setXRot(0);
+            onServer((player, s) -> clearAhead(player));
+        }));
         steps.add(new Step("41_thirst", 20, () -> {
             minecraft.setScreen(null);
             onServer((player, s) -> {
@@ -516,6 +541,14 @@ final class Showcase {
                 s.hydration = 33;
             });
         }));
+        for (float warmth : new float[] {28, 30, 33, 35.5F, 37, 38, 39.5F, 41, 42}) {
+            steps.add(new Step("41_orb_" + warmth, 14, () -> onServer((player, s) -> {
+                s.load(new HealthState().save());
+                s.temperature = warmth;
+                player.getInventory().selected = 1 + (int) warmth % 2;
+                player.connection.send(new net.minecraft.network.protocol.game.ClientboundSetCarriedItemPacket(player.getInventory().selected));
+            })));
+        }
         steps.add(new Step("41_hydration_gain", 26, () -> onServer((player, s) -> {
             s.hydration = 33;
             player.setItemInHand(net.minecraft.world.InteractionHand.MAIN_HAND, new ItemStack(net.minecraft.world.item.Items.MUSHROOM_STEW));
@@ -558,6 +591,20 @@ final class Showcase {
                 s.travel(journey, net.minecraft.util.RandomSource.create(2024));
             })));
         }
+        steps.add(new Step("41_journey_panic", 60, () -> onServer((player, s) -> {
+            s.load(new HealthState().save());
+            s.travel(Journey.PSILOCYBIN, net.minecraft.util.RandomSource.create(7));
+            s.panicking = true;
+            s.begin(Episode.PANIC);
+        })));
+        steps.add(new Step("41_journey_panic_after", 60, () -> {
+            onServer((player, s) -> {
+                s.load(new HealthState().save());
+                s.addDrug(com.catastrophic.health.Drug.PSYCHEDELIC, 40);
+                s.panicking = true;
+            });
+            panel(minecraft, BodyPart.THORAX, BodyRenderer.Layer.SKIN);
+        }));
         steps.add(new Step("41_straying", 700, () -> {
             minecraft.setScreen(null);
             com.catastrophic.Config.STRAYING.set(true);
@@ -748,5 +795,11 @@ final class Showcase {
             change.accept(player, HealthCapability.get(player));
             Network.sync(player);
         });
+    }
+
+    private static void clearAhead(net.minecraft.server.level.ServerPlayer player) {
+        Direction ahead = player.getDirection(), side = ahead.getClockWise();
+        BlockPos at = player.blockPosition().relative(ahead, 2);
+        for (BlockPos each : BlockPos.betweenClosed(at.relative(side, -5), at.relative(side, 5).relative(ahead, 3).above(5))) player.serverLevel().setBlock(each, Blocks.AIR.defaultBlockState(), 2);
     }
 }

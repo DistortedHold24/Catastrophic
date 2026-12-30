@@ -78,7 +78,7 @@ The first three days are milder, most of all on Easy. From day 4 it is the full 
 - Thin air on high mountains and bad air deep down make you breathe faster. Cold, heat and wet clothes reach the body too. Fire, shade and what you wear help.
 - A heart that nothing restarts can be carried by a heart-lung machine, if someone can run it.
 - No antibiotic kills everything. A culture kit shows what a germ looks like. Some look alike, and only the full-scale examination tells them apart.
-- The orb between hearts and food is your temperature. Everybody can feel it. The number takes a monitor.
+- The orb between hearts and food is your temperature. Grey is fine, ice is cold, fire is hot. Everybody can feel it. The number takes a monitor.
 - With Serene Seasons, winter is about 15 degrees colder and summer 7 warmer. Dress for it. Coughs go round in winter, mosquitoes do not.
 - Drink. The drops in the tooltip of food and drink show how much water is in it, brown ones that it is dry. Running, fighting, heat and fever take water, and a dry body is weak, open to every germ, and in the end dead.
 - Raw meat, open water, bites, swamps at night and other people's coughs can make you ill. It starts days later.
@@ -86,6 +86,7 @@ The first three days are milder, most of all on Easy. From day 4 it is the full 
 - A hand that is gone holds nothing. The other one takes over.
 - Defibrillator pads go below the right collarbone and below the left armpit. The automated one tells you when they do not. The manual one does not.
 - Psychedelics take a weight off the mind. Until then you cannot see where you are going, and your legs may go without you, also over an edge. Somebody should be with you.
+- A journey can turn into panic. Heart, hands and legs feel it for as long as anything is left in the blood. Diazepam helps, and so do calm nerves beforehand.
 - No two journeys are alike, not even with the same thing. Dragonfly and yopo go further than all others.
 - A quiet minute after a psychedelic does not have to be the end of it. Some come back up to five times, each time further away.
 - Not every painkiller is an opioid. The others do not stop the breath, but stomach, kidneys, liver and heart have limits too.
@@ -99,7 +100,7 @@ The first three days are milder, most of all on Easy. From day 4 it is the full 
 ### Found, not made
 
 - The Medical Manual cannot be crafted and nobody is born with it. It lies in some chests of villages, pillager outposts and woodland mansions. Most have none.
-- What grows by itself grows wild: mushrooms, cacti, vines, leaves and seeds, on the ground and on trees, each where it does in the real world. Synthetic drugs
+- What grows by itself grows wild: mushrooms, cacti, vines, leaves and seeds, on the ground, below leaves and beside the bark of trees, each where it does in the real world. Synthetic drugs
   have to be made.
 
 ### Crafting

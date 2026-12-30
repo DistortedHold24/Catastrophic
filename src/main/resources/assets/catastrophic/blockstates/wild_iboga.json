@@ -1,7 +1,38 @@
 {
   "variants": {
-    "": {
-      "model": "catastrophic:block/wild_iboga"
-    }
+    "": [
+      {
+        "model": "catastrophic:block/wild_iboga",
+        "y": 0
+      },
+      {
+        "model": "catastrophic:block/wild_iboga",
+        "y": 90
+      },
+      {
+        "model": "catastrophic:block/wild_iboga",
+        "y": 180
+      },
+      {
+        "model": "catastrophic:block/wild_iboga",
+        "y": 270
+      },
+      {
+        "model": "catastrophic:block/wild_iboga_2",
+        "y": 0
+      },
+      {
+        "model": "catastrophic:block/wild_iboga_2",
+        "y": 90
+      },
+      {
+        "model": "catastrophic:block/wild_iboga_2",
+        "y": 180
+      },
+      {
+        "model": "catastrophic:block/wild_iboga_2",
+        "y": 270
+      }
+    ]
   }
 }

@@ -71,7 +71,8 @@ public enum Condition {
     DEHYDRATION(s -> 100 - s.hydration, 55, 75, 92),
     HYPERTENSION(s -> s.systolic, 145, 162, 180),
     /** Something the body caught. Its name is another matter. */
-    ILLNESS(HealthState::sickness, 0.03, 0.3, 0.6);
+    ILLNESS(HealthState::sickness, 0.03, 0.3, 0.6),
+    PANIC(HealthState::dread, 0.02, 0.5, 2);
 
     public static final Condition[] ALL = values();
 

@@ -497,7 +497,7 @@ public final class Physiology {
     private static void heart(HealthState s, Surroundings around, @Nullable RandomSource random) {
         s.rhythmGuard = Math.max(0, s.rhythmGuard - STEP);
         s.paced = Math.max(0, s.paced - STEP);
-        s.rush = Math.max(0, s.rush - 2.5F * STEP);
+        s.rush = Math.max(s.dread() * 60, s.rush - 2.5F * STEP);
         float health = s.organ(Organ.HEART);
         if (!s.arrested) {
             float wanted = 72 + (HealthState.FULL_BLOOD - s.blood) * 30 + s.pain * 0.25F + around.exertion * 45

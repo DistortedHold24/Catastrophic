@@ -35,7 +35,7 @@ After a change to a screen or minigame, run the showcase and look at the picture
 - `item/MedicalItem`: every treatment, with quality and uses of dressings. `item/ToolItem`: the syringe, which vials need.
 - `item/MonitorSlot`: the slot above the off hand, added to the vanilla inventory menu. `client/WristScreens` draws it.
 - `item/Hydration`: the water in food and drink. `client/DropsTooltip` shows it. `ModItems.PARTS`: what is only there to craft with.
-- `world/`: wild plants (`ModPlants`, `GroundPlant`, `TrunkPlant`, `TrunkFeature`). `server/Finds`: the manual in chests.
+- `world/`: wild plants (`ModPlants`, `GroundPlant`, `TreePlant`, `TreeFeature`). `server/Finds`: the manual in chests.
 - `item/MedicalManualItem`: the chapters and what they cost. `client/ManualScreen`: the book, its cover and tabs. `client/ManualPages`: lays the text of a chapter out on pages.
 - `compat/` and `client/JadeView`: Jade, Curios and Serene Seasons, only loaded if they are there. `src/api/`: their signatures, written by hand, to compile against. Not in the jar.
 - `client/Perception` and `shaders/core/perception.*`: what a hurt brain does to the picture. `client/EpisodeHud`: measures the moves in a crisis and frames its picture.
@@ -60,7 +60,7 @@ After a change to a screen or minigame, run the showcase and look at the picture
 - **Chapter of the manual:** treatments, items and minigames go into the lists in `MedicalManualItem` (not opiates), text under `manual.catastrophic.<part>.<chapter>.text`. Lines start with
   `# ` heading, `- ` point, `1. ` step, `! ` warning, `|a|b` table, `@name` drawing, `~A ` legend of the drawing, `>part.chapter` reference. Drawings in `tools/manual_art.py`, from pictures in `tools/figures`.
 - **Psychedelic:** a constant in `Journey` with length, waves, rest and depths, its look in `Perception.journey`, a treatment and a drug. Not in the manual. A natural one also gets a plant in
-  `ModPlants`, its picture and biomes in `tools/` (`PLANTS`, `WILD`, `ON_TREES`).
+  `ModPlants`, its pictures and model in `tools/plant_art.py` (in the style of vanilla plants, two looks each) and its biomes in `gen_assets.py` (`WILD`, `ON_TREES`).
 - **Condition:** a constant in `Condition`, a 9x9 icon at the same position in `CONDITIONS` in `gen_assets.py`, text.
 - **Cause of death:** a constant in `DeathCause` and a rule in `HealthState.deathCause()`, then run `gen_assets.py`. Text:
   `cause.catastrophic.*` and `death.attack.catastrophic.*` with and without `.player`.

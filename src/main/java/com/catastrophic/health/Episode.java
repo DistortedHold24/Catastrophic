@@ -14,7 +14,7 @@ public enum Episode {
             s -> s.blood -= 0.006F,
             (s, r) -> worstBleed(s).bleed *= 0.4F,
             (s, r) -> worstBleed(s).bleed = Math.min(2, worstBleed(s).bleed + 0.15F)),
-    PANIC(Response.BREATHE, 4, 60, false, (s, a) -> s.rush > 30 || s.pain > 45 || s.stress > 50 ? 0.12F + s.stress * 0.004F + s.brain.lobe(Lobe.FRONTAL) * 0.004F : 0,
+    PANIC(Response.BREATHE, 4, 60, false, (s, a) -> s.dread() * 1.5F + (s.rush > 30 || s.pain > 45 || s.stress > 50 ? 0.12F + s.stress * 0.004F + s.brain.lobe(Lobe.FRONTAL) * 0.004F : 0),
             s -> s.rush = Math.max(s.rush, 25),
             (s, r) -> { s.rush = 0; s.pain = Math.max(0, s.pain - 10); },
             (s, r) -> s.consciousness = Math.min(s.consciousness, 15)),
@@ -172,7 +172,7 @@ public enum Episode {
             float cause = episode.cause.perMinute(s, around) * s.course() * SELDOM * (1 - s.relief(episode)) * (episode.unavoidable() ? 1 : Config.of(Config.CRISES));
             boolean due = s.build(episode, cause);
             float rest = episode.unavoidable() ? 0 : episode.urgent ? s.episodeRest - Config.CRISIS_REST.get() * 0.67F : s.episodeRest;
-            if (!due || cause <= 0 || rest > 0 || s.travelling() && !episode.unavoidable() || s.busy && !episode.forTheUnconscious()) continue;
+            if (!due || cause <= 0 || rest > 0 || s.travelling() && !episode.unavoidable() && !(episode == PANIC && s.panicking) || s.busy && !episode.forTheUnconscious()) continue;
             s.begin(episode);
             return;
         }

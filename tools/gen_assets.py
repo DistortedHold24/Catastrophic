@@ -15,6 +15,7 @@ import body_art
 import item_art
 import manual_art
 import model_art
+import plant_art
 import prop_art
 import sound_art
 import ui_art
@@ -641,6 +642,16 @@ illness
 ..#####..
 .#..#..#.
 #...#...#
+panic
+#.......#
+.##...##.
+.........
+.##...##.
+.##...##.
+.........
+...###...
+..#...#..
+...###...
 """
 
 
@@ -855,7 +866,7 @@ def write_items():
     save_json(DATA / "catastrophic/curios/entities/player.json", {"entities": ["player"], "slots": ["bracelet"]})
 
 
-# plant: what it gives, where it grows, in one of how many chunks. Those with a trunk hang on it, the others stand on the ground.
+# plant: what it gives, where it grows, in one of how many chunks. Those on trees hang from leaves or grow beside the bark, the others stand on the ground.
 WILD = {
     "wild_psilocybe": ("psilocybin", "#minecraft:is_forest #minecraft:is_taiga minecraft:swamp minecraft:mushroom_fields", 12),
     "wild_peyote": ("mescaline", "minecraft:desert #forge:is_desert #minecraft:is_badlands", 10),
@@ -870,25 +881,28 @@ ON_TREES = {"wild_caapi", "wild_yopo"}
 
 def write_plants():
     """Everything the game wants to know about a plant that grows in the wild."""
-    assert set(WILD) == set(item_art.PLANTS)
     mod = DATA / "catastrophic"
-    side = {"uv": [0, 0, 16, 16], "texture": "#plant"}
-    save_json(ASSETS / "models/block/on_trunk.json", {"ambientocclusion": False, "render_type": "minecraft:cutout", "textures": {"particle": "#plant"}, "elements": [
-        {"from": [0, 0, 15.2], "to": [16, 16, 15.2], "shade": False, "faces": {"north": side, "south": side}},
-        {"from": [8, 0, 8], "to": [8, 16, 16], "shade": False, "faces": {"east": {**side, "uv": [0, 0, 8, 16]}, "west": {**side, "uv": [0, 0, 8, 16]}}}]})
+    plant_art.write(ASSETS / "textures/block")
+    models = {**plant_art.models(), **{name: plant_art.crossed(name) for name in plant_art.PICTURES if name.removesuffix("_2") in WILD and name.removesuffix("_2") not in ON_TREES | {"wild_peyote"}}}
+    for name, model in models.items():
+        save_json(ASSETS / f"models/block/{name}.json", model)
+    for old in (ASSETS / "models/block").glob("*.json"):
+        if old.stem not in models:
+            old.unlink()
     for name, (gives, places, chunks) in WILD.items():
         own, tree = f"catastrophic:{name}", name in ON_TREES
-        texture = {"plant" if tree else "cross": f"catastrophic:block/{name}"}
-        save_json(ASSETS / f"models/block/{name}.json", {"parent": "catastrophic:block/on_trunk", "textures": texture} if tree else
-                  {"parent": "minecraft:block/cross", "render_type": "minecraft:cutout", "textures": texture})
-        model = {"model": f"catastrophic:block/{name}"}
-        save_json(ASSETS / f"blockstates/{name}.json", {"variants": {f"facing={way}": {**model, "y": 90 * i} for i, way in enumerate(("north", "east", "south", "west"))} if tree else {"": model}})
+        if tree:
+            variants = {f"facing={way},hanging={str(hanging).lower()}": {"model": f"catastrophic:block/{name}" + "_hanging" * hanging, "y": 90 * i}
+                        for i, way in enumerate(("north", "east", "south", "west")) for hanging in (False, True)}
+        else:  # No two that stand together look the same.
+            variants = {"": [{"model": f"catastrophic:block/{name}{second}", "y": turn} for second in ("", "_2") for turn in (0, 90, 180, 270)]}
+        save_json(ASSETS / f"blockstates/{name}.json", {"variants": variants})
         save_json(mod / f"loot_tables/blocks/{name}.json", {"type": "minecraft:block", "pools": [{"rolls": 1, "conditions": [{"condition": "minecraft:survives_explosion"}], "entries": [
             {"type": "minecraft:item", "name": f"catastrophic:{gives}", "functions": [{"function": "minecraft:set_count", "count": {"type": "minecraft:uniform", "min": 1, "max": 2}}]}]}]})
         # Other mods' biomes join through these tags.
         save_json(mod / f"tags/worldgen/biome/has_{name}.json", {"values": [{"id": place, "required": False} if ":" in place and "forge:" in place else place for place in places.split()]})
         state = {"Name": own}
-        save_json(mod / f"worldgen/configured_feature/{name}.json", {"type": "catastrophic:on_trunk", "config": {"state": {**state, "Properties": {"facing": "north"}}}} if tree else
+        save_json(mod / f"worldgen/configured_feature/{name}.json", {"type": "catastrophic:on_trees", "config": {"state": {**state, "Properties": {"facing": "north", "hanging": "false"}}}} if tree else
                   {"type": "minecraft:random_patch", "config": {"tries": 10, "xz_spread": 4, "y_spread": 2, "feature": {
                       "feature": {"type": "minecraft:simple_block", "config": {"to_place": {"type": "minecraft:simple_state_provider", "state": state}}},
                       "placement": [{"type": "minecraft:block_predicate_filter", "predicate": {"type": "minecraft:matching_blocks", "blocks": "minecraft:air"}}]}}})

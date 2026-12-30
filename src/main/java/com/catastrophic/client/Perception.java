@@ -257,7 +257,8 @@ public final class Perception {
      * past 1 in late waves, which take in what belongs to other journeys.
      */
     private static void journey(HealthState s, float time) {
-        float depth = s.tripDepth();
+        // Fear pushes the pictures back, and what has to be done against it stays readable.
+        float depth = s.episode == null ? s.tripDepth() : Math.min(0.25F, s.tripDepth());
         RandomSource luck = s.luck();
         time = time * (0.7F + luck.nextFloat() * 0.6F) + luck.nextInt(9000);
         float d = Math.min(1, depth), more = Mth.clamp((depth - 1) / 0.6F, 0, 1);

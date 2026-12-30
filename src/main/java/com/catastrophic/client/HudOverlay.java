@@ -33,7 +33,7 @@ final class HudOverlay {
     private static final ResourceLocation DROPS = Draw.texture("gui/hydration");
     private static final ResourceLocation ORB = Draw.texture("gui/temperature");
     /** The pictures in the sheet of the orb: one for each step between these two temperatures, and how many it takes to move. */
-    private static final int ORB_SIZE = 14, ORB_STEPS = 13, ORB_FRAMES = 6;
+    private static final int ORB_SIZE = 19, ORB_HEIGHT = 23, ORB_STEPS = 13, ORB_FRAMES = 6;
     private static final float ORB_COLDEST = 28, ORB_HOTTEST = 42;
     private static int shownHalves = 20;
     private static int blinkUntil;
@@ -107,8 +107,9 @@ final class HudOverlay {
         if (hidden(gui, minecraft)) return;
         HealthState state = HealthCapability.get(minecraft.player);
         if (state.unconscious) return;
-        g.blit(ORB, width / 2 - ORB_SIZE / 2, height - 50, warmth(state.temperature) * ORB_SIZE, minecraft.player.tickCount / 5 % ORB_FRAMES * ORB_SIZE, ORB_SIZE, ORB_SIZE,
-                ORB_SIZE * ORB_STEPS, ORB_SIZE * ORB_FRAMES);
+        g.blit(ORB, width / 2 - ORB_SIZE / 2, height - 57, warmth(state.temperature) * ORB_SIZE, minecraft.player.tickCount / 4 % ORB_FRAMES * ORB_HEIGHT, ORB_SIZE, ORB_HEIGHT,
+                ORB_SIZE * ORB_STEPS, ORB_HEIGHT * ORB_FRAMES);
+        gui.leftHeight = Math.max(gui.leftHeight, 67); // The name of the item in hand goes above the flames.
     }
 
     /** Which picture of the orb. Around 37 degrees every half degree counts, further out it takes more. */

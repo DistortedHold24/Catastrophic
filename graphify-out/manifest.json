@@ -24,9 +24,9 @@
     "semantic_hash": ""
   },
   "src/main/java/com/catastrophic/Config.java": {
-    "mtime": 1798661760.9277956,
-    "seen": 1798662871.8942537,
-    "ast_hash": "008db8297edba0585dfb6fb2bd04567b",
+    "mtime": 1798664960.266407,
+    "seen": 1798665194.0119233,
+    "ast_hash": "1a5eebe4ab4a63f7d7c97ceb35d12354",
     "semantic_hash": ""
   },
   "src/main/java/com/catastrophic/ModSounds.java": {
@@ -48,9 +48,9 @@
     "semantic_hash": ""
   },
   "src/main/java/com/catastrophic/client/HudOverlay.java": {
-    "mtime": 1798661805.5341234,
-    "seen": 1798662871.8942766,
-    "ast_hash": "fda661590851e984f10d51f4144c2e27",
+    "mtime": 1798663754.2737215,
+    "seen": 1798663877.6943634,
+    "ast_hash": "4a24abc10298928afa6613d5f3d28293",
     "semantic_hash": ""
   },
   "src/main/java/com/catastrophic/client/minigame/DefibrillateGame.java": {
@@ -108,15 +108,15 @@
     "semantic_hash": ""
   },
   "src/main/java/com/catastrophic/gametest/HealthGameTests.java": {
-    "mtime": 1798661805.5551434,
-    "seen": 1798662871.8943594,
-    "ast_hash": "617009c082571564c16b7d523a231cb6",
+    "mtime": 1798665077.3949077,
+    "seen": 1798665194.0120242,
+    "ast_hash": "4ad460b1b7e20c9ff47b0b5e68fda723",
     "semantic_hash": ""
   },
   "src/main/java/com/catastrophic/gametest/Showcase.java": {
-    "mtime": 1798661966.8459353,
-    "seen": 1798662871.8943605,
-    "ast_hash": "8e4c382c4fcd367ffd221d68bfa61a20",
+    "mtime": 1798665077.3959074,
+    "seen": 1798665194.012026,
+    "ast_hash": "818438a906b605d3e3bd1cfbe6cb6043",
     "semantic_hash": ""
   },
   "src/main/java/com/catastrophic/health/BodyPart.java": {
@@ -132,9 +132,9 @@
     "semantic_hash": ""
   },
   "src/main/java/com/catastrophic/health/Condition.java": {
-    "mtime": 1798608066.5367568,
-    "seen": 1798611306.6040773,
-    "ast_hash": "73826e8f5514df3b002d75ed60293574",
+    "mtime": 1798664960.266407,
+    "seen": 1798665194.0120318,
+    "ast_hash": "33dabc9e8c9c8d35d8d2be9a2ac48e3e",
     "semantic_hash": ""
   },
   "src/main/java/com/catastrophic/health/DeathCause.java": {
@@ -156,9 +156,9 @@
     "semantic_hash": ""
   },
   "src/main/java/com/catastrophic/health/HealthState.java": {
-    "mtime": 1798660205.0961187,
-    "seen": 1798662871.8943777,
-    "ast_hash": "e752f259f485663386c4b5a95e381842",
+    "mtime": 1798664960.2323759,
+    "seen": 1798665194.0120425,
+    "ast_hash": "bf161bbb00c1f1bdafbad40e33ebe325",
     "semantic_hash": ""
   },
   "src/main/java/com/catastrophic/health/LimbState.java": {
@@ -180,9 +180,9 @@
     "semantic_hash": ""
   },
   "src/main/java/com/catastrophic/health/Physiology.java": {
-    "mtime": 1798660205.1111329,
-    "seen": 1798662871.8943925,
-    "ast_hash": "9b1967c406bbaa6e9533e3d7034095e4",
+    "mtime": 1798664960.2654052,
+    "seen": 1798665194.0120556,
+    "ast_hash": "4a3f885af5a38136b4f3ee81ffef83a6",
     "semantic_hash": ""
   },
   "src/main/java/com/catastrophic/health/Trauma.java": {
@@ -234,9 +234,9 @@
     "semantic_hash": ""
   },
   "src/main/resources/assets/catastrophic/lang/en_us.json": {
-    "mtime": 1798661248.9706326,
-    "seen": 1798662871.8944843,
-    "ast_hash": "e089f4a83a2f90f86bc9b906b420724f",
+    "mtime": 1798664960.3024397,
+    "seen": 1798665194.0121458,
+    "ast_hash": "4f0fded3dce89de0be8a4d46d236bbe8",
     "semantic_hash": ""
   },
   "src/main/resources/assets/catastrophic/models/item/antiseptic.json": {
@@ -576,21 +576,21 @@
     "semantic_hash": ""
   },
   "tools/gen_assets.py": {
-    "mtime": 1798661154.5337036,
-    "seen": 1798662871.895083,
-    "ast_hash": "7ac526f2f1ebd81671a4cdc599fd86a9",
+    "mtime": 1798664960.2674074,
+    "seen": 1798665194.012769,
+    "ast_hash": "b180b5e265f9678747b96b61c2e399bc",
     "semantic_hash": ""
   },
   "README.md": {
-    "mtime": 1798662100.299634,
-    "seen": 1798662871.8950987,
-    "ast_hash": "16d8706f4aac08d27daf71bb66aa5c49",
+    "mtime": 1798665184.3278487,
+    "seen": 1798665194.0127854,
+    "ast_hash": "90d6d8ebfae7ba70c82bf64195a1ea59",
     "semantic_hash": ""
   },
   "src/main/resources/assets/catastrophic/textures/gui/conditions.png": {
-    "mtime": 1798609216.9391975,
-    "seen": 1798611306.6046803,
-    "ast_hash": "4467e209d28d4890275c86c3bdcf46ac",
+    "mtime": 1798664961.3433256,
+    "seen": 1798665194.0129743,
+    "ast_hash": "e489a876e5b7a73b86eb0bdaed345bac",
     "semantic_hash": ""
   },
   "src/main/resources/assets/catastrophic/textures/gui/vignette.png": {
@@ -942,15 +942,15 @@
     "semantic_hash": ""
   },
   "CLAUDE.md": {
-    "mtime": 1798662100.300635,
-    "seen": 1798662871.8950953,
-    "ast_hash": "0818312a6863e9e65f84e4df23336447",
+    "mtime": 1798665184.3278487,
+    "seen": 1798665194.0127828,
+    "ast_hash": "99d200379a41034c4996b7b6089ccba3",
     "semantic_hash": ""
   },
   "Overview.md": {
-    "mtime": 1798662112.569947,
-    "seen": 1798662871.8950968,
-    "ast_hash": "d38c73123f3785c6f745ff4fc6e3abd3",
+    "mtime": 1798665184.326847,
+    "seen": 1798665194.0127842,
+    "ast_hash": "4267b570bd8fa3cf53a9f1561174dc94",
     "semantic_hash": ""
   },
   "src/main/resources/assets/catastrophic/textures/body/bandage.png": {
@@ -1164,9 +1164,9 @@
     "semantic_hash": ""
   },
   "src/main/java/com/catastrophic/client/Perception.java": {
-    "mtime": 1798661073.7831569,
-    "seen": 1798662871.8942852,
-    "ast_hash": "b316318be5764b6eb0361e19e0f972ed",
+    "mtime": 1798665087.9157352,
+    "seen": 1798665194.011953,
+    "ast_hash": "cfedd8bed2d1678a1637aecdb1f31190",
     "semantic_hash": ""
   },
   "src/main/java/com/catastrophic/client/Vfx.java": {
@@ -1182,9 +1182,9 @@
     "semantic_hash": ""
   },
   "src/main/java/com/catastrophic/health/Episode.java": {
-    "mtime": 1798618148.7084186,
-    "seen": 1798620550.270517,
-    "ast_hash": "074b5600452ac60770ddd9322ddf38ed",
+    "mtime": 1798664960.266407,
+    "seen": 1798665194.012038,
+    "ast_hash": "8256d5b538259c7974d3f59c865f7394",
     "semantic_hash": ""
   },
   "src/main/java/com/catastrophic/health/Lobe.java": {
@@ -1230,50 +1230,50 @@
     "semantic_hash": ""
   },
   "src/main/resources/assets/catastrophic/particles/arc.json": {
-    "mtime": 1798661230.0285969,
-    "seen": 1798662871.8946626,
+    "mtime": 1798663767.659756,
+    "seen": 1798663877.694722,
     "ast_hash": "6feefd780fe5ebfeb86b318c0a868143",
     "semantic_hash": ""
   },
   "src/main/resources/assets/catastrophic/particles/blood.json": {
-    "mtime": 1798661230.025594,
-    "seen": 1798662871.8946643,
+    "mtime": 1798663767.6567535,
+    "seen": 1798663877.6947236,
     "ast_hash": "155239e189e8f30d0e3ad6b1e2ad1036",
     "semantic_hash": ""
   },
   "src/main/resources/assets/catastrophic/particles/bone.json": {
-    "mtime": 1798661230.0275962,
-    "seen": 1798662871.8946652,
+    "mtime": 1798663767.6587553,
+    "seen": 1798663877.694725,
     "ast_hash": "c8c1aef5ad8a580db7484f5084bcc67c",
     "semantic_hash": ""
   },
   "src/main/resources/assets/catastrophic/particles/breath.json": {
-    "mtime": 1798661230.0356035,
-    "seen": 1798662871.8946664,
+    "mtime": 1798663767.6657617,
+    "seen": 1798663877.6947267,
     "ast_hash": "b08859aafa6d88bd33518e46684eddd6",
     "semantic_hash": ""
   },
   "src/main/resources/assets/catastrophic/particles/miasma.json": {
-    "mtime": 1798661230.036605,
-    "seen": 1798662871.8946695,
+    "mtime": 1798663767.6667626,
+    "seen": 1798663877.6947293,
     "ast_hash": "4f53682e618adb85704cbcbe406bdd72",
     "semantic_hash": ""
   },
   "src/main/resources/assets/catastrophic/particles/pulse.json": {
-    "mtime": 1798661230.0336022,
-    "seen": 1798662871.8946722,
+    "mtime": 1798663767.6637597,
+    "seen": 1798663877.6947315,
     "ast_hash": "d1c8dbb9c3e6901dde591cb252880725",
     "semantic_hash": ""
   },
   "src/main/resources/assets/catastrophic/particles/spark.json": {
-    "mtime": 1798661230.029598,
-    "seen": 1798662871.8946733,
+    "mtime": 1798663767.659756,
+    "seen": 1798663877.694733,
     "ast_hash": "428dcd3f6f30516251749f16db947bca",
     "semantic_hash": ""
   },
   "src/main/resources/assets/catastrophic/particles/splat.json": {
-    "mtime": 1798661230.0265956,
-    "seen": 1798662871.8946748,
+    "mtime": 1798663767.6577544,
+    "seen": 1798663877.694734,
     "ast_hash": "01410611bcd01db59926a1a7e49bae53",
     "semantic_hash": ""
   },
@@ -1290,9 +1290,9 @@
     "semantic_hash": ""
   },
   "tools/item_art.py": {
-    "mtime": 1798661154.5337036,
-    "seen": 1798662871.8950844,
-    "ast_hash": "7160b13d865a929ed395ad89e914cedb",
+    "mtime": 1798664715.422927,
+    "seen": 1798665194.0127704,
+    "ast_hash": "3a9c44d217a3f6bc6d23e1eabe28c282",
     "semantic_hash": ""
   },
   "tools/model_art.py": {
@@ -1308,9 +1308,9 @@
     "semantic_hash": ""
   },
   "tools/ui_art.py": {
-    "mtime": 1798659985.421638,
-    "seen": 1798662871.8950927,
-    "ast_hash": "b478b31863837c4cd8d77ce2b2d262e8",
+    "mtime": 1798663766.649834,
+    "seen": 1798663877.6951265,
+    "ast_hash": "dbe3c90c56f4f2fa856c34dfc9408d84",
     "semantic_hash": ""
   },
   "src/main/resources/assets/catastrophic/textures/body/skeleton.png": {
@@ -1320,8 +1320,8 @@
     "semantic_hash": ""
   },
   "src/main/resources/assets/catastrophic/textures/gui/frames.png": {
-    "mtime": 1798661230.0195887,
-    "seen": 1798662871.8952858,
+    "mtime": 1798663767.6507475,
+    "seen": 1798663877.6953077,
     "ast_hash": "65ccfd8a16b744b0e9dcd349667fa67d",
     "semantic_hash": ""
   },
@@ -1338,98 +1338,98 @@
     "semantic_hash": ""
   },
   "src/main/resources/assets/catastrophic/textures/particle/arc_1.png": {
-    "mtime": 1798661230.0275962,
-    "seen": 1798662871.8956234,
+    "mtime": 1798663767.6587553,
+    "seen": 1798663877.6956244,
     "ast_hash": "3faaed212614eabf3c21ea0938d23c5b",
     "semantic_hash": ""
   },
   "src/main/resources/assets/catastrophic/textures/particle/arc_2.png": {
-    "mtime": 1798661230.0285969,
-    "seen": 1798662871.8956249,
+    "mtime": 1798663767.6587553,
+    "seen": 1798663877.6956258,
     "ast_hash": "e9e7298a3d3484d463cecbb872bfee5b",
     "semantic_hash": ""
   },
   "src/main/resources/assets/catastrophic/textures/particle/blood_1.png": {
-    "mtime": 1798661230.0245934,
-    "seen": 1798662871.8956265,
+    "mtime": 1798663767.655752,
+    "seen": 1798663877.6956272,
     "ast_hash": "640903fb0637252d901c28b112c03755",
     "semantic_hash": ""
   },
   "src/main/resources/assets/catastrophic/textures/particle/blood_2.png": {
-    "mtime": 1798661230.0245934,
-    "seen": 1798662871.8956275,
+    "mtime": 1798663767.655752,
+    "seen": 1798663877.695629,
     "ast_hash": "a4b5ce6275d049ff05bd417b87ea0f03",
     "semantic_hash": ""
   },
   "src/main/resources/assets/catastrophic/textures/particle/blood_3.png": {
-    "mtime": 1798661230.0245934,
-    "seen": 1798662871.8956287,
+    "mtime": 1798663767.655752,
+    "seen": 1798663877.69563,
     "ast_hash": "91a769394e7e72cc8e223338aa24e7df",
     "semantic_hash": ""
   },
   "src/main/resources/assets/catastrophic/textures/particle/bone_1.png": {
-    "mtime": 1798661230.0265956,
-    "seen": 1798662871.8956301,
+    "mtime": 1798663767.6577544,
+    "seen": 1798663877.6956313,
     "ast_hash": "a3b65e248aad9ebdc5381d8660ccc1f2",
     "semantic_hash": ""
   },
   "src/main/resources/assets/catastrophic/textures/particle/bone_2.png": {
-    "mtime": 1798661230.0265956,
-    "seen": 1798662871.8956316,
+    "mtime": 1798663767.6577544,
+    "seen": 1798663877.6956327,
     "ast_hash": "685145d02937406fd2843b2c045f9b1c",
     "semantic_hash": ""
   },
   "src/main/resources/assets/catastrophic/textures/particle/breath_1.png": {
-    "mtime": 1798661230.0336022,
-    "seen": 1798662871.8956327,
+    "mtime": 1798663767.6647606,
+    "seen": 1798663877.695634,
     "ast_hash": "1bd477d8abdaaddfae071f99f3410eed",
     "semantic_hash": ""
   },
   "src/main/resources/assets/catastrophic/textures/particle/breath_2.png": {
-    "mtime": 1798661230.0346024,
-    "seen": 1798662871.895634,
+    "mtime": 1798663767.6647606,
+    "seen": 1798663877.6956353,
     "ast_hash": "27d1a25d592d573d85912de8806c58d6",
     "semantic_hash": ""
   },
   "src/main/resources/assets/catastrophic/textures/particle/breath_3.png": {
-    "mtime": 1798661230.0346024,
-    "seen": 1798662871.895635,
+    "mtime": 1798663767.6647606,
+    "seen": 1798663877.6956365,
     "ast_hash": "2be642029ac6f7abf9dfa33ee7f81f1c",
     "semantic_hash": ""
   },
   "src/main/resources/assets/catastrophic/textures/particle/miasma_1.png": {
-    "mtime": 1798661230.0356035,
-    "seen": 1798662871.895639,
+    "mtime": 1798663767.6657617,
+    "seen": 1798663877.6956406,
     "ast_hash": "cad8a1107c3de7d4adf1b7c190a458a0",
     "semantic_hash": ""
   },
   "src/main/resources/assets/catastrophic/textures/particle/miasma_2.png": {
-    "mtime": 1798661230.0356035,
-    "seen": 1798662871.8956401,
+    "mtime": 1798663767.6657617,
+    "seen": 1798663877.6956415,
     "ast_hash": "d3c387e42b48f4ecb3677f69bf56ab7c",
     "semantic_hash": ""
   },
   "src/main/resources/assets/catastrophic/textures/particle/miasma_3.png": {
-    "mtime": 1798661230.036605,
-    "seen": 1798662871.8956413,
+    "mtime": 1798663767.6667626,
+    "seen": 1798663877.6956427,
     "ast_hash": "11107cd5a67e2e5b39a11cbf0fb74308",
     "semantic_hash": ""
   },
   "src/main/resources/assets/catastrophic/textures/particle/pulse_1.png": {
-    "mtime": 1798661230.0336022,
-    "seen": 1798662871.8956468,
+    "mtime": 1798663767.6637597,
+    "seen": 1798663877.6956477,
     "ast_hash": "ef94a3c452cdd51c2cd0d4f6a4e19cb0",
     "semantic_hash": ""
   },
   "src/main/resources/assets/catastrophic/textures/particle/spark_1.png": {
-    "mtime": 1798661230.0285969,
-    "seen": 1798662871.8956478,
+    "mtime": 1798663767.659756,
+    "seen": 1798663877.6956487,
     "ast_hash": "46470c902094632ed10b110e8f31d01d",
     "semantic_hash": ""
   },
   "src/main/resources/assets/catastrophic/textures/particle/splat_1.png": {
-    "mtime": 1798661230.025594,
-    "seen": 1798662871.895649,
+    "mtime": 1798663767.6567535,
+    "seen": 1798663877.69565,
     "ast_hash": "392abcd8f9b786e36e605aba251a669d",
     "semantic_hash": ""
   },
@@ -2778,20 +2778,20 @@
     "semantic_hash": ""
   },
   "src/main/resources/assets/catastrophic/particles/flake.json": {
-    "mtime": 1798661230.032601,
-    "seen": 1798662871.894668,
+    "mtime": 1798663767.6637597,
+    "seen": 1798663877.694728,
     "ast_hash": "1b78914be3b50fa545864e278daee68d",
     "semantic_hash": ""
   },
   "src/main/resources/assets/catastrophic/particles/mote.json": {
-    "mtime": 1798661230.0315995,
-    "seen": 1798662871.8946712,
+    "mtime": 1798663767.6627588,
+    "seen": 1798663877.6947305,
     "ast_hash": "9937b48d023fed3f36d431f6e3e2a3e5",
     "semantic_hash": ""
   },
   "src/main/resources/assets/catastrophic/particles/star.json": {
-    "mtime": 1798661230.030599,
-    "seen": 1798662871.8946764,
+    "mtime": 1798663767.6607573,
+    "seen": 1798663877.6947353,
     "ast_hash": "d07760a57e4f2a453fca79a445ba9624",
     "semantic_hash": ""
   },
@@ -3216,38 +3216,38 @@
     "semantic_hash": ""
   },
   "src/main/resources/assets/catastrophic/textures/particle/flake_1.png": {
-    "mtime": 1798661230.0315995,
-    "seen": 1798662871.8956366,
+    "mtime": 1798663767.6627588,
+    "seen": 1798663877.695638,
     "ast_hash": "542ae65591c8b100b49eedf238ad317b",
     "semantic_hash": ""
   },
   "src/main/resources/assets/catastrophic/textures/particle/flake_2.png": {
-    "mtime": 1798661230.032601,
-    "seen": 1798662871.8956378,
+    "mtime": 1798663767.6627588,
+    "seen": 1798663877.6956394,
     "ast_hash": "9ad1a157f06f5d4548d21a7cefe53058",
     "semantic_hash": ""
   },
   "src/main/resources/assets/catastrophic/textures/particle/mote_1.png": {
-    "mtime": 1798661230.030599,
-    "seen": 1798662871.8956425,
+    "mtime": 1798663767.6617587,
+    "seen": 1798663877.695644,
     "ast_hash": "0ca6b02875e51a109e8ac02acf25c51a",
     "semantic_hash": ""
   },
   "src/main/resources/assets/catastrophic/textures/particle/mote_2.png": {
-    "mtime": 1798661230.030599,
-    "seen": 1798662871.895644,
+    "mtime": 1798663767.6617587,
+    "seen": 1798663877.695645,
     "ast_hash": "3bcc8bce5bc60bfebe081b698cd4b9d3",
     "semantic_hash": ""
   },
   "src/main/resources/assets/catastrophic/textures/particle/mote_3.png": {
-    "mtime": 1798661230.0315995,
-    "seen": 1798662871.8956451,
+    "mtime": 1798663767.6617587,
+    "seen": 1798663877.6956465,
     "ast_hash": "1b0915d39d62bdfba3ac8e13f4ed923b",
     "semantic_hash": ""
   },
   "src/main/resources/assets/catastrophic/textures/particle/star_1.png": {
-    "mtime": 1798661230.029598,
-    "seen": 1798662871.8956501,
+    "mtime": 1798663767.6607573,
+    "seen": 1798663877.6956513,
     "ast_hash": "f5fa2f63d268d058511a956d60eb06cf",
     "semantic_hash": ""
   },
@@ -4161,12 +4161,6 @@
     "mtime": 1798609199.9141972,
     "seen": 1798611306.6051533,
     "ast_hash": "1493ca650c924e5d265d048335ab3db5",
-    "semantic_hash": ""
-  },
-  ".claude/settings.json": {
-    "mtime": 1798600145.8368275,
-    "seen": 1798603777.9136808,
-    "ast_hash": "994876406cd6877b0b5724b58e8854bf",
     "semantic_hash": ""
   },
   "src/main/java/com/catastrophic/client/RecordPage.java": {
@@ -5526,8 +5520,8 @@
     "semantic_hash": ""
   },
   "src/main/resources/assets/catastrophic/textures/gui/hydration.png": {
-    "mtime": 1798661229.9925642,
-    "seen": 1798662871.8952873,
+    "mtime": 1798663767.5836842,
+    "seen": 1798663877.6953094,
     "ast_hash": "5c9cbcdc92022819e83d60e4b4ef4921",
     "semantic_hash": ""
   },
@@ -7260,117 +7254,99 @@
     "semantic_hash": ""
   },
   "src/main/java/com/catastrophic/world/GroundPlant.java": {
-    "mtime": 1798661155.274604,
-    "seen": 1798662871.8944647,
-    "ast_hash": "22955cfa6ce2e24e31ed0995e3c55278",
+    "mtime": 1798664715.424928,
+    "seen": 1798665194.012124,
+    "ast_hash": "7765deccdbf9699fef69829b735f00a5",
     "semantic_hash": ""
   },
   "src/main/java/com/catastrophic/world/ModPlants.java": {
-    "mtime": 1798661155.2535849,
-    "seen": 1798662871.8944669,
-    "ast_hash": "31278a2f6a1e908612b97d6cfc7920d7",
-    "semantic_hash": ""
-  },
-  "src/main/java/com/catastrophic/world/TrunkFeature.java": {
-    "mtime": 1798661391.5847833,
-    "seen": 1798662871.8944683,
-    "ast_hash": "e1c7a6ecd59595dccb3856f8f8266491",
-    "semantic_hash": ""
-  },
-  "src/main/java/com/catastrophic/world/TrunkPlant.java": {
-    "mtime": 1798661155.294622,
-    "seen": 1798662871.8944697,
-    "ast_hash": "cb8d0c1ece39f05b02d596d2cfb9ff6e",
+    "mtime": 1798664715.424928,
+    "seen": 1798665194.0121257,
+    "ast_hash": "c375a8af73757449676c5ea960611f69",
     "semantic_hash": ""
   },
   "src/main/resources/assets/catastrophic/blockstates/wild_caapi.json": {
-    "mtime": 1798661232.40792,
-    "seen": 1798662871.894471,
-    "ast_hash": "e528f4551957dbc3f9e0297c4b0a8153",
+    "mtime": 1798664717.0378275,
+    "seen": 1798665194.0121324,
+    "ast_hash": "26848abd3b9e2d520232fb47883dbee8",
     "semantic_hash": ""
   },
   "src/main/resources/assets/catastrophic/blockstates/wild_chacruna.json": {
-    "mtime": 1798661232.404917,
-    "seen": 1798662871.8944724,
-    "ast_hash": "628491f50f377a41b7f7bff19c3d48e8",
+    "mtime": 1798664717.0318224,
+    "seen": 1798665194.0121338,
+    "ast_hash": "91b036a62fa6aa8fd8ecb116ad531bd6",
     "semantic_hash": ""
   },
   "src/main/resources/assets/catastrophic/blockstates/wild_iboga.json": {
-    "mtime": 1798661232.4009137,
-    "seen": 1798662871.8944745,
-    "ast_hash": "22cc0b9b4c01429b544d782d62847368",
+    "mtime": 1798664717.0298195,
+    "seen": 1798665194.0121355,
+    "ast_hash": "5086ef185f6a02114df793a9b337bfec",
     "semantic_hash": ""
   },
   "src/main/resources/assets/catastrophic/blockstates/wild_peyote.json": {
-    "mtime": 1798661232.3945296,
-    "seen": 1798662871.8944757,
-    "ast_hash": "24568eea1dc3b606ddf132752aacbd06",
+    "mtime": 1798664717.0248165,
+    "seen": 1798665194.0121367,
+    "ast_hash": "de8c81fb99b0e9eddfc02a977fa485cc",
     "semantic_hash": ""
   },
   "src/main/resources/assets/catastrophic/blockstates/wild_psilocybe.json": {
-    "mtime": 1798661232.379515,
-    "seen": 1798662871.894477,
-    "ast_hash": "1ccc2250eb69a8af26e8386fee2544e0",
+    "mtime": 1798664717.0218134,
+    "seen": 1798665194.012138,
+    "ast_hash": "e8e494533990bc534dcc5750fed2b69a",
     "semantic_hash": ""
   },
   "src/main/resources/assets/catastrophic/blockstates/wild_salvia.json": {
-    "mtime": 1798661232.3979106,
-    "seen": 1798662871.894478,
-    "ast_hash": "8f224a71d297dd375e3057036da19fd2",
+    "mtime": 1798664717.027819,
+    "seen": 1798665194.012139,
+    "ast_hash": "a39df00a15594443deffa78100cc9bcd",
     "semantic_hash": ""
   },
   "src/main/resources/assets/catastrophic/blockstates/wild_yopo.json": {
-    "mtime": 1798661232.4129236,
-    "seen": 1798662871.8944795,
-    "ast_hash": "4023b3601b302a7dfc7ae9d9f8b32263",
-    "semantic_hash": ""
-  },
-  "src/main/resources/assets/catastrophic/models/block/on_trunk.json": {
-    "mtime": 1798661232.3785136,
-    "seen": 1798662871.8944855,
-    "ast_hash": "ee160147868c9ccaa09aba83232240e2",
+    "mtime": 1798664717.0428329,
+    "seen": 1798665194.0121408,
+    "ast_hash": "f3174efe6f84d7dca61214e263d0495e",
     "semantic_hash": ""
   },
   "src/main/resources/assets/catastrophic/models/block/wild_caapi.json": {
-    "mtime": 1798661232.4069192,
-    "seen": 1798662871.8944867,
-    "ast_hash": "5db87d8ee5154dfb7654bccc6c91c04a",
+    "mtime": 1798664717.0168083,
+    "seen": 1798665194.012147,
+    "ast_hash": "00e38238da9575c0e04006590a6e5101",
     "semantic_hash": ""
   },
   "src/main/resources/assets/catastrophic/models/block/wild_chacruna.json": {
-    "mtime": 1798661232.4039168,
-    "seen": 1798662871.894488,
+    "mtime": 1798664717.0208127,
+    "seen": 1798665194.0121503,
     "ast_hash": "4cefb97940eea6f2735e96fc07aaa52c",
     "semantic_hash": ""
   },
   "src/main/resources/assets/catastrophic/models/block/wild_iboga.json": {
-    "mtime": 1798661232.4009137,
-    "seen": 1798662871.8944898,
+    "mtime": 1798664717.0198119,
+    "seen": 1798665194.0121539,
     "ast_hash": "f3e221a1e74834708069963ab128e46d",
     "semantic_hash": ""
   },
   "src/main/resources/assets/catastrophic/models/block/wild_peyote.json": {
-    "mtime": 1798661232.3945296,
-    "seen": 1798662871.8944914,
-    "ast_hash": "75626d9563e59feb464eee3438108435",
+    "mtime": 1798664717.0148072,
+    "seen": 1798665194.012157,
+    "ast_hash": "47a25385e11b653ddfe679b60087a7c2",
     "semantic_hash": ""
   },
   "src/main/resources/assets/catastrophic/models/block/wild_psilocybe.json": {
-    "mtime": 1798661232.379515,
-    "seen": 1798662871.8944929,
+    "mtime": 1798664717.0178094,
+    "seen": 1798665194.0121605,
     "ast_hash": "1d2eb96b55207417c0fdd9b5620ca771",
     "semantic_hash": ""
   },
   "src/main/resources/assets/catastrophic/models/block/wild_salvia.json": {
-    "mtime": 1798661232.3979106,
-    "seen": 1798662871.8944948,
+    "mtime": 1798664717.0188105,
+    "seen": 1798665194.0121636,
     "ast_hash": "cc4563442e28dc1800930602e0a45925",
     "semantic_hash": ""
   },
   "src/main/resources/assets/catastrophic/models/block/wild_yopo.json": {
-    "mtime": 1798661232.4119234,
-    "seen": 1798662871.8944962,
-    "ast_hash": "3c4bd0720afb9e213455b01e520b1aaf",
+    "mtime": 1798664717.0168083,
+    "seen": 1798665194.0121665,
+    "ast_hash": "adf9e14923cb9f38bee3163fd03eb024",
     "semantic_hash": ""
   },
   "src/main/resources/assets/catastrophic/models/item/blister_pack.json": {
@@ -7578,86 +7554,86 @@
     "semantic_hash": ""
   },
   "src/main/resources/data/catastrophic/forge/biome_modifier/wild_caapi.json": {
-    "mtime": 1798661232.4119234,
-    "seen": 1798662871.8948674,
+    "mtime": 1798664717.0428329,
+    "seen": 1798665194.012557,
     "ast_hash": "3f864fb882ea61f72ae513b9b3d2fd94",
     "semantic_hash": ""
   },
   "src/main/resources/data/catastrophic/forge/biome_modifier/wild_chacruna.json": {
-    "mtime": 1798661232.4069192,
-    "seen": 1798662871.8948689,
+    "mtime": 1798664717.0368266,
+    "seen": 1798665194.012559,
     "ast_hash": "fc2c99c95ac2b66a7566bab6bed6befc",
     "semantic_hash": ""
   },
   "src/main/resources/data/catastrophic/forge/biome_modifier/wild_iboga.json": {
-    "mtime": 1798661232.4029152,
-    "seen": 1798662871.8948703,
+    "mtime": 1798664717.0318224,
+    "seen": 1798665194.0125604,
     "ast_hash": "8ccb9646c600dc2e95042425cd35d7b9",
     "semantic_hash": ""
   },
   "src/main/resources/data/catastrophic/forge/biome_modifier/wild_peyote.json": {
-    "mtime": 1798661232.3969102,
-    "seen": 1798662871.8948727,
+    "mtime": 1798664717.0268185,
+    "seen": 1798665194.012562,
     "ast_hash": "b9ae9eab0a0fc811af869d613d072163",
     "semantic_hash": ""
   },
   "src/main/resources/data/catastrophic/forge/biome_modifier/wild_psilocybe.json": {
-    "mtime": 1798661232.3935287,
-    "seen": 1798662871.8948739,
+    "mtime": 1798664717.023814,
+    "seen": 1798665194.0125637,
     "ast_hash": "b11a59be3d7a0bf3cc0682516bbb7014",
     "semantic_hash": ""
   },
   "src/main/resources/data/catastrophic/forge/biome_modifier/wild_salvia.json": {
-    "mtime": 1798661232.399913,
-    "seen": 1798662871.8948748,
+    "mtime": 1798664717.0288203,
+    "seen": 1798665194.0125651,
     "ast_hash": "73be4f4edf698b7956f12edfa3cbb900",
     "semantic_hash": ""
   },
   "src/main/resources/data/catastrophic/forge/biome_modifier/wild_yopo.json": {
-    "mtime": 1798661232.4149258,
-    "seen": 1798662871.8948762,
+    "mtime": 1798664717.0448344,
+    "seen": 1798665194.0125666,
     "ast_hash": "7c1a802178369eebcfb7089f07593d51",
     "semantic_hash": ""
   },
   "src/main/resources/data/catastrophic/loot_tables/blocks/wild_caapi.json": {
-    "mtime": 1798661232.4089208,
-    "seen": 1798662871.8948772,
+    "mtime": 1798664717.0388284,
+    "seen": 1798665194.0125678,
     "ast_hash": "9fab1a3b4d83a0ab882b5a7a10454945",
     "semantic_hash": ""
   },
   "src/main/resources/data/catastrophic/loot_tables/blocks/wild_chacruna.json": {
-    "mtime": 1798661232.404917,
-    "seen": 1798662871.8948784,
+    "mtime": 1798664717.0318224,
+    "seen": 1798665194.0125692,
     "ast_hash": "fcd965b6ab49e45c213ee5fc7b00fe08",
     "semantic_hash": ""
   },
   "src/main/resources/data/catastrophic/loot_tables/blocks/wild_iboga.json": {
-    "mtime": 1798661232.4019141,
-    "seen": 1798662871.8948796,
+    "mtime": 1798664717.0298195,
+    "seen": 1798665194.0125706,
     "ast_hash": "e0e9342fc7000762f70762a7c98f83b2",
     "semantic_hash": ""
   },
   "src/main/resources/data/catastrophic/loot_tables/blocks/wild_peyote.json": {
-    "mtime": 1798661232.3959072,
-    "seen": 1798662871.894881,
+    "mtime": 1798664717.0248165,
+    "seen": 1798665194.0125725,
     "ast_hash": "58cbc1e5bfb7d5ce7aac08ab339d3846",
     "semantic_hash": ""
   },
   "src/main/resources/data/catastrophic/loot_tables/blocks/wild_psilocybe.json": {
-    "mtime": 1798661232.380515,
-    "seen": 1798662871.8948822,
+    "mtime": 1798664717.022815,
+    "seen": 1798665194.0125742,
     "ast_hash": "8035d389606f0d1d1e899697361843aa",
     "semantic_hash": ""
   },
   "src/main/resources/data/catastrophic/loot_tables/blocks/wild_salvia.json": {
-    "mtime": 1798661232.3989115,
-    "seen": 1798662871.8948834,
+    "mtime": 1798664717.027819,
+    "seen": 1798665194.0125754,
     "ast_hash": "4c60f624c719f4d6ac3cc70ce48bb639",
     "semantic_hash": ""
   },
   "src/main/resources/data/catastrophic/loot_tables/blocks/wild_yopo.json": {
-    "mtime": 1798661232.4129236,
-    "seen": 1798662871.8948843,
+    "mtime": 1798664717.0438347,
+    "seen": 1798665194.0125768,
     "ast_hash": "8b0040aef39a62eaacf8fb66e8bc3d8b",
     "semantic_hash": ""
   },
@@ -7758,177 +7734,177 @@
     "semantic_hash": ""
   },
   "src/main/resources/data/catastrophic/tags/worldgen/biome/has_wild_caapi.json": {
-    "mtime": 1798661232.4099212,
-    "seen": 1798662871.895042,
+    "mtime": 1798664717.0418308,
+    "seen": 1798665194.0127265,
     "ast_hash": "5c79b725fbe55f8956a3aac518efd230",
     "semantic_hash": ""
   },
   "src/main/resources/data/catastrophic/tags/worldgen/biome/has_wild_chacruna.json": {
-    "mtime": 1798661232.404917,
-    "seen": 1798662871.8950438,
+    "mtime": 1798664717.0358262,
+    "seen": 1798665194.0127287,
     "ast_hash": "f298e0a66411a6163f9398bbb8cc588b",
     "semantic_hash": ""
   },
   "src/main/resources/data/catastrophic/tags/worldgen/biome/has_wild_iboga.json": {
-    "mtime": 1798661232.4019141,
-    "seen": 1798662871.895045,
+    "mtime": 1798664717.0298195,
+    "seen": 1798665194.0127301,
     "ast_hash": "a3707e459df2d978c31d13f58b6f73fc",
     "semantic_hash": ""
   },
   "src/main/resources/data/catastrophic/tags/worldgen/biome/has_wild_peyote.json": {
-    "mtime": 1798661232.3959072,
-    "seen": 1798662871.8950467,
+    "mtime": 1798664717.0258172,
+    "seen": 1798665194.0127316,
     "ast_hash": "56afd647881a72cab839f877b683bfc7",
     "semantic_hash": ""
   },
   "src/main/resources/data/catastrophic/tags/worldgen/biome/has_wild_psilocybe.json": {
-    "mtime": 1798661232.3815157,
-    "seen": 1798662871.8950477,
+    "mtime": 1798664717.022815,
+    "seen": 1798665194.012733,
     "ast_hash": "2b74d0e96793aa24d91f53d3ba38b511",
     "semantic_hash": ""
   },
   "src/main/resources/data/catastrophic/tags/worldgen/biome/has_wild_salvia.json": {
-    "mtime": 1798661232.3989115,
-    "seen": 1798662871.8950493,
+    "mtime": 1798664717.027819,
+    "seen": 1798665194.0127347,
     "ast_hash": "d4e04563b3286eda37b4219913fbd23d",
     "semantic_hash": ""
   },
   "src/main/resources/data/catastrophic/tags/worldgen/biome/has_wild_yopo.json": {
-    "mtime": 1798661232.4139247,
-    "seen": 1798662871.89505,
+    "mtime": 1798664717.0438347,
+    "seen": 1798665194.012736,
     "ast_hash": "aeb0aed9e1293bf6df7fb863614705de",
     "semantic_hash": ""
   },
   "src/main/resources/data/catastrophic/worldgen/configured_feature/wild_caapi.json": {
-    "mtime": 1798661232.4099212,
-    "seen": 1798662871.8950517,
-    "ast_hash": "65baa57fe73775fff4304fd44f1ee168",
+    "mtime": 1798664717.0418308,
+    "seen": 1798665194.0127373,
+    "ast_hash": "55ba0a99cea5c0532741a9d31f140c11",
     "semantic_hash": ""
   },
   "src/main/resources/data/catastrophic/worldgen/configured_feature/wild_chacruna.json": {
-    "mtime": 1798661232.4059174,
-    "seen": 1798662871.895053,
+    "mtime": 1798664717.0368266,
+    "seen": 1798665194.0127385,
     "ast_hash": "3f7b3b737c0a09f47d82d1bc3652415d",
     "semantic_hash": ""
   },
   "src/main/resources/data/catastrophic/worldgen/configured_feature/wild_iboga.json": {
-    "mtime": 1798661232.4029152,
-    "seen": 1798662871.895054,
+    "mtime": 1798664717.030821,
+    "seen": 1798665194.01274,
     "ast_hash": "6175af1f9655cb11dc647ab8e14d2a3c",
     "semantic_hash": ""
   },
   "src/main/resources/data/catastrophic/worldgen/configured_feature/wild_peyote.json": {
-    "mtime": 1798661232.3959072,
-    "seen": 1798662871.895055,
+    "mtime": 1798664717.0258172,
+    "seen": 1798665194.012741,
     "ast_hash": "bf7c85655e8d96ab64805e1020ea98de",
     "semantic_hash": ""
   },
   "src/main/resources/data/catastrophic/worldgen/configured_feature/wild_psilocybe.json": {
-    "mtime": 1798661232.3925264,
-    "seen": 1798662871.8950565,
+    "mtime": 1798664717.023814,
+    "seen": 1798665194.0127423,
     "ast_hash": "0a06d4e575b9a16f6a75c8e8a0c8d017",
     "semantic_hash": ""
   },
   "src/main/resources/data/catastrophic/worldgen/configured_feature/wild_salvia.json": {
-    "mtime": 1798661232.399913,
-    "seen": 1798662871.8950577,
+    "mtime": 1798664717.0288203,
+    "seen": 1798665194.0127437,
     "ast_hash": "26041f077d251b7776e133b49aa1b74d",
     "semantic_hash": ""
   },
   "src/main/resources/data/catastrophic/worldgen/configured_feature/wild_yopo.json": {
-    "mtime": 1798661232.4139247,
-    "seen": 1798662871.8950586,
-    "ast_hash": "ee392ad6d5ad38c4045c1c61aa750014",
+    "mtime": 1798664717.0448344,
+    "seen": 1798665194.012745,
+    "ast_hash": "45265fc6c659c5167b6e2de55c35ddbd",
     "semantic_hash": ""
   },
   "src/main/resources/data/catastrophic/worldgen/placed_feature/wild_caapi.json": {
-    "mtime": 1798661232.4109223,
-    "seen": 1798662871.89506,
+    "mtime": 1798664717.0428329,
+    "seen": 1798665194.0127466,
     "ast_hash": "f13839a55102714a14f3a16431057da9",
     "semantic_hash": ""
   },
   "src/main/resources/data/catastrophic/worldgen/placed_feature/wild_chacruna.json": {
-    "mtime": 1798661232.4059174,
-    "seen": 1798662871.8950613,
+    "mtime": 1798664717.0368266,
+    "seen": 1798665194.0127478,
     "ast_hash": "74c756f797dac31512f04aa224f18f1a",
     "semantic_hash": ""
   },
   "src/main/resources/data/catastrophic/worldgen/placed_feature/wild_iboga.json": {
-    "mtime": 1798661232.4029152,
-    "seen": 1798662871.8950622,
+    "mtime": 1798664717.030821,
+    "seen": 1798665194.0127487,
     "ast_hash": "7d9e1ad0b41fe4bd64c358d939c4b5a9",
     "semantic_hash": ""
   },
   "src/main/resources/data/catastrophic/worldgen/placed_feature/wild_peyote.json": {
-    "mtime": 1798661232.3969102,
-    "seen": 1798662871.8950634,
+    "mtime": 1798664717.0268185,
+    "seen": 1798665194.0127504,
     "ast_hash": "4807b570f70dc078b938629b35989eaa",
     "semantic_hash": ""
   },
   "src/main/resources/data/catastrophic/worldgen/placed_feature/wild_psilocybe.json": {
-    "mtime": 1798661232.3925264,
-    "seen": 1798662871.8950646,
+    "mtime": 1798664717.023814,
+    "seen": 1798665194.0127516,
     "ast_hash": "80645427b913e686451bc416f4dc4235",
     "semantic_hash": ""
   },
   "src/main/resources/data/catastrophic/worldgen/placed_feature/wild_salvia.json": {
-    "mtime": 1798661232.399913,
-    "seen": 1798662871.8950655,
+    "mtime": 1798664717.0288203,
+    "seen": 1798665194.012753,
     "ast_hash": "d77316eeaba79bd706c407ea9526e9f4",
     "semantic_hash": ""
   },
   "src/main/resources/data/catastrophic/worldgen/placed_feature/wild_yopo.json": {
-    "mtime": 1798661232.4139247,
-    "seen": 1798662871.8950675,
+    "mtime": 1798664717.0448344,
+    "seen": 1798665194.0127542,
     "ast_hash": "85bb3184837a2049aa887cf84affe3a6",
     "semantic_hash": ""
   },
   "src/main/resources/assets/catastrophic/textures/block/wild_caapi.png": {
-    "mtime": 1798661230.114675,
-    "seen": 1798662871.8950999,
-    "ast_hash": "342bf718dbe3a15f7bf97f58786baa40",
+    "mtime": 1798664716.997791,
+    "seen": 1798665194.0127866,
+    "ast_hash": "ec845ef8277678cafbe31a04da6934e5",
     "semantic_hash": ""
   },
   "src/main/resources/assets/catastrophic/textures/block/wild_chacruna.png": {
-    "mtime": 1798661230.1116724,
-    "seen": 1798662871.895101,
-    "ast_hash": "275f14fae064fae2ae69cc723d12c463",
+    "mtime": 1798664716.9957902,
+    "seen": 1798665194.0127912,
+    "ast_hash": "0b6bfe630b3ae9a9e7cbecc02850b7bb",
     "semantic_hash": ""
   },
   "src/main/resources/assets/catastrophic/textures/block/wild_iboga.png": {
-    "mtime": 1798661230.1106713,
-    "seen": 1798662871.8951025,
-    "ast_hash": "6d670aaa21e0c08e615e7fb3422b3c35",
+    "mtime": 1798664716.994789,
+    "seen": 1798665194.0127935,
+    "ast_hash": "4bd89e46133135d0d0985c090025437c",
     "semantic_hash": ""
   },
   "src/main/resources/assets/catastrophic/textures/block/wild_peyote.png": {
-    "mtime": 1798661230.1096702,
-    "seen": 1798662871.8951035,
-    "ast_hash": "45238914f6cefbf1668bfe66c14e0a6a",
+    "mtime": 1798664716.9967906,
+    "seen": 1798665194.0127957,
+    "ast_hash": "f1415094d379f60a5a29382ba1ece5a5",
     "semantic_hash": ""
   },
   "src/main/resources/assets/catastrophic/textures/block/wild_psilocybe.png": {
-    "mtime": 1798661230.1096702,
-    "seen": 1798662871.8951051,
-    "ast_hash": "bfc8d801fa4f23d9cf86428c46f12698",
+    "mtime": 1798664716.9907854,
+    "seen": 1798665194.012797,
+    "ast_hash": "aa62bdecaf77e41108d2b6dfb174a157",
     "semantic_hash": ""
   },
   "src/main/resources/assets/catastrophic/textures/block/wild_salvia.png": {
-    "mtime": 1798661230.1106713,
-    "seen": 1798662871.895106,
-    "ast_hash": "7490f38d9cb61a7be357c4e60ed25f46",
+    "mtime": 1798664716.9927876,
+    "seen": 1798665194.0128002,
+    "ast_hash": "a0d8ed98f191f86d5ad2b1f4ccc788fc",
     "semantic_hash": ""
   },
   "src/main/resources/assets/catastrophic/textures/block/wild_yopo.png": {
-    "mtime": 1798661230.1156766,
-    "seen": 1798662871.895107,
-    "ast_hash": "da713a84954e13fe8dd1ee9da46d9426",
+    "mtime": 1798664717.012806,
+    "seen": 1798665194.0128028,
+    "ast_hash": "b2cd74a5a98a527f278633167778e1f8",
     "semantic_hash": ""
   },
   "src/main/resources/assets/catastrophic/textures/gui/temperature.png": {
-    "mtime": 1798661230.0185888,
-    "seen": 1798662871.895289,
-    "ast_hash": "2f52c87103df0214599610cd76e39c8b",
+    "mtime": 1798663767.648746,
+    "seen": 1798663877.6953115,
+    "ast_hash": "d06c9f89587b25f11185a00a6e9de930",
     "semantic_hash": ""
   },
   "src/main/resources/assets/catastrophic/textures/item/blister_pack.png": {
@@ -8043,6 +8019,114 @@
     "mtime": 1798662606.7822318,
     "seen": 1798662871.8955846,
     "ast_hash": "445480fe3fce6d712cc15660356615c2",
+    "semantic_hash": ""
+  },
+  "src/main/java/com/catastrophic/world/TreeFeature.java": {
+    "mtime": 1798664715.4239268,
+    "seen": 1798665194.0121286,
+    "ast_hash": "a36782fe523280214787a9f208c63007",
+    "semantic_hash": ""
+  },
+  "src/main/java/com/catastrophic/world/TreePlant.java": {
+    "mtime": 1798664715.4239268,
+    "seen": 1798665194.0121303,
+    "ast_hash": "efc15f9a2351e565969cb6b250f03125",
+    "semantic_hash": ""
+  },
+  "src/main/resources/assets/catastrophic/models/block/wild_caapi_hanging.json": {
+    "mtime": 1798664717.0168083,
+    "seen": 1798665194.0121481,
+    "ast_hash": "b44c81ef6e216483a26d586dc4d140c0",
+    "semantic_hash": ""
+  },
+  "src/main/resources/assets/catastrophic/models/block/wild_chacruna_2.json": {
+    "mtime": 1798664717.0208127,
+    "seen": 1798665194.0121517,
+    "ast_hash": "cc7bb8c9dce978ac5dd4ab8870a1f968",
+    "semantic_hash": ""
+  },
+  "src/main/resources/assets/catastrophic/models/block/wild_iboga_2.json": {
+    "mtime": 1798664717.0208127,
+    "seen": 1798665194.0121553,
+    "ast_hash": "3ee8786e2b45ebb2a174e071045d5ec6",
+    "semantic_hash": ""
+  },
+  "src/main/resources/assets/catastrophic/models/block/wild_peyote_2.json": {
+    "mtime": 1798664717.0158086,
+    "seen": 1798665194.0121586,
+    "ast_hash": "a653c1a305a544d0354876608e827831",
+    "semantic_hash": ""
+  },
+  "src/main/resources/assets/catastrophic/models/block/wild_psilocybe_2.json": {
+    "mtime": 1798664717.0188105,
+    "seen": 1798665194.0121617,
+    "ast_hash": "9d4eb152bc8a123637cb924e5b4d4948",
+    "semantic_hash": ""
+  },
+  "src/main/resources/assets/catastrophic/models/block/wild_salvia_2.json": {
+    "mtime": 1798664717.0198119,
+    "seen": 1798665194.0121648,
+    "ast_hash": "362db43be61b0ecfa5a26808598ff6ad",
+    "semantic_hash": ""
+  },
+  "src/main/resources/assets/catastrophic/models/block/wild_yopo_hanging.json": {
+    "mtime": 1798664717.0178094,
+    "seen": 1798665194.0121677,
+    "ast_hash": "7b82b0f0267820d9a0cc93ec0e559a82",
+    "semantic_hash": ""
+  },
+  "tools/plant_art.py": {
+    "mtime": 1798664685.663085,
+    "seen": 1798665194.0127745,
+    "ast_hash": "b46307ea521ff3f109bf1ddfbfbba5a5",
+    "semantic_hash": ""
+  },
+  "src/main/resources/assets/catastrophic/textures/block/wild_caapi_climbing.png": {
+    "mtime": 1798664717.0118046,
+    "seen": 1798665194.0127878,
+    "ast_hash": "2cf9c2f857796bf50c05b16876e27f51",
+    "semantic_hash": ""
+  },
+  "src/main/resources/assets/catastrophic/textures/block/wild_caapi_hanging.png": {
+    "mtime": 1798664717.012806,
+    "seen": 1798665194.0127892,
+    "ast_hash": "ce4f488ac392e3c67eb84e4e0c858de0",
+    "semantic_hash": ""
+  },
+  "src/main/resources/assets/catastrophic/textures/block/wild_chacruna_2.png": {
+    "mtime": 1798664716.9967906,
+    "seen": 1798665194.012792,
+    "ast_hash": "50eb5d206fe0317279ff74062798b867",
+    "semantic_hash": ""
+  },
+  "src/main/resources/assets/catastrophic/textures/block/wild_iboga_2.png": {
+    "mtime": 1798664716.994789,
+    "seen": 1798665194.0127943,
+    "ast_hash": "cf820e271f6861334abf9bdee0ef0be8",
+    "semantic_hash": ""
+  },
+  "src/main/resources/assets/catastrophic/textures/block/wild_psilocybe_2.png": {
+    "mtime": 1798664716.991785,
+    "seen": 1798665194.0127988,
+    "ast_hash": "fc157c63ff7704a936cac3d7057a2b1a",
+    "semantic_hash": ""
+  },
+  "src/main/resources/assets/catastrophic/textures/block/wild_salvia_2.png": {
+    "mtime": 1798664716.9937878,
+    "seen": 1798665194.0128016,
+    "ast_hash": "cefbc435ca0a67d90a7ae6fcc2e43373",
+    "semantic_hash": ""
+  },
+  "src/main/resources/assets/catastrophic/textures/block/wild_yopo_hanging.png": {
+    "mtime": 1798664717.0138066,
+    "seen": 1798665194.0128038,
+    "ast_hash": "9305370d11308c041fedf7cd1c8c6cc5",
+    "semantic_hash": ""
+  },
+  "src/main/resources/assets/catastrophic/textures/block/wild_yopo_leaves.png": {
+    "mtime": 1798664717.0138066,
+    "seen": 1798665194.0128047,
+    "ast_hash": "c0000e1858b28d103b44b60cfc512bad",
     "semantic_hash": ""
   }
 }

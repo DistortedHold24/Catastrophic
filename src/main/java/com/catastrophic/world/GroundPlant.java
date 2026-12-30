@@ -11,19 +11,20 @@ import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.BushBlock;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.HitResult;
+import net.minecraft.world.phys.Vec3;
 import net.minecraft.world.phys.shapes.CollisionContext;
 import net.minecraft.world.phys.shapes.VoxelShape;
 
 /** A wild plant that stands on the soil it likes. There is no item to plant it again, only what it gives. */
 final class GroundPlant extends BushBlock {
-    private static final VoxelShape SHAPE = box(3, 0, 3, 13, 12, 13);
-
+    private final VoxelShape shape;
     private final Supplier<Item> gives;
     private final TagKey<Block>[] soils;
 
     @SafeVarargs
-    GroundPlant(Properties properties, Supplier<Item> gives, TagKey<Block>... soils) {
+    GroundPlant(Properties properties, int high, Supplier<Item> gives, TagKey<Block>... soils) {
         super(properties);
+        shape = box(3, 0, 3, 13, high, 13);
         this.gives = gives;
         this.soils = soils;
     }
@@ -36,7 +37,8 @@ final class GroundPlant extends BushBlock {
 
     @Override
     public VoxelShape getShape(BlockState state, BlockGetter level, BlockPos pos, CollisionContext context) {
-        return SHAPE;
+        Vec3 aside = state.getOffset(level, pos); // Like flowers, none stands quite in the middle.
+        return shape.move(aside.x, aside.y, aside.z);
     }
 
     @Override

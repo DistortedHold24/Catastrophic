@@ -1727,5 +1727,8 @@
   "block.catastrophic.wild_iboga": "Wild Iboga",
   "block.catastrophic.wild_chacruna": "Chacruna Shrub",
   "block.catastrophic.wild_caapi": "Caapi Vine",
-  "block.catastrophic.wild_yopo": "Yopo Pods"
+  "block.catastrophic.wild_yopo": "Yopo Pods",
+  "condition.catastrophic.panic": "Panic",
+  "condition.catastrophic.panic.desc": "Your heart runs from something that is not there. Your arms and legs are like water.",
+  "config.catastrophic.drugs.psychedelicPanic": "Panic on a journey"
 }

@@ -106,6 +106,8 @@ public final class HealthState {
     public Journey journey = Journey.LYSERGIDE;
     /** What makes this journey different from every other. */
     public int tripSeed;
+    /** A journey went wrong. The fear stays until the last of the drug has left the blood. */
+    public boolean panicking;
     /** The hand that was the better one before it was lost: 0 while both are there, 1 left, 2 right. */
     public byte lostHand;
     /** Strength left, 0 to 100. */
@@ -300,6 +302,16 @@ public final class HealthState {
         stress = Math.max(0, stress - 30);
     }
 
+    /** How much of a psychedelic is still at work, 0 to 1. It lets go slowly, long after the pictures are gone. */
+    private float influence() {
+        return travelling() ? 1 : Mth.sqrt(Math.min(1, drug(Drug.PSYCHEDELIC) / 60));
+    }
+
+    /** The fear that a journey brought and medicine left, 0 to 1. */
+    public float dread() {
+        return panicking ? influence() * (1 - relief(Episode.PANIC)) : 0;
+    }
+
     /** The same numbers for everybody who asks during one wave, others in the next, and others again on every journey. */
     public RandomSource luck() {
         return RandomSource.create(HashCommon.mix(tripSeed + wave));
@@ -309,10 +321,13 @@ public final class HealthState {
         wave++;
         lull = 0;
         tripLength = trip = Math.min(Config.TRIP.get(), journey.seconds * (0.75F + luck().nextFloat() * 0.5F)) * share;
+        // Drawn from the seed: a forecast has no chance of its own.
+        if (RandomSource.create(HashCommon.mix(tripSeed - 31 * wave)).nextFloat() < Config.PANIC.get() * (1 + stress / 100) / waves) panicking = true;
     }
 
     /** @return true if a wave begins now */
     boolean journeyOn(float seconds) {
+        if (!travelling() && drug(Drug.PSYCHEDELIC) <= 0.5F) panicking = false;
         if (trip > 0) {
             trip = Math.max(0, trip - seconds);
             if (trip <= 0 && wave < waves) lull = journey.rest;
@@ -511,7 +526,7 @@ public final class HealthState {
             case MIGRAINE -> Math.min(0.95F, drug(Drug.SUMATRIPTAN) / 40);
             case PHANTOM_PAIN -> Math.min(0.9F, drug(Drug.GABAPENTIN) / 45);
             case ANGINA -> Math.min(0.9F, drug(Drug.NITROGLYCERIN) / 35);
-            case PANIC -> Math.min(0.9F, drug(Drug.DEXMEDETOMIDINE) / 40);
+            case PANIC -> Math.min(0.9F, Math.max(drug(Drug.DEXMEDETOMIDINE) / 40, drug(Drug.DIAZEPAM) / 50));
             case ANAPHYLAXIS -> Math.min(0.5F, drug(Drug.SALBUTAMOL) / 70);
             default -> 0;
         };
@@ -608,12 +623,12 @@ public final class HealthState {
     public float legFunction() {
         float total = 0;
         for (BodyPart part : BodyPart.ALL) if (part.isLeg()) total += limb(part).function();
-        return total / 6 * Mth.clamp(organ(Organ.SPINE) / 40, 0, 1) * (episode == Episode.CRAMP ? 0.4F : 1) * stiffness() * (1 - 0.3F * hypotension());
+        return total / 6 * Mth.clamp(organ(Organ.SPINE) / 40, 0, 1) * (episode == Episode.CRAMP ? 0.4F : 1) * stiffness() * strength() * (1 - 0.3F * hypotension());
     }
 
     public float armFunction(boolean right) {
         // Whatever is left has to do what the better hand used to.
-        return stiffness() * (lostHand == 0 ? 1 : 0.8F) * (1 - 0.3F * hypotension()) * (right ? Math.min(limb(BodyPart.RIGHT_UPPER_ARM).function(), limb(BodyPart.RIGHT_FOREARM).function())
+        return stiffness() * strength() * (lostHand == 0 ? 1 : 0.8F) * (1 - 0.3F * hypotension()) * (right ? Math.min(limb(BodyPart.RIGHT_UPPER_ARM).function(), limb(BodyPart.RIGHT_FOREARM).function())
                 : Math.min(limb(BodyPart.LEFT_UPPER_ARM).function(), limb(BodyPart.LEFT_FOREARM).function()));
     }
 
@@ -622,9 +637,14 @@ public final class HealthState {
         return Mth.clamp(1 - Math.max(0, 35 - temperature) * 0.07F - Math.max(0, temperature - 39.5F) * 0.1F, 0.4F, 1);
     }
 
+    /** What a psychedelic leaves of every movement. Fear takes far more than the drug alone. */
+    private float strength() {
+        return 1 - 0.12F * influence() - 0.33F * dread();
+    }
+
     /** How much this person's hands shake, 0 to 1. */
     public float tremor() {
-        return Mth.clamp(pain * 0.005F + brain.cte * 0.005F + brain.concussion * 0.004F + (inWithdrawal() ? 0.35F : 0)
+        return Mth.clamp(pain * 0.005F + brain.cte * 0.005F + brain.concussion * 0.004F + (inWithdrawal() ? 0.35F : 0) + dread() * 0.25F
                 + drug(Drug.EPINEPHRINE) * 0.003F + (100 - consciousness) * 0.004F + Mth.clamp(35.5F - temperature, 0, 3) * 0.12F
                 + brain.lobe(Lobe.CEREBELLUM) * 0.005F + Math.max(0, 35 - vigor()) * 0.006F + brain.delirium * 0.003F
                 + overdose(Drug.HALOPERIDOL) * 0.6F - Math.min(0.2F, drug(Drug.DIAZEPAM) * 0.003F), 0, 1);
@@ -778,6 +798,7 @@ public final class HealthState {
         tag.putFloat("lull", lull);
         tag.putString("journey", journey.name());
         tag.putInt("tripSeed", tripSeed);
+        tag.putBoolean("panicking", panicking);
         tag.putByte("lostHand", lostHand);
         CompoundTag causes = new CompoundTag();
         for (Episode each : Episode.ALL) if (building[each.ordinal()] > 0) causes.putFloat(each.name(), building[each.ordinal()]);
@@ -856,6 +877,7 @@ public final class HealthState {
         waves = tag.getInt("waves");
         lull = tag.getFloat("lull");
         tripSeed = tag.getInt("tripSeed");
+        panicking = tag.getBoolean("panicking");
         journey = Journey.LYSERGIDE;
         for (Journey each : Journey.ALL) if (each.name().equals(tag.getString("journey"))) journey = each;
         lostHand = tag.getByte("lostHand");
