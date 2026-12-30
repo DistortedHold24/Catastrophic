@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    " S ",
+    " SI",
+    "I  "
+  ],
+  "key": {
+    "S": {
+      "item": "catastrophic:surgical_steel"
+    },
+    "I": {
+      "tag": "forge:ingots/iron"
+    }
+  },
+  "result": {
+    "item": "catastrophic:joint_wrench",
+    "count": 1
+  }
+}

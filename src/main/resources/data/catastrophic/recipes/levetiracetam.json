@@ -1,0 +1,23 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "AS ",
+    "AVS"
+  ],
+  "key": {
+    "A": {
+      "item": "minecraft:amethyst_shard"
+    },
+    "S": {
+      "item": "minecraft:scute"
+    },
+    "V": {
+      "item": "catastrophic:empty_vial"
+    }
+  },
+  "result": {
+    "item": "catastrophic:levetiracetam",
+    "count": 1
+  }
+}

@@ -1,0 +1,939 @@
+{
+  "heartbeat": {
+    "subtitle": "subtitles.catastrophic.heartbeat",
+    "sounds": [
+      "catastrophic:heartbeat_1",
+      "catastrophic:heartbeat_2",
+      "catastrophic:heartbeat_3"
+    ]
+  },
+  "tinnitus": {
+    "subtitle": "subtitles.catastrophic.tinnitus",
+    "sounds": [
+      "catastrophic:tinnitus"
+    ]
+  },
+  "monitor_beep": {
+    "subtitle": "subtitles.catastrophic.monitor_beep",
+    "sounds": [
+      "catastrophic:monitor_beep"
+    ]
+  },
+  "flatline": {
+    "subtitle": "subtitles.catastrophic.flatline",
+    "sounds": [
+      "catastrophic:flatline"
+    ]
+  },
+  "bone_crack": {
+    "subtitle": "subtitles.catastrophic.bone_crack",
+    "sounds": [
+      "catastrophic:bone_crack_1",
+      "catastrophic:bone_crack_2",
+      "catastrophic:bone_crack_3",
+      "catastrophic:bone_crack_4"
+    ]
+  },
+  "joint_pop": {
+    "subtitle": "subtitles.catastrophic.joint_pop",
+    "sounds": [
+      "catastrophic:joint_pop_1",
+      "catastrophic:joint_pop_2",
+      "catastrophic:joint_pop_3"
+    ]
+  },
+  "shock": {
+    "subtitle": "subtitles.catastrophic.shock",
+    "sounds": [
+      "catastrophic:shock_1",
+      "catastrophic:shock_2"
+    ]
+  },
+  "drill": {
+    "subtitle": "subtitles.catastrophic.drill",
+    "sounds": [
+      "catastrophic:drill_1",
+      "catastrophic:drill_2",
+      "catastrophic:drill_3"
+    ]
+  },
+  "flesh_hit": {
+    "subtitle": "subtitles.catastrophic.flesh_hit",
+    "sounds": [
+      "catastrophic:flesh_hit_1",
+      "catastrophic:flesh_hit_2",
+      "catastrophic:flesh_hit_3",
+      "catastrophic:flesh_hit_4"
+    ]
+  },
+  "squelch": {
+    "subtitle": "subtitles.catastrophic.squelch",
+    "sounds": [
+      "catastrophic:squelch_1",
+      "catastrophic:squelch_2",
+      "catastrophic:squelch_3",
+      "catastrophic:squelch_4"
+    ]
+  },
+  "blood_spurt": {
+    "subtitle": "subtitles.catastrophic.blood_spurt",
+    "sounds": [
+      "catastrophic:blood_spurt_1",
+      "catastrophic:blood_spurt_2",
+      "catastrophic:blood_spurt_3",
+      "catastrophic:blood_spurt_4"
+    ]
+  },
+  "drip": {
+    "subtitle": "subtitles.catastrophic.drip",
+    "sounds": [
+      "catastrophic:drip_1",
+      "catastrophic:drip_2",
+      "catastrophic:drip_3",
+      "catastrophic:drip_4"
+    ]
+  },
+  "breath_in": {
+    "subtitle": "subtitles.catastrophic.breath_in",
+    "sounds": [
+      "catastrophic:breath_in_1",
+      "catastrophic:breath_in_2",
+      "catastrophic:breath_in_3"
+    ]
+  },
+  "breath_out": {
+    "subtitle": "subtitles.catastrophic.breath_out",
+    "sounds": [
+      "catastrophic:breath_out_1",
+      "catastrophic:breath_out_2",
+      "catastrophic:breath_out_3"
+    ]
+  },
+  "gasp": {
+    "subtitle": "subtitles.catastrophic.gasp",
+    "sounds": [
+      "catastrophic:gasp_1",
+      "catastrophic:gasp_2",
+      "catastrophic:gasp_3"
+    ]
+  },
+  "cough": {
+    "subtitle": "subtitles.catastrophic.cough",
+    "sounds": [
+      "catastrophic:cough_1",
+      "catastrophic:cough_2",
+      "catastrophic:cough_3",
+      "catastrophic:cough_4"
+    ]
+  },
+  "gag": {
+    "subtitle": "subtitles.catastrophic.gag",
+    "sounds": [
+      "catastrophic:gag_1",
+      "catastrophic:gag_2",
+      "catastrophic:gag_3"
+    ]
+  },
+  "choke": {
+    "subtitle": "subtitles.catastrophic.choke",
+    "sounds": [
+      "catastrophic:choke_1",
+      "catastrophic:choke_2",
+      "catastrophic:choke_3"
+    ]
+  },
+  "head_impact": {
+    "subtitle": "subtitles.catastrophic.head_impact",
+    "sounds": [
+      "catastrophic:head_impact_1",
+      "catastrophic:head_impact_2"
+    ]
+  },
+  "aura": {
+    "subtitle": "subtitles.catastrophic.aura",
+    "sounds": [
+      "catastrophic:aura_1",
+      "catastrophic:aura_2"
+    ]
+  },
+  "blood_rush": {
+    "subtitle": "subtitles.catastrophic.blood_rush",
+    "sounds": [
+      "catastrophic:blood_rush_1",
+      "catastrophic:blood_rush_2"
+    ]
+  },
+  "wrap": {
+    "subtitle": "subtitles.catastrophic.wrap",
+    "sounds": [
+      "catastrophic:wrap_1",
+      "catastrophic:wrap_2",
+      "catastrophic:wrap_3",
+      "catastrophic:wrap_4"
+    ]
+  },
+  "inject": {
+    "subtitle": "subtitles.catastrophic.inject",
+    "sounds": [
+      "catastrophic:inject_1",
+      "catastrophic:inject_2"
+    ]
+  },
+  "pills": {
+    "subtitle": "subtitles.catastrophic.pills",
+    "sounds": [
+      "catastrophic:pills_1",
+      "catastrophic:pills_2",
+      "catastrophic:pills_3"
+    ]
+  },
+  "saw_stroke": {
+    "subtitle": "subtitles.catastrophic.saw_stroke",
+    "sounds": [
+      "catastrophic:saw_stroke_1",
+      "catastrophic:saw_stroke_2",
+      "catastrophic:saw_stroke_3",
+      "catastrophic:saw_stroke_4",
+      "catastrophic:saw_stroke_5"
+    ]
+  },
+  "scalpel": {
+    "subtitle": "subtitles.catastrophic.scalpel",
+    "sounds": [
+      "catastrophic:scalpel_1",
+      "catastrophic:scalpel_2",
+      "catastrophic:scalpel_3"
+    ]
+  },
+  "clamp": {
+    "subtitle": "subtitles.catastrophic.clamp",
+    "sounds": [
+      "catastrophic:clamp_1",
+      "catastrophic:clamp_2",
+      "catastrophic:clamp_3"
+    ]
+  },
+  "monitor_on": {
+    "subtitle": "subtitles.catastrophic.monitor_on",
+    "sounds": [
+      "catastrophic:monitor_on"
+    ]
+  },
+  "monitor_off": {
+    "subtitle": "subtitles.catastrophic.monitor_off",
+    "sounds": [
+      "catastrophic:monitor_off"
+    ]
+  },
+  "click": {
+    "subtitle": "subtitles.catastrophic.click",
+    "sounds": [
+      "catastrophic:click_1",
+      "catastrophic:click_2",
+      "catastrophic:click_3"
+    ]
+  },
+  "compression": {
+    "subtitle": "subtitles.catastrophic.compression",
+    "sounds": [
+      "catastrophic:compression_1",
+      "catastrophic:compression_2",
+      "catastrophic:compression_3",
+      "catastrophic:compression_4"
+    ]
+  },
+  "teeth": {
+    "subtitle": "subtitles.catastrophic.teeth",
+    "sounds": [
+      "catastrophic:teeth_1",
+      "catastrophic:teeth_2",
+      "catastrophic:teeth_3"
+    ]
+  },
+  "whisper": {
+    "subtitle": "subtitles.catastrophic.whisper",
+    "sounds": [
+      "catastrophic:whisper_1",
+      "catastrophic:whisper_2",
+      "catastrophic:whisper_3",
+      "catastrophic:whisper_4",
+      "catastrophic:whisper_5"
+    ]
+  },
+  "onset": {
+    "subtitle": "subtitles.catastrophic.onset",
+    "sounds": [
+      "catastrophic:onset_1",
+      "catastrophic:onset_2"
+    ]
+  },
+  "relief": {
+    "subtitle": "subtitles.catastrophic.relief",
+    "sounds": [
+      "catastrophic:relief_1",
+      "catastrophic:relief_2"
+    ]
+  },
+  "worsen": {
+    "subtitle": "subtitles.catastrophic.worsen",
+    "sounds": [
+      "catastrophic:worsen_1",
+      "catastrophic:worsen_2"
+    ]
+  },
+  "limb_loss": {
+    "subtitle": "subtitles.catastrophic.limb_loss",
+    "sounds": [
+      "catastrophic:limb_loss_1",
+      "catastrophic:limb_loss_2"
+    ]
+  },
+  "defib_charge": {
+    "subtitle": "subtitles.catastrophic.defib_charge",
+    "sounds": [
+      "catastrophic:defib_charge"
+    ]
+  },
+  "defib_ready": {
+    "subtitle": "subtitles.catastrophic.defib_ready",
+    "sounds": [
+      "catastrophic:defib_ready"
+    ]
+  },
+  "defib_shock": {
+    "subtitle": "subtitles.catastrophic.defib_shock",
+    "sounds": [
+      "catastrophic:defib_shock_1",
+      "catastrophic:defib_shock_2",
+      "catastrophic:defib_shock_3"
+    ]
+  },
+  "pad_peel": {
+    "subtitle": "subtitles.catastrophic.pad_peel",
+    "sounds": [
+      "catastrophic:pad_peel_1",
+      "catastrophic:pad_peel_2",
+      "catastrophic:pad_peel_3"
+    ]
+  },
+  "pad_stick": {
+    "subtitle": "subtitles.catastrophic.pad_stick",
+    "sounds": [
+      "catastrophic:pad_stick_1",
+      "catastrophic:pad_stick_2",
+      "catastrophic:pad_stick_3"
+    ]
+  },
+  "dial": {
+    "subtitle": "subtitles.catastrophic.dial",
+    "sounds": [
+      "catastrophic:dial_1",
+      "catastrophic:dial_2",
+      "catastrophic:dial_3",
+      "catastrophic:dial_4",
+      "catastrophic:dial_5"
+    ]
+  },
+  "tray": {
+    "subtitle": "subtitles.catastrophic.tray",
+    "sounds": [
+      "catastrophic:tray_1",
+      "catastrophic:tray_2",
+      "catastrophic:tray_3"
+    ]
+  },
+  "plunger": {
+    "subtitle": "subtitles.catastrophic.plunger",
+    "sounds": [
+      "catastrophic:plunger_1",
+      "catastrophic:plunger_2",
+      "catastrophic:plunger_3",
+      "catastrophic:plunger_4"
+    ]
+  },
+  "flick": {
+    "subtitle": "subtitles.catastrophic.flick",
+    "sounds": [
+      "catastrophic:flick_1",
+      "catastrophic:flick_2",
+      "catastrophic:flick_3",
+      "catastrophic:flick_4"
+    ]
+  },
+  "needle": {
+    "subtitle": "subtitles.catastrophic.needle",
+    "sounds": [
+      "catastrophic:needle_1",
+      "catastrophic:needle_2",
+      "catastrophic:needle_3"
+    ]
+  },
+  "pop": {
+    "subtitle": "subtitles.catastrophic.pop",
+    "sounds": [
+      "catastrophic:pop_1",
+      "catastrophic:pop_2",
+      "catastrophic:pop_3"
+    ]
+  },
+  "glass": {
+    "subtitle": "subtitles.catastrophic.glass",
+    "sounds": [
+      "catastrophic:glass_1",
+      "catastrophic:glass_2",
+      "catastrophic:glass_3",
+      "catastrophic:glass_4"
+    ]
+  },
+  "swab": {
+    "subtitle": "subtitles.catastrophic.swab",
+    "sounds": [
+      "catastrophic:swab_1",
+      "catastrophic:swab_2",
+      "catastrophic:swab_3",
+      "catastrophic:swab_4"
+    ]
+  },
+  "paper": {
+    "subtitle": "subtitles.catastrophic.paper",
+    "sounds": [
+      "catastrophic:paper_1",
+      "catastrophic:paper_2",
+      "catastrophic:paper_3"
+    ]
+  },
+  "pour": {
+    "subtitle": "subtitles.catastrophic.pour",
+    "sounds": [
+      "catastrophic:pour_1",
+      "catastrophic:pour_2",
+      "catastrophic:pour_3"
+    ]
+  },
+  "powder": {
+    "subtitle": "subtitles.catastrophic.powder",
+    "sounds": [
+      "catastrophic:powder_1",
+      "catastrophic:powder_2"
+    ]
+  },
+  "ice_crunch": {
+    "subtitle": "subtitles.catastrophic.ice_crunch",
+    "sounds": [
+      "catastrophic:ice_crunch_1",
+      "catastrophic:ice_crunch_2",
+      "catastrophic:ice_crunch_3"
+    ]
+  },
+  "swallow": {
+    "subtitle": "subtitles.catastrophic.swallow",
+    "sounds": [
+      "catastrophic:swallow_1",
+      "catastrophic:swallow_2",
+      "catastrophic:swallow_3"
+    ]
+  },
+  "groan": {
+    "subtitle": "subtitles.catastrophic.groan",
+    "sounds": [
+      "catastrophic:groan_1",
+      "catastrophic:groan_2",
+      "catastrophic:groan_3",
+      "catastrophic:groan_4",
+      "catastrophic:groan_5"
+    ]
+  },
+  "scream": {
+    "subtitle": "subtitles.catastrophic.scream",
+    "sounds": [
+      "catastrophic:scream_1",
+      "catastrophic:scream_2",
+      "catastrophic:scream_3",
+      "catastrophic:scream_4"
+    ]
+  },
+  "nerve_zap": {
+    "subtitle": "subtitles.catastrophic.nerve_zap",
+    "sounds": [
+      "catastrophic:nerve_zap_1",
+      "catastrophic:nerve_zap_2",
+      "catastrophic:nerve_zap_3"
+    ]
+  },
+  "artery_burst": {
+    "subtitle": "subtitles.catastrophic.artery_burst",
+    "sounds": [
+      "catastrophic:artery_burst_1",
+      "catastrophic:artery_burst_2",
+      "catastrophic:artery_burst_3"
+    ]
+  },
+  "eye_hit": {
+    "subtitle": "subtitles.catastrophic.eye_hit",
+    "sounds": [
+      "catastrophic:eye_hit_1",
+      "catastrophic:eye_hit_2"
+    ]
+  },
+  "heart_stop": {
+    "subtitle": "subtitles.catastrophic.heart_stop",
+    "sounds": [
+      "catastrophic:heart_stop"
+    ]
+  },
+  "stomach": {
+    "subtitle": "subtitles.catastrophic.stomach",
+    "sounds": [
+      "catastrophic:stomach_1",
+      "catastrophic:stomach_2",
+      "catastrophic:stomach_3",
+      "catastrophic:stomach_4"
+    ]
+  },
+  "nod_off": {
+    "subtitle": "subtitles.catastrophic.nod_off",
+    "sounds": [
+      "catastrophic:nod_off_1",
+      "catastrophic:nod_off_2"
+    ]
+  },
+  "swell": {
+    "subtitle": "subtitles.catastrophic.swell",
+    "sounds": [
+      "catastrophic:swell"
+    ]
+  },
+  "spin": {
+    "subtitle": "subtitles.catastrophic.spin",
+    "sounds": [
+      "catastrophic:spin_1",
+      "catastrophic:spin_2"
+    ]
+  },
+  "balance": {
+    "subtitle": "subtitles.catastrophic.balance",
+    "sounds": [
+      "catastrophic:balance_1",
+      "catastrophic:balance_2",
+      "catastrophic:balance_3",
+      "catastrophic:balance_4"
+    ]
+  },
+  "slip": {
+    "subtitle": "subtitles.catastrophic.slip",
+    "sounds": [
+      "catastrophic:slip_1",
+      "catastrophic:slip_2",
+      "catastrophic:slip_3"
+    ]
+  },
+  "grip": {
+    "subtitle": "subtitles.catastrophic.grip",
+    "sounds": [
+      "catastrophic:grip_1",
+      "catastrophic:grip_2",
+      "catastrophic:grip_3",
+      "catastrophic:grip_4"
+    ]
+  },
+  "flash_in": {
+    "subtitle": "subtitles.catastrophic.flash_in",
+    "sounds": [
+      "catastrophic:flash_in_1",
+      "catastrophic:flash_in_2"
+    ]
+  },
+  "flash_out": {
+    "subtitle": "subtitles.catastrophic.flash_out",
+    "sounds": [
+      "catastrophic:flash_out"
+    ]
+  },
+  "film": {
+    "subtitle": "subtitles.catastrophic.film",
+    "sounds": [
+      "catastrophic:film_1",
+      "catastrophic:film_2"
+    ]
+  },
+  "static_burst": {
+    "subtitle": "subtitles.catastrophic.static_burst",
+    "sounds": [
+      "catastrophic:static_burst_1",
+      "catastrophic:static_burst_2",
+      "catastrophic:static_burst_3",
+      "catastrophic:static_burst_4"
+    ]
+  },
+  "mind_blank": {
+    "subtitle": "subtitles.catastrophic.mind_blank",
+    "sounds": [
+      "catastrophic:mind_blank_1",
+      "catastrophic:mind_blank_2"
+    ]
+  },
+  "recall": {
+    "subtitle": "subtitles.catastrophic.recall",
+    "sounds": [
+      "catastrophic:recall"
+    ]
+  },
+  "lung_strain": {
+    "subtitle": "subtitles.catastrophic.lung_strain",
+    "sounds": [
+      "catastrophic:lung_strain_1",
+      "catastrophic:lung_strain_2",
+      "catastrophic:lung_strain_3"
+    ]
+  },
+  "light_flicker": {
+    "subtitle": "subtitles.catastrophic.light_flicker",
+    "sounds": [
+      "catastrophic:light_flicker_1",
+      "catastrophic:light_flicker_2"
+    ]
+  },
+  "throat_free": {
+    "subtitle": "subtitles.catastrophic.throat_free",
+    "sounds": [
+      "catastrophic:throat_free_1",
+      "catastrophic:throat_free_2"
+    ]
+  },
+  "murmur": {
+    "subtitle": "subtitles.catastrophic.murmur",
+    "sounds": [
+      "catastrophic:murmur_1",
+      "catastrophic:murmur_2",
+      "catastrophic:murmur_3",
+      "catastrophic:murmur_4",
+      "catastrophic:murmur_5"
+    ]
+  },
+  "footfall": {
+    "subtitle": "subtitles.catastrophic.footfall",
+    "sounds": [
+      "catastrophic:footfall_1",
+      "catastrophic:footfall_2",
+      "catastrophic:footfall_3",
+      "catastrophic:footfall_4"
+    ]
+  },
+  "knock": {
+    "subtitle": "subtitles.catastrophic.knock",
+    "sounds": [
+      "catastrophic:knock_1",
+      "catastrophic:knock_2",
+      "catastrophic:knock_3"
+    ]
+  },
+  "breath_behind": {
+    "subtitle": "subtitles.catastrophic.breath_behind",
+    "sounds": [
+      "catastrophic:breath_behind_1",
+      "catastrophic:breath_behind_2",
+      "catastrophic:breath_behind_3"
+    ]
+  },
+  "name_called": {
+    "subtitle": "subtitles.catastrophic.name_called",
+    "sounds": [
+      "catastrophic:name_called_1",
+      "catastrophic:name_called_2",
+      "catastrophic:name_called_3",
+      "catastrophic:name_called_4"
+    ]
+  },
+  "hum": {
+    "subtitle": "subtitles.catastrophic.hum",
+    "sounds": [
+      "catastrophic:hum"
+    ]
+  },
+  "pipe_turn": {
+    "subtitle": "subtitles.catastrophic.pipe_turn",
+    "sounds": [
+      "catastrophic:pipe_turn_1",
+      "catastrophic:pipe_turn_2",
+      "catastrophic:pipe_turn_3",
+      "catastrophic:pipe_turn_4"
+    ]
+  },
+  "pipe_stuck": {
+    "subtitle": "subtitles.catastrophic.pipe_stuck",
+    "sounds": [
+      "catastrophic:pipe_stuck_1",
+      "catastrophic:pipe_stuck_2",
+      "catastrophic:pipe_stuck_3"
+    ]
+  },
+  "pump_start": {
+    "subtitle": "subtitles.catastrophic.pump_start",
+    "sounds": [
+      "catastrophic:pump_start"
+    ]
+  },
+  "pump_stroke": {
+    "subtitle": "subtitles.catastrophic.pump_stroke",
+    "sounds": [
+      "catastrophic:pump_stroke_1",
+      "catastrophic:pump_stroke_2",
+      "catastrophic:pump_stroke_3",
+      "catastrophic:pump_stroke_4"
+    ]
+  },
+  "pump_surge": {
+    "subtitle": "subtitles.catastrophic.pump_surge",
+    "sounds": [
+      "catastrophic:pump_surge_1",
+      "catastrophic:pump_surge_2",
+      "catastrophic:pump_surge_3"
+    ]
+  },
+  "splash": {
+    "subtitle": "subtitles.catastrophic.splash",
+    "sounds": [
+      "catastrophic:splash_1",
+      "catastrophic:splash_2",
+      "catastrophic:splash_3"
+    ]
+  },
+  "alarm": {
+    "subtitle": "subtitles.catastrophic.alarm",
+    "sounds": [
+      "catastrophic:alarm"
+    ]
+  },
+  "wrap_slip": {
+    "subtitle": "subtitles.catastrophic.wrap_slip",
+    "sounds": [
+      "catastrophic:wrap_slip_1",
+      "catastrophic:wrap_slip_2",
+      "catastrophic:wrap_slip_3",
+      "catastrophic:wrap_slip_4"
+    ]
+  },
+  "syringe_ready": {
+    "subtitle": "subtitles.catastrophic.syringe_ready",
+    "sounds": [
+      "catastrophic:syringe_ready_1",
+      "catastrophic:syringe_ready_2"
+    ]
+  },
+  "mistake": {
+    "subtitle": "subtitles.catastrophic.mistake",
+    "sounds": [
+      "catastrophic:mistake_1",
+      "catastrophic:mistake_2"
+    ]
+  },
+  "page": {
+    "subtitle": "subtitles.catastrophic.page",
+    "sounds": [
+      "catastrophic:page_1",
+      "catastrophic:page_2",
+      "catastrophic:page_3"
+    ]
+  },
+  "shiver": {
+    "subtitle": "subtitles.catastrophic.shiver",
+    "sounds": [
+      "catastrophic:shiver_1",
+      "catastrophic:shiver_2",
+      "catastrophic:shiver_3"
+    ]
+  },
+  "pant": {
+    "subtitle": "subtitles.catastrophic.pant",
+    "sounds": [
+      "catastrophic:pant_1",
+      "catastrophic:pant_2",
+      "catastrophic:pant_3",
+      "catastrophic:pant_4"
+    ]
+  },
+  "trip_rise": {
+    "subtitle": "subtitles.catastrophic.trip_rise",
+    "sounds": [
+      "catastrophic:trip_rise_1",
+      "catastrophic:trip_rise_2"
+    ]
+  },
+  "trip_drone": {
+    "subtitle": "subtitles.catastrophic.trip_drone",
+    "sounds": [
+      "catastrophic:trip_drone_1",
+      "catastrophic:trip_drone_2",
+      "catastrophic:trip_drone_3"
+    ]
+  },
+  "trip_fall": {
+    "subtitle": "subtitles.catastrophic.trip_fall",
+    "sounds": [
+      "catastrophic:trip_fall"
+    ]
+  },
+  "autopilot": {
+    "subtitle": "subtitles.catastrophic.autopilot",
+    "sounds": [
+      "catastrophic:autopilot"
+    ]
+  },
+  "centrifuge": {
+    "subtitle": "subtitles.catastrophic.centrifuge",
+    "sounds": [
+      "catastrophic:centrifuge"
+    ]
+  },
+  "gel_hum": {
+    "subtitle": "subtitles.catastrophic.gel_hum",
+    "sounds": [
+      "catastrophic:gel_hum_1",
+      "catastrophic:gel_hum_2",
+      "catastrophic:gel_hum_3"
+    ]
+  },
+  "key": {
+    "subtitle": "subtitles.catastrophic.key",
+    "sounds": [
+      "catastrophic:key_1",
+      "catastrophic:key_2",
+      "catastrophic:key_3",
+      "catastrophic:key_4",
+      "catastrophic:key_5"
+    ]
+  },
+  "vent": {
+    "subtitle": "subtitles.catastrophic.vent",
+    "sounds": [
+      "catastrophic:vent_1",
+      "catastrophic:vent_2"
+    ]
+  },
+  "buzzer": {
+    "subtitle": "subtitles.catastrophic.buzzer",
+    "sounds": [
+      "catastrophic:buzzer"
+    ]
+  },
+  "pacer": {
+    "subtitle": "subtitles.catastrophic.pacer",
+    "sounds": [
+      "catastrophic:pacer_1",
+      "catastrophic:pacer_2",
+      "catastrophic:pacer_3"
+    ]
+  },
+  "inhaler": {
+    "subtitle": "subtitles.catastrophic.inhaler",
+    "sounds": [
+      "catastrophic:inhaler_1",
+      "catastrophic:inhaler_2",
+      "catastrophic:inhaler_3"
+    ]
+  },
+  "gas": {
+    "subtitle": "subtitles.catastrophic.gas",
+    "sounds": [
+      "catastrophic:gas_1",
+      "catastrophic:gas_2"
+    ]
+  },
+  "patch": {
+    "subtitle": "subtitles.catastrophic.patch",
+    "sounds": [
+      "catastrophic:patch_1",
+      "catastrophic:patch_2",
+      "catastrophic:patch_3"
+    ]
+  },
+  "book_open": {
+    "subtitle": "subtitles.catastrophic.book_open",
+    "sounds": [
+      "catastrophic:book_open_1",
+      "catastrophic:book_open_2"
+    ]
+  },
+  "book_close": {
+    "subtitle": "subtitles.catastrophic.book_close",
+    "sounds": [
+      "catastrophic:book_close_1",
+      "catastrophic:book_close_2"
+    ]
+  },
+  "unlock": {
+    "subtitle": "subtitles.catastrophic.unlock",
+    "sounds": [
+      "catastrophic:unlock"
+    ]
+  },
+  "frost_crackle": {
+    "subtitle": "subtitles.catastrophic.frost_crackle",
+    "sounds": [
+      "catastrophic:frost_crackle_1",
+      "catastrophic:frost_crackle_2",
+      "catastrophic:frost_crackle_3",
+      "catastrophic:frost_crackle_4"
+    ]
+  },
+  "aed_attach": {
+    "subtitle": "subtitles.catastrophic.aed_attach",
+    "sounds": [
+      "catastrophic:aed_attach"
+    ]
+  },
+  "aed_analyzing": {
+    "subtitle": "subtitles.catastrophic.aed_analyzing",
+    "sounds": [
+      "catastrophic:aed_analyzing"
+    ]
+  },
+  "aed_shockable": {
+    "subtitle": "subtitles.catastrophic.aed_shockable",
+    "sounds": [
+      "catastrophic:aed_shockable"
+    ]
+  },
+  "aed_not_shockable": {
+    "subtitle": "subtitles.catastrophic.aed_not_shockable",
+    "sounds": [
+      "catastrophic:aed_not_shockable"
+    ]
+  },
+  "aed_charging": {
+    "subtitle": "subtitles.catastrophic.aed_charging",
+    "sounds": [
+      "catastrophic:aed_charging"
+    ]
+  },
+  "aed_clear": {
+    "subtitle": "subtitles.catastrophic.aed_clear",
+    "sounds": [
+      "catastrophic:aed_clear"
+    ]
+  },
+  "aed_press": {
+    "subtitle": "subtitles.catastrophic.aed_press",
+    "sounds": [
+      "catastrophic:aed_press"
+    ]
+  },
+  "aed_delivered": {
+    "subtitle": "subtitles.catastrophic.aed_delivered",
+    "sounds": [
+      "catastrophic:aed_delivered"
+    ]
+  },
+  "aed_cpr": {
+    "subtitle": "subtitles.catastrophic.aed_cpr",
+    "sounds": [
+      "catastrophic:aed_cpr"
+    ]
+  },
+  "aed_check": {
+    "subtitle": "subtitles.catastrophic.aed_check",
+    "sounds": [
+      "catastrophic:aed_check"
+    ]
+  }
+}

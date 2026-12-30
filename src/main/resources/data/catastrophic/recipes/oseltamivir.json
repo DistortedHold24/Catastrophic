@@ -1,0 +1,27 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "AT ",
+    "S A",
+    " B "
+  ],
+  "key": {
+    "A": {
+      "item": "minecraft:spore_blossom"
+    },
+    "T": {
+      "item": "minecraft:pink_tulip"
+    },
+    "S": {
+      "item": "catastrophic:tablet_binder"
+    },
+    "B": {
+      "item": "catastrophic:pill_bottle"
+    }
+  },
+  "result": {
+    "item": "catastrophic:oseltamivir",
+    "count": 1
+  }
+}

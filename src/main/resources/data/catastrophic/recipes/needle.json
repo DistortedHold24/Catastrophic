@@ -1,0 +1,20 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    " S",
+    "N "
+  ],
+  "key": {
+    "S": {
+      "item": "catastrophic:surgical_steel"
+    },
+    "N": {
+      "tag": "forge:nuggets/iron"
+    }
+  },
+  "result": {
+    "item": "catastrophic:needle",
+    "count": 4
+  }
+}

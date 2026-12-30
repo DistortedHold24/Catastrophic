@@ -1,0 +1,6 @@
+{
+  "parent": "catastrophic:block/on_trunk",
+  "textures": {
+    "plant": "catastrophic:block/wild_yopo"
+  }
+}

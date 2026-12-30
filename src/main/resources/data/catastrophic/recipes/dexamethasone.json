@@ -1,0 +1,26 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "CS ",
+    "A B"
+  ],
+  "key": {
+    "C": {
+      "item": "minecraft:cactus"
+    },
+    "S": {
+      "item": "minecraft:sugar"
+    },
+    "A": {
+      "item": "minecraft:allium"
+    },
+    "B": {
+      "item": "catastrophic:empty_vial"
+    }
+  },
+  "result": {
+    "item": "catastrophic:dexamethasone",
+    "count": 1
+  }
+}

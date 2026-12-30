@@ -1,0 +1,27 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "FDF",
+    "S S",
+    "FBF"
+  ],
+  "key": {
+    "F": {
+      "item": "minecraft:warped_fungus"
+    },
+    "D": {
+      "item": "minecraft:blue_dye"
+    },
+    "S": {
+      "item": "catastrophic:tablet_binder"
+    },
+    "B": {
+      "item": "catastrophic:pill_bottle"
+    }
+  },
+  "result": {
+    "item": "catastrophic:ciprofloxacin",
+    "count": 1
+  }
+}

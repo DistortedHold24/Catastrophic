@@ -1,0 +1,23 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "ET ",
+    " VE"
+  ],
+  "key": {
+    "E": {
+      "item": "minecraft:egg"
+    },
+    "T": {
+      "item": "minecraft:milk_bucket"
+    },
+    "V": {
+      "item": "catastrophic:empty_vial"
+    }
+  },
+  "result": {
+    "item": "catastrophic:propofol",
+    "count": 1
+  }
+}

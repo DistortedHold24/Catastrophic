@@ -1,0 +1,27 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "YYY",
+    "M M",
+    "GPG"
+  ],
+  "key": {
+    "Y": {
+      "item": "minecraft:clay_ball"
+    },
+    "M": {
+      "item": "minecraft:bone_meal"
+    },
+    "G": {
+      "item": "catastrophic:gauze"
+    },
+    "P": {
+      "item": "minecraft:paper"
+    }
+  },
+  "result": {
+    "item": "catastrophic:hemostatic_powder",
+    "count": 2
+  }
+}

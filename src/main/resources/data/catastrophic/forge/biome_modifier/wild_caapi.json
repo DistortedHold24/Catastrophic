@@ -1,0 +1,6 @@
+{
+  "type": "forge:add_features",
+  "biomes": "#catastrophic:has_wild_caapi",
+  "features": "catastrophic:wild_caapi",
+  "step": "vegetal_decoration"
+}

@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "S S",
+    " S ",
+    "S S"
+  ],
+  "key": {
+    "S": {
+      "item": "catastrophic:surgical_steel"
+    }
+  },
+  "result": {
+    "item": "catastrophic:forceps",
+    "count": 1
+  }
+}

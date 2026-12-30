@@ -1,0 +1,30 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "LTL",
+    "LMR",
+    "LB "
+  ],
+  "key": {
+    "L": {
+      "item": "minecraft:leather"
+    },
+    "T": {
+      "item": "catastrophic:rubber_tubing"
+    },
+    "M": {
+      "item": "minecraft:beef"
+    },
+    "R": {
+      "item": "minecraft:beetroot"
+    },
+    "B": {
+      "item": "minecraft:glass_bottle"
+    }
+  },
+  "result": {
+    "item": "catastrophic:blood_bag",
+    "count": 1
+  }
+}

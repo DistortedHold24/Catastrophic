@@ -1,0 +1,23 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "RRR",
+    "BSB"
+  ],
+  "key": {
+    "R": {
+      "item": "catastrophic:ripped_dressing"
+    },
+    "B": {
+      "item": "minecraft:snowball"
+    },
+    "S": {
+      "item": "minecraft:slime_ball"
+    }
+  },
+  "result": {
+    "item": "catastrophic:bruise_kit",
+    "count": 2
+  }
+}

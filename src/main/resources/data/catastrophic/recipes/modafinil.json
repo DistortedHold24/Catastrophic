@@ -1,0 +1,26 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "F  ",
+    "RGP"
+  ],
+  "key": {
+    "F": {
+      "item": "minecraft:rabbit_foot"
+    },
+    "R": {
+      "item": "minecraft:redstone"
+    },
+    "G": {
+      "item": "minecraft:glowstone_dust"
+    },
+    "P": {
+      "item": "catastrophic:blister_pack"
+    }
+  },
+  "result": {
+    "item": "catastrophic:modafinil",
+    "count": 1
+  }
+}

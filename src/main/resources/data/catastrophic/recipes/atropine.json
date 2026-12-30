@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "L  ",
+    "SL ",
+    "  V"
+  ],
+  "key": {
+    "L": {
+      "item": "minecraft:lily_of_the_valley"
+    },
+    "S": {
+      "item": "minecraft:sugar"
+    },
+    "V": {
+      "item": "catastrophic:empty_vial"
+    }
+  },
+  "result": {
+    "item": "catastrophic:atropine",
+    "count": 1
+  }
+}

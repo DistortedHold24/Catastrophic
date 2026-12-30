@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "GHG",
+    " G ",
+    " B "
+  ],
+  "key": {
+    "G": {
+      "item": "minecraft:gunpowder"
+    },
+    "H": {
+      "item": "minecraft:honey_bottle"
+    },
+    "B": {
+      "item": "catastrophic:pill_bottle"
+    }
+  },
+  "result": {
+    "item": "catastrophic:nitroglycerin",
+    "count": 2
+  }
+}

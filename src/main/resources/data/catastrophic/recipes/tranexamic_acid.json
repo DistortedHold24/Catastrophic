@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "W W",
+    " L ",
+    "WVW"
+  ],
+  "key": {
+    "W": {
+      "item": "minecraft:cobweb"
+    },
+    "L": {
+      "item": "minecraft:lapis_lazuli"
+    },
+    "V": {
+      "item": "catastrophic:empty_vial"
+    }
+  },
+  "result": {
+    "item": "catastrophic:tranexamic_acid",
+    "count": 1
+  }
+}

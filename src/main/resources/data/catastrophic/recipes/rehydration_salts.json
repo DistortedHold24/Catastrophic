@@ -1,0 +1,23 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "S K",
+    " W "
+  ],
+  "key": {
+    "S": {
+      "item": "minecraft:sugar"
+    },
+    "K": {
+      "item": "minecraft:dried_kelp"
+    },
+    "W": {
+      "item": "minecraft:water_bucket"
+    }
+  },
+  "result": {
+    "item": "catastrophic:rehydration_salts",
+    "count": 2
+  }
+}

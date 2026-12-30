@@ -1,0 +1,47 @@
+package com.catastrophic.world;
+
+import com.catastrophic.Catastrophic;
+import com.catastrophic.health.Treatment;
+import com.catastrophic.item.ModItems;
+import java.util.function.Supplier;
+import net.minecraft.tags.BlockTags;
+import net.minecraft.tags.TagKey;
+import net.minecraft.world.item.Item;
+import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.SoundType;
+import net.minecraft.world.level.block.state.BlockBehaviour;
+import net.minecraft.world.level.levelgen.feature.Feature;
+import net.minecraft.world.level.levelgen.feature.configurations.BlockStateConfiguration;
+import net.minecraft.world.level.material.MapColor;
+import net.minecraft.world.level.material.PushReaction;
+import net.minecraftforge.registries.DeferredRegister;
+import net.minecraftforge.registries.ForgeRegistries;
+import net.minecraftforge.registries.RegistryObject;
+
+/** What grows in the wild. Where, how often and what it gives is in WILD in tools/gen_assets.py. */
+public final class ModPlants {
+    public static final DeferredRegister<Block> BLOCKS = DeferredRegister.create(ForgeRegistries.BLOCKS, Catastrophic.MOD_ID);
+    public static final DeferredRegister<Feature<?>> FEATURES = DeferredRegister.create(ForgeRegistries.FEATURES, Catastrophic.MOD_ID);
+
+    static {
+        ground("wild_psilocybe", ModItems.BY_TREATMENT.get(Treatment.PSILOCYBIN), SoundType.FUNGUS, BlockTags.DIRT);
+        ground("wild_peyote", ModItems.BY_TREATMENT.get(Treatment.MESCALINE), SoundType.WOOL, BlockTags.SAND, BlockTags.TERRACOTTA);
+        ground("wild_salvia", ModItems.BY_TREATMENT.get(Treatment.SALVINORIN), SoundType.GRASS, BlockTags.DIRT);
+        ground("wild_iboga", ModItems.BY_TREATMENT.get(Treatment.IBOGAINE), SoundType.AZALEA, BlockTags.DIRT);
+        ground("wild_chacruna", ModItems.PARTS.get("chacruna_leaves"), SoundType.AZALEA, BlockTags.DIRT);
+        BLOCKS.register("wild_caapi", () -> new TrunkPlant(look(SoundType.VINE), ModItems.PARTS.get("caapi_vine"), BlockTags.JUNGLE_LOGS));
+        BLOCKS.register("wild_yopo", () -> new TrunkPlant(look(SoundType.CAVE_VINES), ModItems.BY_TREATMENT.get(Treatment.YOPO), BlockTags.ACACIA_LOGS));
+        FEATURES.register("on_trunk", () -> new TrunkFeature(BlockStateConfiguration.CODEC));
+    }
+
+    private ModPlants() {}
+
+    @SafeVarargs
+    private static void ground(String name, RegistryObject<Item> gives, SoundType sound, TagKey<Block>... soils) {
+        BLOCKS.register(name, () -> new GroundPlant(look(sound), (Supplier<Item>) gives, soils));
+    }
+
+    private static BlockBehaviour.Properties look(SoundType sound) {
+        return BlockBehaviour.Properties.of().mapColor(MapColor.PLANT).noCollission().instabreak().sound(sound).pushReaction(PushReaction.DESTROY);
+    }
+}

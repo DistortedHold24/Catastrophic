@@ -1,0 +1,23 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "RSR",
+    "  P"
+  ],
+  "key": {
+    "R": {
+      "item": "minecraft:rose_bush"
+    },
+    "S": {
+      "item": "catastrophic:tablet_binder"
+    },
+    "P": {
+      "item": "catastrophic:blister_pack"
+    }
+  },
+  "result": {
+    "item": "catastrophic:ondansetron",
+    "count": 1
+  }
+}

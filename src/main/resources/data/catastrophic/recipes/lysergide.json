@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "E E",
+    "PRP",
+    "E E"
+  ],
+  "key": {
+    "E": {
+      "item": "catastrophic:ergot"
+    },
+    "P": {
+      "item": "minecraft:paper"
+    },
+    "R": {
+      "item": "catastrophic:reagent"
+    }
+  },
+  "result": {
+    "item": "catastrophic:lysergide",
+    "count": 2
+  }
+}

@@ -1,0 +1,6 @@
+{
+  "type": "forge:add_features",
+  "biomes": "#catastrophic:has_wild_peyote",
+  "features": "catastrophic:wild_peyote",
+  "step": "vegetal_decoration"
+}

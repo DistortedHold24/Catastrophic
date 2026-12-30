@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "CC ",
+    " SC",
+    "P  "
+  ],
+  "key": {
+    "C": {
+      "item": "minecraft:cornflower"
+    },
+    "S": {
+      "item": "catastrophic:tablet_binder"
+    },
+    "P": {
+      "item": "catastrophic:blister_pack"
+    }
+  },
+  "result": {
+    "item": "catastrophic:naproxen",
+    "count": 1
+  }
+}

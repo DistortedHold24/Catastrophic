@@ -1,0 +1,23 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "MSM",
+    "SVS"
+  ],
+  "key": {
+    "M": {
+      "item": "minecraft:bone_meal"
+    },
+    "S": {
+      "item": "minecraft:slime_ball"
+    },
+    "V": {
+      "item": "catastrophic:empty_vial"
+    }
+  },
+  "result": {
+    "item": "catastrophic:procoagulant",
+    "count": 1
+  }
+}

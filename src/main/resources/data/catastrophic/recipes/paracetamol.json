@@ -1,0 +1,26 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "OMO",
+    "SPS"
+  ],
+  "key": {
+    "O": {
+      "item": "minecraft:oxeye_daisy"
+    },
+    "M": {
+      "item": "minecraft:bone_meal"
+    },
+    "S": {
+      "item": "catastrophic:tablet_binder"
+    },
+    "P": {
+      "item": "catastrophic:blister_pack"
+    }
+  },
+  "result": {
+    "item": "catastrophic:paracetamol",
+    "count": 1
+  }
+}

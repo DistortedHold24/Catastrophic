@@ -1,0 +1,27 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "C V",
+    " G ",
+    "R R"
+  ],
+  "key": {
+    "C": {
+      "item": "catastrophic:ceftriaxone"
+    },
+    "V": {
+      "item": "catastrophic:vancomycin"
+    },
+    "G": {
+      "item": "minecraft:ghast_tear"
+    },
+    "R": {
+      "item": "catastrophic:reagent"
+    }
+  },
+  "result": {
+    "item": "catastrophic:meropenem",
+    "count": 1
+  }
+}

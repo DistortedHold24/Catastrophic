@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "D  ",
+    "DL ",
+    " MD"
+  ],
+  "key": {
+    "D": {
+      "item": "minecraft:big_dripleaf"
+    },
+    "L": {
+      "item": "minecraft:glow_lichen"
+    },
+    "M": {
+      "item": "minecraft:moss_carpet"
+    }
+  },
+  "result": {
+    "item": "catastrophic:salvinorin",
+    "count": 2
+  }
+}

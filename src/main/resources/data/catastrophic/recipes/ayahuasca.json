@@ -1,0 +1,27 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "C L",
+    "CWL",
+    " B "
+  ],
+  "key": {
+    "C": {
+      "item": "catastrophic:caapi_vine"
+    },
+    "L": {
+      "item": "catastrophic:chacruna_leaves"
+    },
+    "W": {
+      "item": "minecraft:water_bucket"
+    },
+    "B": {
+      "item": "minecraft:bowl"
+    }
+  },
+  "result": {
+    "item": "catastrophic:ayahuasca",
+    "count": 1
+  }
+}

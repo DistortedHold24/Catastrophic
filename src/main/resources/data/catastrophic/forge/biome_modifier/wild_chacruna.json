@@ -1,0 +1,6 @@
+{
+  "type": "forge:add_features",
+  "biomes": "#catastrophic:has_wild_chacruna",
+  "features": "catastrophic:wild_chacruna",
+  "step": "vegetal_decoration"
+}

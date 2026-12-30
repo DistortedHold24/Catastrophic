@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "A A",
+    " A ",
+    "SVS"
+  ],
+  "key": {
+    "A": {
+      "item": "minecraft:azure_bluet"
+    },
+    "S": {
+      "item": "minecraft:sugar"
+    },
+    "V": {
+      "item": "catastrophic:empty_vial"
+    }
+  },
+  "result": {
+    "item": "catastrophic:ketamine",
+    "count": 1
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "HRH",
+    " H ",
+    "N W"
+  ],
+  "key": {
+    "H": {
+      "item": "minecraft:hanging_roots"
+    },
+    "R": {
+      "item": "minecraft:mangrove_roots"
+    },
+    "N": {
+      "item": "minecraft:nether_wart"
+    },
+    "W": {
+      "item": "minecraft:warped_fungus"
+    }
+  },
+  "result": {
+    "item": "catastrophic:ibogaine",
+    "count": 1
+  }
+}

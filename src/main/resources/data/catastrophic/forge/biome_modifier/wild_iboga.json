@@ -1,0 +1,6 @@
+{
+  "type": "forge:add_features",
+  "biomes": "#catastrophic:has_wild_iboga",
+  "features": "catastrophic:wild_iboga",
+  "step": "vegetal_decoration"
+}

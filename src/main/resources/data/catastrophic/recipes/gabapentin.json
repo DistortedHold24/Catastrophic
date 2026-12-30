@@ -1,0 +1,27 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "LGL",
+    " S ",
+    "GBG"
+  ],
+  "key": {
+    "L": {
+      "item": "minecraft:lapis_lazuli"
+    },
+    "G": {
+      "item": "minecraft:glow_berries"
+    },
+    "S": {
+      "item": "catastrophic:tablet_binder"
+    },
+    "B": {
+      "item": "catastrophic:pill_bottle"
+    }
+  },
+  "result": {
+    "item": "catastrophic:gabapentin",
+    "count": 1
+  }
+}

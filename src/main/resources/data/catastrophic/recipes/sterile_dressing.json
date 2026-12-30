@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "G ",
+    " A",
+    "G "
+  ],
+  "key": {
+    "G": {
+      "item": "catastrophic:gauze"
+    },
+    "A": {
+      "item": "catastrophic:antiseptic"
+    }
+  },
+  "result": {
+    "item": "catastrophic:sterile_dressing",
+    "count": 2
+  }
+}

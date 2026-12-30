@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "LLL",
+    " S ",
+    "SS "
+  ],
+  "key": {
+    "L": {
+      "item": "minecraft:leather"
+    },
+    "S": {
+      "item": "catastrophic:surgical_steel"
+    }
+  },
+  "result": {
+    "item": "catastrophic:prosthesis",
+    "count": 1
+  }
+}

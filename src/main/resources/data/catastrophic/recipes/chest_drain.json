@@ -1,0 +1,23 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "GTG",
+    " N "
+  ],
+  "key": {
+    "G": {
+      "item": "minecraft:glass_pane"
+    },
+    "T": {
+      "item": "catastrophic:rubber_tubing"
+    },
+    "N": {
+      "item": "catastrophic:surgical_steel"
+    }
+  },
+  "result": {
+    "item": "catastrophic:chest_drain",
+    "count": 1
+  }
+}

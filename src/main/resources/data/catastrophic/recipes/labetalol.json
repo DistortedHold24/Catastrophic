@@ -1,0 +1,23 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "B L",
+    "LVB"
+  ],
+  "key": {
+    "B": {
+      "item": "minecraft:blue_orchid"
+    },
+    "L": {
+      "item": "minecraft:lily_pad"
+    },
+    "V": {
+      "item": "catastrophic:empty_vial"
+    }
+  },
+  "result": {
+    "item": "catastrophic:labetalol",
+    "count": 1
+  }
+}

@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "GG ",
+    "HLH",
+    "GG "
+  ],
+  "key": {
+    "G": {
+      "item": "catastrophic:gauze"
+    },
+    "H": {
+      "item": "minecraft:honeycomb"
+    },
+    "L": {
+      "item": "catastrophic:lidocaine"
+    }
+  },
+  "result": {
+    "item": "catastrophic:lidocaine_patch",
+    "count": 3
+  }
+}

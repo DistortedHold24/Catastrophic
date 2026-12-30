@@ -1,0 +1,20 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "C ",
+    "CB"
+  ],
+  "key": {
+    "C": {
+      "item": "minecraft:charcoal"
+    },
+    "B": {
+      "item": "catastrophic:pill_bottle"
+    }
+  },
+  "result": {
+    "item": "catastrophic:charcoal",
+    "count": 1
+  }
+}

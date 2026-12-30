@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "NN ",
+    "A N",
+    "TT "
+  ],
+  "key": {
+    "N": {
+      "item": "catastrophic:needle"
+    },
+    "A": {
+      "item": "catastrophic:antiseptic"
+    },
+    "T": {
+      "item": "minecraft:string"
+    }
+  },
+  "result": {
+    "item": "catastrophic:suture",
+    "count": 1
+  }
+}

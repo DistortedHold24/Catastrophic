@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "OS",
+    "OP",
+    " O"
+  ],
+  "key": {
+    "O": {
+      "item": "minecraft:orange_tulip"
+    },
+    "S": {
+      "item": "catastrophic:tablet_binder"
+    },
+    "P": {
+      "item": "catastrophic:blister_pack"
+    }
+  },
+  "result": {
+    "item": "catastrophic:sumatriptan",
+    "count": 1
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "GMG",
+    "ME ",
+    " B "
+  ],
+  "key": {
+    "G": {
+      "item": "catastrophic:morphine"
+    },
+    "M": {
+      "item": "minecraft:ghast_tear"
+    },
+    "E": {
+      "item": "minecraft:ender_pearl"
+    },
+    "B": {
+      "item": "catastrophic:empty_vial"
+    }
+  },
+  "result": {
+    "item": "catastrophic:fentanyl",
+    "count": 1
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    " A",
+    "CA",
+    "SN"
+  ],
+  "key": {
+    "A": {
+      "item": "minecraft:azalea"
+    },
+    "C": {
+      "item": "minecraft:copper_ingot"
+    },
+    "S": {
+      "item": "catastrophic:surgical_steel"
+    },
+    "N": {
+      "tag": "forge:nuggets/iron"
+    }
+  },
+  "result": {
+    "item": "catastrophic:salbutamol",
+    "count": 1
+  }
+}

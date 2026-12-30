@@ -1,0 +1,27 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "RER",
+    " D ",
+    "N N"
+  ],
+  "key": {
+    "R": {
+      "item": "minecraft:blaze_rod"
+    },
+    "E": {
+      "item": "catastrophic:epinephrine"
+    },
+    "D": {
+      "item": "catastrophic:reagent"
+    },
+    "N": {
+      "tag": "forge:nuggets/iron"
+    }
+  },
+  "result": {
+    "item": "catastrophic:norepinephrine",
+    "count": 1
+  }
+}

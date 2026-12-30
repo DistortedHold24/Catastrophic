@@ -1,0 +1,23 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "VV",
+    "SP"
+  ],
+  "key": {
+    "V": {
+      "item": "minecraft:vine"
+    },
+    "S": {
+      "item": "catastrophic:tablet_binder"
+    },
+    "P": {
+      "item": "catastrophic:blister_pack"
+    }
+  },
+  "result": {
+    "item": "catastrophic:aspirin",
+    "count": 1
+  }
+}

@@ -1,0 +1,23 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "KMK",
+    "B B"
+  ],
+  "key": {
+    "K": {
+      "item": "minecraft:kelp"
+    },
+    "M": {
+      "item": "minecraft:bone_meal"
+    },
+    "B": {
+      "item": "minecraft:glass_bottle"
+    }
+  },
+  "result": {
+    "item": "catastrophic:eye_wash",
+    "count": 2
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "M R",
+    " S ",
+    " B "
+  ],
+  "key": {
+    "M": {
+      "item": "catastrophic:mold_culture"
+    },
+    "R": {
+      "item": "catastrophic:reagent"
+    },
+    "S": {
+      "item": "catastrophic:tablet_binder"
+    },
+    "B": {
+      "item": "catastrophic:pill_bottle"
+    }
+  },
+  "result": {
+    "item": "catastrophic:amoxicillin",
+    "count": 1
+  }
+}

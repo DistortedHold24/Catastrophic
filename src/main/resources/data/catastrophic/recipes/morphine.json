@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "ORO",
+    " R ",
+    " V "
+  ],
+  "key": {
+    "O": {
+      "item": "catastrophic:opium"
+    },
+    "R": {
+      "item": "catastrophic:reagent"
+    },
+    "V": {
+      "item": "catastrophic:empty_vial"
+    }
+  },
+  "result": {
+    "item": "catastrophic:morphine",
+    "count": 1
+  }
+}

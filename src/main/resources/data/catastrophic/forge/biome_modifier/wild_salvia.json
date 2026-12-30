@@ -1,0 +1,6 @@
+{
+  "type": "forge:add_features",
+  "biomes": "#catastrophic:has_wild_salvia",
+  "features": "catastrophic:wild_salvia",
+  "step": "vegetal_decoration"
+}

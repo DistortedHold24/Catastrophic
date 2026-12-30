@@ -1,0 +1,26 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "GTM",
+    "TBT"
+  ],
+  "key": {
+    "G": {
+      "item": "minecraft:green_dye"
+    },
+    "T": {
+      "item": "catastrophic:tablet_binder"
+    },
+    "M": {
+      "item": "catastrophic:mold_culture"
+    },
+    "B": {
+      "item": "catastrophic:pill_bottle"
+    }
+  },
+  "result": {
+    "item": "catastrophic:doxycycline",
+    "count": 1
+  }
+}

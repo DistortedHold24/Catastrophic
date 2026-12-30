@@ -1,0 +1,124 @@
+plugins {
+    id 'idea'
+    id 'java'
+    id 'net.minecraftforge.gradle' version '7.0.42'
+    id 'net.minecraftforge.renamer' version '1.1.8' // 1.20.1 uses SRG names at runtime.
+}
+
+version = mod_version
+group = mod_group_id
+base.archivesName = mod_id
+
+java.toolchain.languageVersion = JavaLanguageVersion.of(17)
+
+minecraft {
+    mappings channel: 'official', version: minecraft_version
+
+    runs {
+        configureEach {
+            workingDir.convention layout.projectDirectory.dir("run/$name")
+            systemProperty 'forge.enabledGameTestNamespaces', mod_id
+            // Without these two, the mixins of Lodestone look for SRG names that do not exist in the dev environment.
+            systemProperty 'mixin.env.remapRefMap', 'true'
+            systemProperty 'mixin.env.refMapRemappingFile', layout.buildDirectory.file('mixinMappings.srg').get().asFile.path
+        }
+
+        register('client') {
+            // ./gradlew runClient -Pshowcase opens every screen in a test world, saves screenshots and quits. -Pshowcase=12_,01 only takes those that start with 12_ or 01.
+            // With -PshowcaseRun=other it runs in run/other, so that several can run at once.
+            if (providers.gradleProperty('showcase').present) {
+                systemProperty 'catastrophic.showcase', providers.gradleProperty('showcase').get()
+                workingDir = layout.projectDirectory.dir('run/' + (providers.gradleProperty('showcaseRun').getOrElse('showcase'))) // It changes game options.
+            }
+        }
+        register('server') {
+            args '--nogui'
+        }
+        register('gameTestServer')
+    }
+}
+
+repositories {
+    minecraft.mavenizer(it)
+    maven fg.forgeMaven
+    maven fg.minecraftLibsMaven
+    maven {
+        name = 'BlameJared'
+        url = 'https://maven.blamejared.com'
+        content { includeGroup 'team.lodestar.lodestone' }
+    }
+}
+
+// The few signatures of Jade, Curios and Serene Seasons that this mod calls, written by hand in src/api. They are not in the jar.
+sourceSets {
+    api
+}
+configurations {
+    apiImplementation.extendsFrom implementation
+}
+
+dependencies {
+    compileOnly sourceSets.api.output
+    implementation minecraft.dependency("net.minecraftforge:forge:$minecraft_version-$forge_version")
+    implementation renamer.dependency("team.lodestar.lodestone:lodestone:$lodestone_version@jar") // Its POM lists mods that it only supports.
+}
+
+tasks.named('processResources', ProcessResources) {
+    var replaceProperties = [
+            minecraft_version_range: minecraft_version_range, forge_version_range: forge_version_range,
+            loader_version_range: loader_version_range, lodestone_version_range: lodestone_version_range, mod_id: mod_id, mod_name: mod_name, mod_license: mod_license,
+            mod_version: mod_version, mod_authors: mod_authors, mod_description: mod_description,
+    ]
+    inputs.property('replaceProperties', replaceProperties)
+    filesMatching(['META-INF/mods.toml', 'pack.mcmeta']) {
+        expand replaceProperties
+    }
+}
+
+tasks.named('jar', Jar) {
+    exclude '**/gametest/**' // Tests and the showcase run from the dev environment only.
+    manifest {
+        attributes([
+                'Specification-Title'   : mod_id,
+                'Specification-Vendor'  : mod_authors,
+                'Specification-Version' : '1',
+                'Implementation-Title'  : mod_name,
+                'Implementation-Version': mod_version,
+                'Implementation-Vendor' : mod_authors
+        ])
+    }
+    archiveClassifier = 'unobfuscated'
+}
+
+// The jar to install is the one without a classifier: build/libs/catastrophic-<version>.jar
+renamer.mappings.from minecraft.dependency.toSrgFile
+
+// Writes the names of the dev environment for each SRG name, in the format that Mixin reads.
+var mixinMappings = tasks.register('mixinMappings') {
+    var source = files(minecraft.dependency.toSrgFile)
+    var target = layout.buildDirectory.file('mixinMappings.srg')
+    inputs.files source
+    outputs.file target
+    doLast {
+        var owner = ''
+        var lines = []
+        new java.util.zip.GZIPInputStream(source.singleFile.newInputStream()).eachLine('UTF-8') { line ->
+            var parts = line.trim().split(' ')
+            if (!line.startsWith('\t')) {
+                owner = parts[0]
+            } else if (!line.startsWith('\t\t') && parts[0] != parts[-1]) {
+                lines << (parts.length == 3 ? "MD: $owner/${parts[2]} ${parts[1]} $owner/${parts[0]} ${parts[1]}" : "FD: $owner/${parts[1]} $owner/${parts[0]}")
+            }
+        }
+        target.get().asFile.text = lines.join('\n')
+    }
+}
+tasks.named('classes') { dependsOn mixinMappings }
+
+renamer.classes(tasks.named('jar', Jar)) {
+    archiveClassifier = ''
+}
+
+tasks.withType(JavaCompile).configureEach {
+    options.encoding = 'UTF-8'
+}

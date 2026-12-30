@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "SRS",
+    "S S",
+    "SRS"
+  ],
+  "key": {
+    "S": {
+      "item": "minecraft:stick"
+    },
+    "R": {
+      "item": "catastrophic:ripped_dressing"
+    }
+  },
+  "result": {
+    "item": "catastrophic:splint",
+    "count": 2
+  }
+}

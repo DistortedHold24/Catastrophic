@@ -1,0 +1,30 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "GCG",
+    "PDP",
+    "GIG"
+  ],
+  "key": {
+    "G": {
+      "tag": "forge:ingots/gold"
+    },
+    "C": {
+      "item": "catastrophic:circuit_board"
+    },
+    "P": {
+      "item": "catastrophic:sterile_dressing"
+    },
+    "D": {
+      "item": "catastrophic:defibrillator"
+    },
+    "I": {
+      "tag": "forge:ingots/iron"
+    }
+  },
+  "result": {
+    "item": "catastrophic:aed",
+    "count": 1
+  }
+}

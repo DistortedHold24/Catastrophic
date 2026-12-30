@@ -1,0 +1,23 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "T T",
+    "I V"
+  ],
+  "key": {
+    "T": {
+      "item": "minecraft:torchflower"
+    },
+    "I": {
+      "item": "catastrophic:ibuprofen"
+    },
+    "V": {
+      "item": "catastrophic:empty_vial"
+    }
+  },
+  "result": {
+    "item": "catastrophic:ketorolac",
+    "count": 1
+  }
+}

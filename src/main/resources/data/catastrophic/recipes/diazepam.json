@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "D D",
+    "HDH",
+    " V "
+  ],
+  "key": {
+    "D": {
+      "item": "minecraft:dandelion"
+    },
+    "H": {
+      "item": "minecraft:honeycomb"
+    },
+    "V": {
+      "item": "catastrophic:empty_vial"
+    }
+  },
+  "result": {
+    "item": "catastrophic:diazepam",
+    "count": 1
+  }
+}

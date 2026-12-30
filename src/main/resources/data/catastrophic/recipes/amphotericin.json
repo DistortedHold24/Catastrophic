@@ -1,0 +1,27 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "SMS",
+    " W ",
+    " V "
+  ],
+  "key": {
+    "S": {
+      "item": "minecraft:sculk"
+    },
+    "M": {
+      "item": "minecraft:mycelium"
+    },
+    "W": {
+      "item": "minecraft:warped_wart_block"
+    },
+    "V": {
+      "item": "catastrophic:empty_vial"
+    }
+  },
+  "result": {
+    "item": "catastrophic:amphotericin",
+    "count": 1
+  }
+}

@@ -1,0 +1,30 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "EAE",
+    "C C",
+    "BSB"
+  ],
+  "key": {
+    "E": {
+      "item": "catastrophic:electrode"
+    },
+    "A": {
+      "tag": "forge:gems/amethyst"
+    },
+    "C": {
+      "tag": "forge:ingots/copper"
+    },
+    "B": {
+      "item": "catastrophic:circuit_board"
+    },
+    "S": {
+      "item": "minecraft:echo_shard"
+    }
+  },
+  "result": {
+    "item": "catastrophic:neurostimulator",
+    "count": 1
+  }
+}

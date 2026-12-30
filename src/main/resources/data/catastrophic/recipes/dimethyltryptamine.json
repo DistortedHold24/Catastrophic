@@ -1,0 +1,27 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "C C",
+    " EP",
+    " R "
+  ],
+  "key": {
+    "C": {
+      "item": "catastrophic:chacruna_leaves"
+    },
+    "E": {
+      "item": "catastrophic:ethanol"
+    },
+    "P": {
+      "item": "minecraft:glass_pane"
+    },
+    "R": {
+      "item": "catastrophic:reagent"
+    }
+  },
+  "result": {
+    "item": "catastrophic:dimethyltryptamine",
+    "count": 1
+  }
+}

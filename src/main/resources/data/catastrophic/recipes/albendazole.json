@@ -1,0 +1,27 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "PWP",
+    " S ",
+    "B  "
+  ],
+  "key": {
+    "P": {
+      "item": "minecraft:pumpkin_seeds"
+    },
+    "W": {
+      "item": "minecraft:dead_bush"
+    },
+    "S": {
+      "item": "catastrophic:tablet_binder"
+    },
+    "B": {
+      "item": "catastrophic:pill_bottle"
+    }
+  },
+  "result": {
+    "item": "catastrophic:albendazole",
+    "count": 1
+  }
+}

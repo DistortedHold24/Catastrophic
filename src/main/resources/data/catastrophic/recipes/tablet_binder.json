@@ -1,0 +1,20 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "MS",
+    "SM"
+  ],
+  "key": {
+    "M": {
+      "item": "minecraft:bone_meal"
+    },
+    "S": {
+      "item": "minecraft:sugar"
+    }
+  },
+  "result": {
+    "item": "catastrophic:tablet_binder",
+    "count": 6
+  }
+}

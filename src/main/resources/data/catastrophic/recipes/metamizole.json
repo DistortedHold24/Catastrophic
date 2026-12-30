@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "S  ",
+    "SPS",
+    " V "
+  ],
+  "key": {
+    "S": {
+      "item": "minecraft:sunflower"
+    },
+    "P": {
+      "item": "catastrophic:paracetamol"
+    },
+    "V": {
+      "item": "catastrophic:empty_vial"
+    }
+  },
+  "result": {
+    "item": "catastrophic:metamizole",
+    "count": 1
+  }
+}

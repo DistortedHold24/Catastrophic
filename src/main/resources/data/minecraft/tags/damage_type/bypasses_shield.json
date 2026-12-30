@@ -1,0 +1,25 @@
+{
+  "values": [
+    "catastrophic:decapitation",
+    "catastrophic:skull_crushed",
+    "catastrophic:broken_neck",
+    "catastrophic:crushed_chest",
+    "catastrophic:heart_rupture",
+    "catastrophic:torn_apart",
+    "catastrophic:burns",
+    "catastrophic:blood_loss",
+    "catastrophic:sepsis",
+    "catastrophic:shock",
+    "catastrophic:organ_failure",
+    "catastrophic:hypothermia",
+    "catastrophic:hyperthermia",
+    "catastrophic:overdose",
+    "catastrophic:cardiac_arrest",
+    "catastrophic:hypoxia",
+    "catastrophic:brain_death",
+    "catastrophic:drowning",
+    "catastrophic:sleeplessness",
+    "catastrophic:dehydration",
+    "catastrophic:infectious_disease"
+  ]
+}

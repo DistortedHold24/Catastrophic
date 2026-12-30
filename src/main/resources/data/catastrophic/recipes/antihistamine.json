@@ -1,0 +1,27 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "T S",
+    "HHH",
+    " P "
+  ],
+  "key": {
+    "T": {
+      "item": "minecraft:pink_tulip"
+    },
+    "S": {
+      "item": "catastrophic:tablet_binder"
+    },
+    "H": {
+      "item": "minecraft:honeycomb"
+    },
+    "P": {
+      "item": "catastrophic:blister_pack"
+    }
+  },
+  "result": {
+    "item": "catastrophic:antihistamine",
+    "count": 1
+  }
+}

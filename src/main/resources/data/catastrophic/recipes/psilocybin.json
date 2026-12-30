@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "M ",
+    "MM",
+    " F"
+  ],
+  "key": {
+    "M": {
+      "item": "minecraft:brown_mushroom"
+    },
+    "F": {
+      "item": "minecraft:red_mushroom"
+    }
+  },
+  "result": {
+    "item": "catastrophic:psilocybin",
+    "count": 2
+  }
+}

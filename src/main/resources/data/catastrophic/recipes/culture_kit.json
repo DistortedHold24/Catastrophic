@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "S  ",
+    "GUG",
+    "GGG"
+  ],
+  "key": {
+    "S": {
+      "item": "minecraft:stick"
+    },
+    "G": {
+      "item": "minecraft:glass_pane"
+    },
+    "U": {
+      "item": "minecraft:beetroot_soup"
+    }
+  },
+  "result": {
+    "item": "catastrophic:culture_kit",
+    "count": 1
+  }
+}

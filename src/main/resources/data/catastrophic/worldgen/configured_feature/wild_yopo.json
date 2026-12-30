@@ -1,0 +1,11 @@
+{
+  "type": "catastrophic:on_trunk",
+  "config": {
+    "state": {
+      "Name": "catastrophic:wild_yopo",
+      "Properties": {
+        "facing": "north"
+      }
+    }
+  }
+}

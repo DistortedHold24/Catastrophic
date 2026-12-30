@@ -1,0 +1,27 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "M D",
+    "CDC",
+    "  V"
+  ],
+  "key": {
+    "M": {
+      "item": "minecraft:mycelium"
+    },
+    "D": {
+      "item": "minecraft:glowstone_dust"
+    },
+    "C": {
+      "item": "minecraft:crimson_fungus"
+    },
+    "V": {
+      "item": "catastrophic:empty_vial"
+    }
+  },
+  "result": {
+    "item": "catastrophic:vancomycin",
+    "count": 1
+  }
+}

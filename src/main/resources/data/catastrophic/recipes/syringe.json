@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "  N",
+    " G ",
+    "T  "
+  ],
+  "key": {
+    "N": {
+      "item": "catastrophic:needle"
+    },
+    "G": {
+      "item": "minecraft:glass_pane"
+    },
+    "T": {
+      "item": "catastrophic:rubber_tubing"
+    }
+  },
+  "result": {
+    "item": "catastrophic:syringe",
+    "count": 1
+  }
+}

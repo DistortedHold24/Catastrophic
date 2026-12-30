@@ -1,0 +1,27 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "G  ",
+    "BAN",
+    "  G"
+  ],
+  "key": {
+    "G": {
+      "tag": "forge:nuggets/gold"
+    },
+    "B": {
+      "item": "catastrophic:blood_bag"
+    },
+    "A": {
+      "tag": "forge:nuggets/iron"
+    },
+    "N": {
+      "item": "minecraft:golden_apple"
+    }
+  },
+  "result": {
+    "item": "catastrophic:immunoglobulin",
+    "count": 1
+  }
+}

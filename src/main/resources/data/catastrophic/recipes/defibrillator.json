@@ -1,0 +1,30 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "GCG",
+    "EBE",
+    "SSS"
+  ],
+  "key": {
+    "G": {
+      "tag": "forge:ingots/gold"
+    },
+    "C": {
+      "item": "catastrophic:circuit_board"
+    },
+    "E": {
+      "item": "catastrophic:electrode"
+    },
+    "B": {
+      "item": "minecraft:redstone_block"
+    },
+    "S": {
+      "item": "catastrophic:surgical_steel"
+    }
+  },
+  "result": {
+    "item": "catastrophic:defibrillator",
+    "count": 1
+  }
+}

@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "TT ",
+    "  T",
+    "S N"
+  ],
+  "key": {
+    "T": {
+      "item": "catastrophic:rubber_tubing"
+    },
+    "S": {
+      "item": "minecraft:slime_ball"
+    },
+    "N": {
+      "tag": "forge:nuggets/iron"
+    }
+  },
+  "result": {
+    "item": "catastrophic:airway_tube",
+    "count": 1
+  }
+}

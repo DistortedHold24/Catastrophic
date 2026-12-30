@@ -1,0 +1,30 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "LFL",
+    "USD",
+    "LLL"
+  ],
+  "key": {
+    "L": {
+      "item": "minecraft:leather"
+    },
+    "F": {
+      "item": "catastrophic:forceps"
+    },
+    "U": {
+      "item": "catastrophic:suture"
+    },
+    "S": {
+      "item": "catastrophic:surgical_steel"
+    },
+    "D": {
+      "item": "catastrophic:sterile_dressing"
+    }
+  },
+  "result": {
+    "item": "catastrophic:surgical_kit",
+    "count": 1
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "WS",
+    "MW",
+    " B"
+  ],
+  "key": {
+    "W": {
+      "item": "minecraft:sweet_berries"
+    },
+    "S": {
+      "item": "catastrophic:tablet_binder"
+    },
+    "M": {
+      "item": "minecraft:bone_meal"
+    },
+    "B": {
+      "item": "catastrophic:pill_bottle"
+    }
+  },
+  "result": {
+    "item": "catastrophic:ibuprofen",
+    "count": 1
+  }
+}

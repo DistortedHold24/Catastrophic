@@ -1,0 +1,6 @@
+{
+  "type": "forge:add_features",
+  "biomes": "#catastrophic:has_wild_yopo",
+  "features": "catastrophic:wild_yopo",
+  "step": "vegetal_decoration"
+}

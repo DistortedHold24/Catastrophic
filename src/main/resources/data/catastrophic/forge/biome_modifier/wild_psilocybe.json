@@ -1,0 +1,6 @@
+{
+  "type": "forge:add_features",
+  "biomes": "#catastrophic:has_wild_psilocybe",
+  "features": "catastrophic:wild_psilocybe",
+  "step": "vegetal_decoration"
+}
