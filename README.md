@@ -9,6 +9,8 @@ things, and are blocked until they are supported.
 
 Needs [Lodestone](https://www.curseforge.com/minecraft/mc-mods/lodestone) 1.20.1-1.6.4 or later.
 
+Found a bug or have an idea? [Open an issue](https://github.com/DistortedHold24/Catastrophic-Issues/issues/new/choose).
+
 Inspired by *Casualties: Unknown* by Orsoniks. Code, text, art and sounds are original.
 
 ## Playing
