@@ -87,7 +87,8 @@ public final class Trauma {
                 hitOrgan(s, BodyPart.ABDOMEN, damage * 0.03F, damage * 1.6F, random);
                 hitHead(s, damage * 0.6F, helmet, random);
                 for (LimbState limb : s.limbs()) limb.dirt = Math.min(100, limb.dirt + damage * 3);
-                s.deafness = Math.min(100, s.deafness + damage * (helmet ? 5 : 9));
+                // Only a blast that nearly kills takes all of it.
+                s.deafness = Math.max(s.deafness, Math.min(!helmet && damage >= 20 ? 100 : 80, damage * (helmet ? 4 : 7)));
                 if (damage >= 5 && random.nextFloat() < 0.18F) hurtEye(s, damage * 6, random);
                 if (Config.DISMEMBERMENT.get() && random.nextFloat() < (damage - 12) / 40) {
                     sever(s, BodyPart.ALL[3 + random.nextInt(BodyPart.ALL.length - 3)], 1.2F);
@@ -268,7 +269,7 @@ public final class Trauma {
         float deep = (float) Math.pow(force, 1.3) * vulnerable;
 
         brain.integrity = Math.max(0, brain.integrity - deep * 0.85F);
-        brain.cte = Math.min(100, brain.cte + force * 0.35F * vulnerable);
+        brain.cte = Math.min(100, brain.cte + Math.max(0, force - 1) * 0.12F * vulnerable); // Years of blows, not one bad day.
         if (secondImpact) {
             brain.hematoma = Math.min(100, brain.hematoma + 35);
             brain.edema = Math.min(100, brain.edema + 30);
@@ -278,6 +279,7 @@ public final class Trauma {
         }
         if (force >= 1.5F) {
             s.events.add(MedicalEvent.HEAD_STRUCK);
+            s.deafness = Math.max(s.deafness, Math.min(60, deep * 8));
             // The brain hits the skull on both sides, so two regions suffer.
             Lobe struck = Lobe.ALL[random.nextInt(Lobe.ALL.length)];
             brain.hurt(struck, deep * 3.6F);

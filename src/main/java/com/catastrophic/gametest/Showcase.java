@@ -101,6 +101,8 @@ final class Showcase {
     private static int current = -1;
     private static int waited;
     private static boolean loading;
+    private static int clock, pictures;
+    private static long spent;
 
     private Showcase() {}
 
@@ -182,6 +184,51 @@ final class Showcase {
         if (!move.confirm() && last.confirm()) screen.keyReleased(InputConstants.KEY_SPACE, 0, 0);
         if (move.wheel() != 0) screen.mouseScrolled(at[0], at[1], move.wheel());
         last = move;
+    }
+
+    /** The first and the last to hear of the finished interface stand on both sides of the picture's shader. */
+    @SubscribeEvent(priority = net.minecraftforge.eventbus.api.EventPriority.HIGHEST)
+    static void startClock(net.minecraftforge.client.event.RenderGuiEvent.Post event) {
+        if (travelling()) startClock();
+    }
+
+    /** Anything but a journey is drawn under the interface. */
+    @SubscribeEvent(priority = net.minecraftforge.eventbus.api.EventPriority.HIGHEST)
+    static void startClock(net.minecraftforge.client.event.RenderGuiEvent.Pre event) {
+        if (!travelling()) startClock();
+    }
+
+    @SubscribeEvent(priority = net.minecraftforge.eventbus.api.EventPriority.LOWEST)
+    static void stopClock(net.minecraftforge.client.event.RenderGuiEvent.Pre event) {
+        if (!travelling()) stopClock();
+    }
+
+    private static boolean travelling() {
+        return Minecraft.getInstance().player != null && com.catastrophic.health.HealthCapability.get(Minecraft.getInstance().player).trip > 0;
+    }
+
+    private static void startClock() {
+        if (!timing()) return;
+        if (clock == 0) clock = org.lwjgl.opengl.GL15.glGenQueries();
+        org.lwjgl.opengl.GL15.glBeginQuery(org.lwjgl.opengl.GL33.GL_TIME_ELAPSED, clock);
+    }
+
+    @SubscribeEvent(priority = net.minecraftforge.eventbus.api.EventPriority.LOWEST)
+    static void stopClock(net.minecraftforge.client.event.RenderGuiEvent.Post event) {
+        if (travelling()) stopClock();
+    }
+
+    private static void stopClock() {
+        if (!timing() || clock == 0) return;
+        org.lwjgl.opengl.GL15.glEndQuery(org.lwjgl.opengl.GL33.GL_TIME_ELAPSED);
+        long took = org.lwjgl.opengl.GL33.glGetQueryObjectui64(clock, org.lwjgl.opengl.GL15.GL_QUERY_RESULT);
+        if (waited < 80) return; // The wave has to rise first.
+        spent += took;
+        pictures++;
+    }
+
+    private static boolean timing() {
+        return WANTED != null && steps != null && current >= 0 && wanted(steps.get(current).picture) && steps.get(current).picture.startsWith("60_cost_") && steps.get(current).ticks > 100;
     }
 
     private static void press(MinigameScreen screen, float[] at, int button, boolean down) {
@@ -379,6 +426,7 @@ final class Showcase {
             ((HealthScreen) minecraft.screen).show(HealthScreen.Page.RECORD);
         }));
         steps.add(new Step("02_panel_crowded", 40, () -> {
+            onServer((player, s) -> s.setHabit(com.catastrophic.health.Drug.OPIOID, 60));
             onServer((player, s) -> {
                 for (BodyPart part : BodyPart.ALL) {
                     if (!part.isLimb()) continue;
@@ -733,6 +781,42 @@ final class Showcase {
                 s.unconscious = true;
                 s.begin(Episode.FADING);
             });
+        }));
+        // What a journey costs the graphics card at 2560x1440, in the log. Not a picture to look at.
+        steps.add(new Step("60_cost", 20, () -> {
+            minecraft.setScreen(null);
+            minecraft.options.hideGui = false;
+            minecraft.options.enableVsync().set(false);
+            minecraft.options.framerateLimit().set(260);
+            minecraft.getWindow().setWindowed(2560, 1440);
+            com.catastrophic.Config.STRAYING.set(false);
+        }));
+        java.util.Map<String, java.util.function.Consumer<HealthState>> costs = new java.util.LinkedHashMap<>();
+        costs.put("healthy", s -> {});
+        costs.put("concussion", s -> {
+            s.brain.concussion = 95;
+            s.brain.delirium = 70;
+        });
+        for (Journey journey : Journey.ALL) costs.put(journey.name().toLowerCase(java.util.Locale.ROOT), s -> {
+            s.travel(journey, net.minecraft.util.RandomSource.create(7));
+            s.wave = 6;
+        });
+        costs.forEach((what, cause) -> {
+            String name = "60_cost_" + what;
+            steps.add(new Step(name, 130, () -> {
+                onServer((player, s) -> {
+                    s.load(new HealthState().save());
+                    cause.accept(s);
+                });
+                spent = pictures = 0;
+            }));
+            steps.add(new Step(name + "_log", 1, () -> {
+                if (wanted(name)) LOGGER.info("SHOWCASE judged {}: {} ms a frame at {}x{}, {} fps", name, String.format("%.2f", spent / 1e6 / Math.max(1, pictures)), minecraft.getMainRenderTarget().width, minecraft.getMainRenderTarget().height, minecraft.getFps());
+            }));
+        });
+        steps.add(new Step("60_cost_done", 10, () -> {
+            minecraft.getWindow().setWindowed(854, 480);
+            onServer((player, s) -> s.load(new HealthState().save()));
         }));
         steps.add(new Step("99_unconscious", 15, () -> {
             minecraft.setScreen(null);

@@ -2002,4 +2002,153 @@ public final class HealthGameTests {
         }
         helper.succeed();
     }
+
+    /** Whoever leaves the game comes back to the body they left, down to the last number. Every field is filled, so a new one that is not saved fails here. */
+    @GameTest(template = EMPTY)
+    public static void leavingChangesNothing(GameTestHelper helper) throws IllegalAccessException {
+        ServerPlayer before = player(helper), after = player(helper);
+        HealthState s = HealthCapability.get(before), again = HealthCapability.get(after);
+        RandomSource random = RandomSource.create(7);
+        s.travel(Journey.AYAHUASCA, random);
+        fill(s, random);
+        fill(s.brain, random);
+        for (LimbState limb : s.limbs()) fill(limb, random);
+        CompoundTag file = new CompoundTag();
+        s.begin(Episode.PANIC);
+        before.saveWithoutId(file);
+        after.load(file);
+        compare(s, again);
+        compare(s.brain, again.brain);
+        for (BodyPart part : BodyPart.ALL) compare(s.limb(part), again.limb(part));
+        FriendlyByteBuf packet = new FriendlyByteBuf(Unpooled.buffer()), full = new FriendlyByteBuf(Unpooled.buffer());
+        packet.writeNbt(new HealthState().save());
+        full.writeNbt(s.save());
+        LOGGER.info("A body takes {} bytes when healthy, {} at its worst", packet.readableBytes(), full.readableBytes());
+        check(packet.readableBytes() < 2000, "A healthy body takes " + packet.readableBytes() + " bytes");
+        HealthState old = new HealthState();
+        CompoundTag older = old.save();
+        older.putFloat("dependence", 60);
+        old.load(older);
+        check(old.habit(Drug.OPIOID) == 60, "An addiction from an older version is gone");
+        helper.succeed();
+    }
+
+    private static final Set<String> NEVER_SAVED = Set.of("busy", "ended", "endedWell", "fatal", "giving", "record", "events", "limbs", "brain", "sources", "episode", "journey", "pressed");
+
+    private static void fill(Object body, RandomSource random) throws IllegalAccessException {
+        for (var field : body.getClass().getDeclaredFields()) {
+            if (java.lang.reflect.Modifier.isStatic(field.getModifiers()) || NEVER_SAVED.contains(field.getName())) continue;
+            field.setAccessible(true);
+            if (field.getType() == float.class) field.setFloat(body, 1 + random.nextInt(60) + random.nextFloat());
+            else if (field.getType() == int.class) field.setInt(body, 1 + random.nextInt(5));
+            else if (field.getType() == boolean.class) field.setBoolean(body, true);
+            else if (field.getType() == byte.class) field.setByte(body, (byte) 2);
+            else if (field.get(body) instanceof float[] all) for (int i = 0; i < all.length; i++) all[i] = 1 + random.nextInt(60) + random.nextFloat();
+            else if (field.getType() == Strain.class) field.set(body, Strain.MUCOR);
+            else check(false, "How is " + field + " filled?");
+        }
+    }
+
+    private static void compare(Object body, Object again) throws IllegalAccessException {
+        for (var field : body.getClass().getDeclaredFields()) {
+            if (java.lang.reflect.Modifier.isStatic(field.getModifiers()) || NEVER_SAVED.contains(field.getName()) && !Set.of("episode", "journey").contains(field.getName())) continue;
+            field.setAccessible(true);
+            Object was = field.get(body), is = field.get(again);
+            check(was instanceof float[] all ? Arrays.equals(all, (float[]) is) : java.util.Objects.equals(was, is), field + " was " + was + " and is " + is);
+        }
+    }
+
+    /** The tenth dose does far less than the first, the body asks for the next, and a clean week makes up for it. */
+    @GameTest(template = EMPTY)
+    public static void bodiesGetUsedToDrugs(GameTestHelper helper) {
+        for (Drug drug : new Drug[] {Drug.OPIOID, Drug.DIAZEPAM, Drug.AMPHETAMINE, Drug.KETAMINE}) {
+            HealthState s = new HealthState();
+            float first = 0, last = 0;
+            for (int dose = 0; dose < 14; dose++) {
+                s.takeDrug(drug, 50);
+                float peak = 0;
+                for (int i = 0; i < 3 * 120; i++) {
+                    s.hydration = s.energy = 100;
+                    s.awake = 0;
+                    Physiology.step(s, REST, null);
+                    peak = Math.max(peak, s.drug(drug));
+                }
+                if (dose == 0) first = peak;
+                for (int i = 0; i < 20000 && s.drug(drug) > 10; i++) {
+                    s.hydration = s.energy = 100;
+                    s.awake = 0;
+                    Physiology.step(s, REST, null);
+                }
+                last = peak;
+            }
+            LOGGER.info("{}: the first dose reaches {}, the last {}, habit {}", drug, first, last, s.habit(drug));
+            check(last < first * (drug == Drug.KETAMINE ? 0.92F : 0.8F), drug + " never gets weaker: " + first + " and " + last);
+            s.setHabit(drug, 80);
+            for (int i = 0; i < 6 * 120 * 5 && !s.inWithdrawal(); i++) Physiology.step(s, REST, null);
+            check(s.inWithdrawal() && Condition.WITHDRAWAL.severity(s) > 0 && Condition.TOLERANCE.severity(s) > 0, drug + " is not missed");
+        }
+        HealthState used = new HealthState(), fresh = new HealthState(), other = new HealthState();
+        used.setHabit(Drug.PSYCHEDELIC, 80);
+        for (HealthState s : new HealthState[] {used, fresh}) {
+            s.travel(Journey.LYSERGIDE, RandomSource.create(1));
+            for (int i = 0; i < 40; i++) Physiology.step(s, REST, null);
+        }
+        check(used.tripDepth() < fresh.tripDepth() * 0.6F && used.tripDepth() > 0, "A journey is as deep as ever: " + used.tripDepth() + " and " + fresh.tripDepth());
+        float weak = used.tripDepth();
+        used.travel(Journey.LYSERGIDE, RandomSource.create(1));
+        check(used.tripDepth() > weak, "More does not help");
+        other.setHabit(Drug.AMOXICILLIN, 0);
+        check(other.potency(Drug.AMOXICILLIN) == 1, "Antibiotics wear out");
+        helper.succeed();
+    }
+
+    /** Ears come back within a minute, one blow to the head never takes all of them, and it takes many to leave a trace. */
+    @GameTest(template = EMPTY)
+    public static void earsComeBack(GameTestHelper helper) {
+        float loudest = 0;
+        for (int seed = 0; seed < 100; seed++) {
+            HealthState s = new HealthState();
+            Trauma.hit(s, Trauma.Kind.BLUNT, BodyPart.HEAD, 9, false, RandomSource.create(seed));
+            loudest = Math.max(loudest, s.deafness);
+            check(s.brain.cte < 3, "One blow leaves CTE at " + s.brain.cte);
+        }
+        check(loudest > 30 && loudest <= 60, "A blow leaves the ears at " + loudest);
+        HealthState s = new HealthState();
+        s.deafness = 100;
+        check(Condition.DEAFNESS.severity(s) == 3, "Not deaf");
+        int seconds = 0;
+        for (; seconds < 300 && s.deafness > 0; seconds++) for (int i = 0; i < 2; i++) Physiology.step(s, REST, null);
+        check(seconds >= 30 && seconds <= 75, "Deaf for " + seconds + " seconds");
+        for (int blast = 0; blast < 20; blast++) Trauma.hit(s, Trauma.Kind.BLAST, BodyPart.THORAX, 6, false, RandomSource.create(blast));
+        check(s.deafness < HealthState.DEAF, "Small blasts add up to deafness");
+        Trauma.hit(s, Trauma.Kind.BLAST, BodyPart.THORAX, 22, false, RandomSource.create(1));
+        check(s.deafness >= HealthState.DEAF, "A shell beside the head leaves the ears at " + s.deafness);
+        helper.succeed();
+    }
+
+    /** Naked in the snow is a matter of minutes, leather makes it bearable, and a mild night kills nobody. */
+    @GameTest(template = EMPTY)
+    public static void coldIsQuick(GameTestHelper helper) {
+        // Air of a snowy plain at noon and at midnight, of a forest at midnight, of a desert at noon.
+        float[] air = {-3, -11, 6.5F, 40};
+        for (float each : air) for (float kept : new float[] {0, 0.68F}) {
+            HealthState s = new HealthState();
+            float three = 0, lowest = 37;
+            int minutes = 0;
+            for (; minutes < 12 && !s.isDead(); minutes++) {
+                for (int i = 0; i < 120 && !s.isDead(); i++) {
+                    s.hydration = 100;
+                    Physiology.step(s, new Physiology.Surroundings(true, 0.2F, 1, false, com.catastrophic.health.Climate.push(each, kept, kept * 0.35F, 0.2F)), null);
+                }
+                if (minutes == 2) three = s.temperature;
+                lowest = Math.min(lowest, s.temperature);
+            }
+            LOGGER.info("Air of {} with {} kept: {} after three minutes, {} at the lowest, {} after {}", each, kept, three, lowest, s.temperature, minutes);
+            if (each == -3) check(kept > 0 ? three > 36 : three < 35.5F && lowest > 31, "A snowy plain by day leaves " + three + ", then " + lowest);
+            if (each == -11) check(kept > 0 ? lowest > 34 : lowest < 31, "A snowy plain at night leaves " + lowest);
+            if (each == 6.5F) check(lowest > 35.5F, "A forest at night leaves " + lowest);
+            if (each == 40) check(three > 37.3F && s.temperature < 40, "A desert leaves " + s.temperature);
+        }
+        helper.succeed();
+    }
 }

@@ -24,9 +24,9 @@
     "semantic_hash": ""
   },
   "src/main/java/com/catastrophic/Config.java": {
-    "mtime": 1798664960.266407,
-    "seen": 1798665194.0119233,
-    "ast_hash": "1a5eebe4ab4a63f7d7c97ceb35d12354",
+    "mtime": 1798669750.3805878,
+    "seen": 1798670688.8690608,
+    "ast_hash": "c4a20aa48f8a458c401bcaa321b206f6",
     "semantic_hash": ""
   },
   "src/main/java/com/catastrophic/ModSounds.java": {
@@ -36,21 +36,21 @@
     "semantic_hash": ""
   },
   "src/main/java/com/catastrophic/client/ClientEvents.java": {
-    "mtime": 1798661805.535124,
-    "seen": 1798662871.8942633,
-    "ast_hash": "655dcc630aa9190e3e5e03b5c9a89334",
+    "mtime": 1798669796.365545,
+    "seen": 1798670688.869071,
+    "ast_hash": "1e873b9ed3f40ef0af7524ecbced2ba3",
     "semantic_hash": ""
   },
   "src/main/java/com/catastrophic/client/HealthScreen.java": {
-    "mtime": 1798620182.3454173,
-    "seen": 1798620550.2704148,
-    "ast_hash": "3b15a8efa8282c5c6cc47f9d6a0cb5bc",
+    "mtime": 1798669750.379586,
+    "seen": 1798670688.8690803,
+    "ast_hash": "304e2e5059df89803409fa29cf255d75",
     "semantic_hash": ""
   },
   "src/main/java/com/catastrophic/client/HudOverlay.java": {
-    "mtime": 1798663754.2737215,
-    "seen": 1798663877.6943634,
-    "ast_hash": "4a24abc10298928afa6613d5f3d28293",
+    "mtime": 1798669750.3815875,
+    "seen": 1798670688.8690856,
+    "ast_hash": "ef97ab4ae6980632ce781f976bb1392c",
     "semantic_hash": ""
   },
   "src/main/java/com/catastrophic/client/minigame/DefibrillateGame.java": {
@@ -108,15 +108,15 @@
     "semantic_hash": ""
   },
   "src/main/java/com/catastrophic/gametest/HealthGameTests.java": {
-    "mtime": 1798665077.3949077,
-    "seen": 1798665194.0120242,
-    "ast_hash": "4ad460b1b7e20c9ff47b0b5e68fda723",
+    "mtime": 1798669862.2696738,
+    "seen": 1798670688.869174,
+    "ast_hash": "79c10e68fab2f24533bb8936e33520c5",
     "semantic_hash": ""
   },
   "src/main/java/com/catastrophic/gametest/Showcase.java": {
-    "mtime": 1798665077.3959074,
-    "seen": 1798665194.012026,
-    "ast_hash": "818438a906b605d3e3bd1cfbe6cb6043",
+    "mtime": 1798670218.7957304,
+    "seen": 1798670688.8691752,
+    "ast_hash": "e2aea70235a5428912e7b36aac4bd5bb",
     "semantic_hash": ""
   },
   "src/main/java/com/catastrophic/health/BodyPart.java": {
@@ -132,9 +132,9 @@
     "semantic_hash": ""
   },
   "src/main/java/com/catastrophic/health/Condition.java": {
-    "mtime": 1798664960.266407,
-    "seen": 1798665194.0120318,
-    "ast_hash": "33dabc9e8c9c8d35d8d2be9a2ac48e3e",
+    "mtime": 1798669750.3775833,
+    "seen": 1798670688.8691816,
+    "ast_hash": "f7528fc8f58b333c7993b27d84c299c1",
     "semantic_hash": ""
   },
   "src/main/java/com/catastrophic/health/DeathCause.java": {
@@ -144,9 +144,9 @@
     "semantic_hash": ""
   },
   "src/main/java/com/catastrophic/health/Drug.java": {
-    "mtime": 1798619311.6651018,
-    "seen": 1798620550.2705154,
-    "ast_hash": "ce2a6de9a0eda18b92722246f9ac9181",
+    "mtime": 1798669750.3675745,
+    "seen": 1798670688.8691864,
+    "ast_hash": "233c53a0d1484a90ff31bb2110b4c4a9",
     "semantic_hash": ""
   },
   "src/main/java/com/catastrophic/health/HealthCapability.java": {
@@ -156,9 +156,9 @@
     "semantic_hash": ""
   },
   "src/main/java/com/catastrophic/health/HealthState.java": {
-    "mtime": 1798664960.2323759,
-    "seen": 1798665194.0120425,
-    "ast_hash": "bf161bbb00c1f1bdafbad40e33ebe325",
+    "mtime": 1798669750.3765824,
+    "seen": 1798670688.8691921,
+    "ast_hash": "f48d6e224372c3f91630c1dab1488f32",
     "semantic_hash": ""
   },
   "src/main/java/com/catastrophic/health/LimbState.java": {
@@ -180,21 +180,21 @@
     "semantic_hash": ""
   },
   "src/main/java/com/catastrophic/health/Physiology.java": {
-    "mtime": 1798664960.2654052,
-    "seen": 1798665194.0120556,
-    "ast_hash": "4a3f885af5a38136b4f3ee81ffef83a6",
+    "mtime": 1798669750.368576,
+    "seen": 1798670688.869206,
+    "ast_hash": "9018f2a5201be438cf63aa33f2dba46b",
     "semantic_hash": ""
   },
   "src/main/java/com/catastrophic/health/Trauma.java": {
-    "mtime": 1798608227.0142186,
-    "seen": 1798611306.6041045,
-    "ast_hash": "ac69ac242897f37548da9ccc59d46aa6",
+    "mtime": 1798669750.3765824,
+    "seen": 1798670688.869213,
+    "ast_hash": "1a6dbe4486dc33d12ea5152bbca5bed7",
     "semantic_hash": ""
   },
   "src/main/java/com/catastrophic/health/Treatment.java": {
-    "mtime": 1798660226.9483042,
-    "seen": 1798662871.8944008,
-    "ast_hash": "dadeda1b575ac927dd2207203d4d5184",
+    "mtime": 1798669750.3765824,
+    "seen": 1798670688.8692148,
+    "ast_hash": "45191f7557beed306aac2ecf23b5b08c",
     "semantic_hash": ""
   },
   "src/main/java/com/catastrophic/item/MedicalItem.java": {
@@ -210,9 +210,9 @@
     "semantic_hash": ""
   },
   "src/main/java/com/catastrophic/network/Network.java": {
-    "mtime": 1798660205.1101313,
-    "seen": 1798662871.8944132,
-    "ast_hash": "930fcb0b60683e8afcf434d34b56970c",
+    "mtime": 1798670563.3674655,
+    "seen": 1798670688.8692267,
+    "ast_hash": "4635db448e8ea58997042c37edf5b0bb",
     "semantic_hash": ""
   },
   "src/main/java/com/catastrophic/server/Aphasia.java": {
@@ -222,21 +222,21 @@
     "semantic_hash": ""
   },
   "src/main/java/com/catastrophic/server/CatastrophicCommand.java": {
-    "mtime": 1798660205.1121333,
-    "seen": 1798662871.894449,
-    "ast_hash": "53b60dc0d3d690a277059ca6f17d5924",
+    "mtime": 1798669750.396601,
+    "seen": 1798670688.8692646,
+    "ast_hash": "552e99ed8116faf89bd44457d1c00358",
     "semantic_hash": ""
   },
   "src/main/java/com/catastrophic/server/ServerEvents.java": {
-    "mtime": 1798619633.390802,
-    "seen": 1798620550.270617,
-    "ast_hash": "4fed9a7527c56a15f51f2da1b42f659a",
+    "mtime": 1798669750.3825889,
+    "seen": 1798670688.86928,
+    "ast_hash": "d4d4caace78259f57cb1b13236ae64ca",
     "semantic_hash": ""
   },
   "src/main/resources/assets/catastrophic/lang/en_us.json": {
-    "mtime": 1798664960.3024397,
-    "seen": 1798665194.0121458,
-    "ast_hash": "4f0fded3dce89de0be8a4d46d236bbe8",
+    "mtime": 1798670563.02344,
+    "seen": 1798670688.8693094,
+    "ast_hash": "1c6d391055ff13f2b36422e1f3da2eb9",
     "semantic_hash": ""
   },
   "src/main/resources/assets/catastrophic/models/item/antiseptic.json": {
@@ -576,21 +576,21 @@
     "semantic_hash": ""
   },
   "tools/gen_assets.py": {
-    "mtime": 1798664960.2674074,
-    "seen": 1798665194.012769,
-    "ast_hash": "b180b5e265f9678747b96b61c2e399bc",
+    "mtime": 1798669750.396601,
+    "seen": 1798670688.8699908,
+    "ast_hash": "75cf588bcbe9f5a0b04862cb287b7fdc",
     "semantic_hash": ""
   },
   "README.md": {
-    "mtime": 1798665184.3278487,
-    "seen": 1798665194.0127854,
-    "ast_hash": "90d6d8ebfae7ba70c82bf64195a1ea59",
+    "mtime": 1798670563.0204365,
+    "seen": 1798670688.8700082,
+    "ast_hash": "8c6910e1bdea5439703098d11480fc64",
     "semantic_hash": ""
   },
   "src/main/resources/assets/catastrophic/textures/gui/conditions.png": {
-    "mtime": 1798664961.3433256,
-    "seen": 1798665194.0129743,
-    "ast_hash": "e489a876e5b7a73b86eb0bdaed345bac",
+    "mtime": 1798669799.5014963,
+    "seen": 1798670688.8702328,
+    "ast_hash": "29dbb8a45d9727885c6ccb6c9f290a2d",
     "semantic_hash": ""
   },
   "src/main/resources/assets/catastrophic/textures/gui/vignette.png": {
@@ -942,15 +942,15 @@
     "semantic_hash": ""
   },
   "CLAUDE.md": {
-    "mtime": 1798665184.3278487,
-    "seen": 1798665194.0127828,
-    "ast_hash": "99d200379a41034c4996b7b6089ccba3",
+    "mtime": 1798670563.0214384,
+    "seen": 1798670688.8700051,
+    "ast_hash": "4eade2d41022046e3edb399061b55a87",
     "semantic_hash": ""
   },
   "Overview.md": {
-    "mtime": 1798665184.326847,
-    "seen": 1798665194.0127842,
-    "ast_hash": "4267b570bd8fa3cf53a9f1561174dc94",
+    "mtime": 1798670563.0204365,
+    "seen": 1798670688.8700068,
+    "ast_hash": "308139b14df88aa0ecec2b2d6a813d40",
     "semantic_hash": ""
   },
   "src/main/resources/assets/catastrophic/textures/body/bandage.png": {
@@ -1158,15 +1158,15 @@
     "semantic_hash": ""
   },
   "src/main/java/com/catastrophic/client/Hearing.java": {
-    "mtime": 1798580911.8278248,
-    "seen": 1798603777.9137192,
-    "ast_hash": "f7747bf9e70b6eaac810e31af1c38793",
+    "mtime": 1798669750.425627,
+    "seen": 1798670688.8690825,
+    "ast_hash": "db2746b84f6d1d51af9d8c03fe8d78bf",
     "semantic_hash": ""
   },
   "src/main/java/com/catastrophic/client/Perception.java": {
-    "mtime": 1798665087.9157352,
-    "seen": 1798665194.011953,
-    "ast_hash": "cfedd8bed2d1678a1637aecdb1f31190",
+    "mtime": 1798670205.720102,
+    "seen": 1798670688.8690944,
+    "ast_hash": "a9358e30679d84a4b82392ea0dee0576",
     "semantic_hash": ""
   },
   "src/main/java/com/catastrophic/client/Vfx.java": {
@@ -4236,9 +4236,9 @@
     "semantic_hash": ""
   },
   "src/main/java/com/catastrophic/health/Climate.java": {
-    "mtime": 1798661760.9287958,
-    "seen": 1798662871.894365,
-    "ast_hash": "af3387a2ce9fc2dfd953ebc2e7649fdd",
+    "mtime": 1798669750.379586,
+    "seen": 1798670688.8691797,
+    "ast_hash": "3e8c9e2fdeaec45feeb62c3c98eb213c",
     "semantic_hash": ""
   },
   "src/main/java/com/catastrophic/health/Dosage.java": {
@@ -4254,9 +4254,9 @@
     "semantic_hash": ""
   },
   "src/main/java/com/catastrophic/health/MedicalRecord.java": {
-    "mtime": 1798608398.782457,
-    "seen": 1798611306.6040943,
-    "ast_hash": "58fda5356cbbac5c5da6be67414055f7",
+    "mtime": 1798669750.3785846,
+    "seen": 1798670688.8692017,
+    "ast_hash": "0735ef390b7b40d96b962012b407a88b",
     "semantic_hash": ""
   },
   "src/main/java/com/catastrophic/item/ToolItem.java": {
@@ -5646,9 +5646,9 @@
     "semantic_hash": ""
   },
   "src/main/java/com/catastrophic/health/Journey.java": {
-    "mtime": 1798660204.900712,
-    "seen": 1798662871.894381,
-    "ast_hash": "651f571c990f337ed62b6ed1142382a9",
+    "mtime": 1798669750.3775833,
+    "seen": 1798670688.8691952,
+    "ast_hash": "f68b948998d7cb9627b7cf32ab696bf9",
     "semantic_hash": ""
   },
   "src/main/resources/assets/catastrophic/models/item/ayahuasca.json": {

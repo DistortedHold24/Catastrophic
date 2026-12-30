@@ -63,12 +63,21 @@ awareness, shock, toxins, immunity, sepsis, drug levels, opioid dependence, and 
 - **Drugs:** a level in the blood that arrives after its onset, fades with its half-life and does harm past its limit, each in its own way. Injected drugs
   are measured in mL (`Treatment.SYRINGE`), and the dose is whatever the medic drew up. They run from paracetamol to propofol and fentanyl.
   Of what is in the blood the monitor names the treatment it came from, not its family (`HealthState.taken`).
+- **Tolerance:** each drug that `Drug.habit` names has a habit from 0 to 100 (`HealthState.habit`). It grows while the drug is in the blood, sinks when it is not, and takes up to
+  65 % off every new dose, for journeys off their depth. The ones in `Drug.craved` are missed once they are gone: withdrawal shakes, hurts and weakens, without diazepam it brings
+  seizures, without stimulants exhaustion. `drugs.addiction` sets how fast, 0 turns it off.
+- **Hearing** (`HealthState.deafness`): slightly muffled, muffled, and from 90 on nothing at all (`client/Hearing`). It is back within about a minute.
+- **CTE** grows only with the part of a blow that is hard, and never heals.
 - **Psychedelics** (`Journey`) take stress and trauma away for a long time, and the picture for one to nearly three minutes a wave. Nine kinds, each with its own
   pictures. Some come in waves with quiet between them, each deeper than the last, and the sixth is the deepest there is.
   Every journey has a seed (`HealthState.tripSeed`) that decides how many waves it has, how long they are and what is in them. Now and then the legs walk on
   their own, also over edges (`client/Straying`, setting `drugs.psychedelicsWalk`).
   The seed also decides whether a journey brings panic (`HealthState.panicking`, setting `drugs.psychedelicPanic`): a racing heart, shaking hands, arms and legs
   without strength, and panic attacks even on the way. It fades with the drug and ends when none is left in the blood. Diazepam and dexmedetomidine hold it down.
+  Dimethyltryptamine does the opposite: few pictures, no panic, and with amphetamine the feeling of being invincible (`HealthState.hubris`). The hearts are full and the pain is
+  out of sight, while the body is as hurt and weak as before.
+- **Leaving** changes nothing. The whole body is saved with the player, time stands still for it, and `ServerEvents` sends it to the client as soon as they are back. A test fills every
+  field and compares, so a new one that is not saved is found.
 
 ## Episodes
 
@@ -109,7 +118,7 @@ day is harder than the one before, and the fourth has all of it.
 ## Surroundings
 
 `Climate` reads the place around a player. Biome, time of day, height, depth, shade, rain, water, fire and clothes move the body's temperature, and with Serene Seasons the time of year does too. Wet
-clothes cool for a while after the water. High up, deep underground and in the Nether there is less oxygen in the air: breathing gets faster, and
+clothes cool for a while after the water. The further from comfortable, the faster it goes (`Climate.push`): naked on a snowy plain 35 degrees are reached in two minutes, in leather not at all by day. High up, deep underground and in the Nether there is less oxygen in the air: breathing gets faster, and
 above a certain height that is no longer enough.
 
 ## Ways to die
@@ -193,7 +202,8 @@ where it hangs from leaves or grows beside the bark and looks different in each 
   more readings, and Record, the log of everything that happened in this life (`MedicalRecord`). It is empty again after death.
 - **HUD:** hearts, above them pulse, blood and awareness, an orb for the temperature between hearts and food, drops of water above the food, a small figure with the hurt parts, and condition icons.
 - **Vision:** one shader with 33 effects, from tunnel vision and double vision to a frozen picture and a migraine's zigzag. Conditions,
-  lobes and episodes each ask for their own mix.
+  lobes and episodes each ask for their own mix. Journeys and blur are painted on a canvas of at most a million pixels and laid over the picture, and what is the same for every pixel is
+  worked out in the vertex shader, because a full screen of it is more than most graphics cards can do. `-Pshowcase=60_` measures it.
 - **World:** wounds, dressings and missing limbs show on players: a limb ends where it was cut, armor and all. A hand that is gone holds nothing, and
   the other one takes over (`server/Hands`). Blood drips, spurts with the pulse and stains the ground, breath
   shows in the cold, dead tissue gives off a haze.

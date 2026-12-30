@@ -6,6 +6,7 @@ import com.catastrophic.health.Condition;
 import com.catastrophic.health.Hardship;
 import com.catastrophic.health.HealthCapability;
 import com.catastrophic.health.HealthState;
+import com.catastrophic.health.Journey;
 import com.catastrophic.health.LimbState;
 import com.catastrophic.item.Hydration;
 import com.catastrophic.item.MonitorSlot;
@@ -51,7 +52,7 @@ final class HudOverlay {
         HealthState state = HealthCapability.get(minecraft.player);
         if (state.unconscious) return;
         // A body is never quite still. The row only moves once it is clear which way, and only a blow makes it blink.
-        float left = state.overall() * 20;
+        float left = state.hubris() > 0.35F ? 20 : state.overall() * 20; // Whoever feels invincible sees no wounds.
         int halves = left > shownHalves || left < shownHalves - 1.3F ? Mth.ceil(left) : shownHalves;
         int tick = minecraft.player.tickCount;
         if (halves < shownHalves - 1) blinkUntil = tick + 12;
@@ -192,15 +193,17 @@ final class HudOverlay {
         if (minecraft.player == null || minecraft.player.isSpectator()) return;
         HealthState state = HealthCapability.get(minecraft.player);
         float time = minecraft.player.tickCount + partialTick;
+        float hubris = state.hubris();
         float faint = 1 - Mth.clamp((state.consciousness - 20) / 60, 0, 1);
         Draw.vignette(g, 0, 0, width, height, 0x9CC4E0, (35.5F - state.temperature) / 9);
         Draw.vignette(g, 0, 0, width, height, 0xB4501E, (state.temperature - 39) / 5);
         Draw.vignette(g, 0, 0, width, height, 0x000000, Math.max(faint, (state.shock - 45) / 70));
-        Draw.vignette(g, 0, 0, width, height, 0x7A1010, (state.pain - 30) / 110 * (0.8F + 0.2F * Mth.sin(time * 0.12F)));
+        Draw.vignette(g, 0, 0, width, height, 0x7A1010, (1 - hubris) * (state.pain - 30) / 110 * (0.8F + 0.2F * Mth.sin(time * 0.12F)));
         if (faint > 0.3F) Draw.rect(g, 0, 0, width, height, Draw.alpha(0, (faint - 0.3F) * 0.9F));
         Memories.draw(g, partialTick, width, height);
         Forgetting.draw(g, partialTick, width, height);
-        float trip = state.tripping();
+        Draw.vignette(g, 0, 0, width, height, 0xFFC24A, hubris * (0.3F + 0.08F * Mth.sin(time * 0.05F)));
+        float trip = state.journey == Journey.DIMETHYLTRYPTAMINE ? 0 : state.tripping();
         for (int i = 0; i < 3 && trip > 0; i++) Draw.vignette(g, 0, 0, width, height, Mth.hsvToRgb((time * 0.004F + i / 3F) % 1, 0.75F, 1), trip * (0.45F + 0.4F * Mth.sin(time * 0.07F + i * 2.1F)));
         if (state.unconscious) {
             WAVES.advance(state);

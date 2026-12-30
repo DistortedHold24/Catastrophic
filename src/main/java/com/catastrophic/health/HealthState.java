@@ -7,9 +7,11 @@ import java.util.Arrays;
 import java.util.EnumMap;
 import java.util.List;
 import java.util.Map;
+import java.util.Set;
 import javax.annotation.Nullable;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.nbt.ListTag;
+import net.minecraft.nbt.NumericTag;
 import net.minecraft.nbt.Tag;
 import net.minecraft.network.chat.Component;
 import net.minecraft.util.Mth;
@@ -57,7 +59,8 @@ public final class HealthState {
     public boolean unconscious;
     public float immunity = 100;
     public float sepsis;
-    public float dependence;
+    /** How used the body is to each drug, 0 to 100. */
+    private final float[] habits = new float[Drug.ALL.length];
     /** Air trapped around the lungs, 0 to 100. Past 60 it also squeezes the heart. */
     public float pneumothorax;
     /** Waste the liver and kidneys failed to clear. At 100 the organs give out. */
@@ -75,7 +78,9 @@ public final class HealthState {
     /** Damage to each eye, 0 to 100. What is past 70 stays. */
     public float leftEye;
     public float rightEye;
-    /** Ears that ring and hear nothing, 0 to 100. */
+    /** From here on the ears hear nothing at all. */
+    public static final float DEAF = 90;
+    /** Ears that ring and hear less and less, 0 to 100. */
     public float deafness;
     /** Burnt and swollen windpipe, 0 to 100. */
     public float airway;
@@ -104,6 +109,8 @@ public final class HealthState {
     private int waves;
     private float lull;
     public Journey journey = Journey.LYSERGIDE;
+    /** What a body that is used to such journeys lets through of this one, 0 to 1. */
+    private float tripStrength = 1;
     /** What makes this journey different from every other. */
     public int tripSeed;
     /** A journey went wrong. The fear stays until the last of the drug has left the blood. */
@@ -275,7 +282,7 @@ public final class HealthState {
 
     /** The same without a limit: late waves go past 1. It comes up in seconds and leaves as fast. */
     public float tripDepth() {
-        return trip <= 0 ? 0 : Mth.clamp(Math.min((tripLength - trip) / 4, trip / 7), 0, 1) * journey.depth(wave);
+        return trip <= 0 ? 0 : Mth.clamp(Math.min((tripLength - trip) / 4, trip / 7), 0, 1) * journey.depth(wave) * tripStrength;
     }
 
     /** On a journey, even if it is quiet right now. */
@@ -288,10 +295,12 @@ public final class HealthState {
         int most = Config.WAVES.get();
         if (travelling()) {
             waves = Math.min(most, waves + 1);
+            tripStrength = Math.min(1, tripStrength + 0.25F);
             if (which.depth(1) > journey.depth(1)) journey = which;
         } else {
             boolean used = drug(Drug.PSYCHEDELIC) > 20;
             journey = which;
+            tripStrength = potency(Drug.PSYCHEDELIC);
             wave = 0;
             tripSeed = random.nextInt();
             waves = used ? 1 : Mth.clamp(which.waves + random.nextInt(3) - 1, 1, most);
@@ -322,7 +331,7 @@ public final class HealthState {
         lull = 0;
         tripLength = trip = Math.min(Config.TRIP.get(), journey.seconds * (0.75F + luck().nextFloat() * 0.5F)) * share;
         // Drawn from the seed: a forecast has no chance of its own.
-        if (RandomSource.create(HashCommon.mix(tripSeed - 31 * wave)).nextFloat() < Config.PANIC.get() * (1 + stress / 100) / waves) panicking = true;
+        if (journey != Journey.DIMETHYLTRYPTAMINE && RandomSource.create(HashCommon.mix(tripSeed - 31 * wave)).nextFloat() < Config.PANIC.get() * (1 + stress / 100) / waves) panicking = true;
     }
 
     /** @return true if a wave begins now */
@@ -469,8 +478,50 @@ public final class HealthState {
 
     /** Swallowed or injected: it arrives over the next seconds. */
     public void takeDrug(Drug drug, float amount) {
-        source(drug, amount * Config.of(Config.DRUG_STRENGTH));
-        pending[drug.ordinal()] = Mth.clamp(pending[drug.ordinal()] + amount * Config.of(Config.DRUG_STRENGTH), 0, 400);
+        amount *= Config.of(Config.DRUG_STRENGTH) * potency(drug);
+        source(drug, amount);
+        pending[drug.ordinal()] = Mth.clamp(pending[drug.ordinal()] + amount, 0, 400);
+    }
+
+    public float habit(Drug drug) {
+        return habits[drug.ordinal()];
+    }
+
+    public void setHabit(Drug drug, float amount) {
+        habits[drug.ordinal()] = Mth.clamp(amount, 0, 100);
+    }
+
+    /** What a dose still does to a body that is used to the drug, 1 being all of it. */
+    public float potency(Drug drug) {
+        return 1 - 0.65F * habit(drug) / 100;
+    }
+
+    /** The drug the body is most used to. */
+    public float worstHabit() {
+        float worst = 0;
+        for (float each : habits) worst = Math.max(worst, each);
+        return worst;
+    }
+
+    /** How badly the body misses a drug, 0 to 100. Nothing below 25, and nothing while there is some of it. */
+    float craving(Drug drug) {
+        return drug.craved() && habit(drug) > 25 && (drug == Drug.OPIOID ? opioidEffect() : drug(drug)) < 8 ? habit(drug) : 0;
+    }
+
+    /** The worst of them. */
+    public float withdrawal() {
+        float worst = 0;
+        for (Drug drug : Drug.ALL) worst = Math.max(worst, craving(drug));
+        return worst;
+    }
+
+    /** Every dose makes the next one weaker, and only going without makes up for it. A drug that stays longer does it slower. */
+    void grow(float minutes) {
+        for (Drug drug : Drug.ALL) {
+            if (drug.habit() <= 0) continue;
+            float level = drug == Drug.OPIOID ? opioidEffect() : drug(drug);
+            setHabit(drug, habit(drug) + (level > 8 ? level * 0.06F * drug.habit() * 150 / drug.halfLifeSeconds * Config.of(Config.ADDICTION) : -1) * minutes);
+        }
     }
 
     private static final class Source {
@@ -584,7 +635,7 @@ public final class HealthState {
     }
 
     public boolean inWithdrawal() {
-        return dependence > 25 && opioidEffect() < 8;
+        return withdrawal() > 0;
     }
 
     /** Pressure inside the skull, 0 to 100. */
@@ -663,6 +714,11 @@ public final class HealthState {
         if (arrested) all = Math.min(all, 0.05F);
         else if (fibrillation > 0) all = Math.min(all, 0.35F * (1 - fibrillation / 130));
         return Mth.clamp(all, 0, 1);
+    }
+
+    /** How invincible somebody feels who is not, 0 to 1. The body is no stronger for it. */
+    public float hubris() {
+        return Math.max(journey == Journey.DIMETHYLTRYPTAMINE ? Math.min(1, tripDepth() * 1.8F) : 0, Math.min(1, drug(Drug.AMPHETAMINE) / 60));
     }
 
     /** Blind on both sides at once, 0 to 1. */
@@ -749,7 +805,9 @@ public final class HealthState {
         tag.putBoolean("unconscious", unconscious);
         tag.putFloat("immunity", immunity);
         tag.putFloat("sepsis", sepsis);
-        tag.putFloat("dependence", dependence);
+        CompoundTag habitTag = new CompoundTag();
+        for (Drug drug : Drug.ALL) habitTag.putFloat(drug.name(), habit(drug));
+        tag.put("habits", habitTag);
         CompoundTag organTag = new CompoundTag();
         for (Organ organ : Organ.ALL) organTag.putFloat(organ.name(), organ(organ));
         tag.put("organs", organTag);
@@ -796,6 +854,7 @@ public final class HealthState {
         tag.putInt("wave", wave);
         tag.putInt("waves", waves);
         tag.putFloat("lull", lull);
+        tag.putFloat("tripStrength", tripStrength);
         tag.putString("journey", journey.name());
         tag.putInt("tripSeed", tripSeed);
         tag.putBoolean("panicking", panicking);
@@ -803,7 +862,21 @@ public final class HealthState {
         CompoundTag causes = new CompoundTag();
         for (Episode each : Episode.ALL) if (building[each.ordinal()] > 0) causes.putFloat(each.name(), building[each.ordinal()]);
         tag.put("building", causes);
+        slim(tag);
         return tag;
+    }
+
+    /** What is read as something else when it is missing. */
+    private static final Set<String> NOT_ZERO = Set.of("energy", "hydration", "hardship", "fit", "tripStrength");
+
+    /** A missing number is read as zero, so no zero has to be kept or sent. Most of a body is one. */
+    private static void slim(CompoundTag tag) {
+        for (String key : List.copyOf(tag.getAllKeys())) {
+            Tag value = tag.get(key);
+            if (value instanceof CompoundTag inner) slim(inner);
+            else if (value instanceof ListTag list) list.forEach(each -> slim((CompoundTag) each));
+            else if (value instanceof NumericTag number && number.getAsDouble() == 0 && !NOT_ZERO.contains(key)) tag.remove(key);
+        }
     }
 
     public void load(CompoundTag tag) {
@@ -838,7 +911,9 @@ public final class HealthState {
         unconscious = tag.getBoolean("unconscious");
         immunity = tag.getFloat("immunity");
         sepsis = tag.getFloat("sepsis");
-        dependence = tag.getFloat("dependence");
+        CompoundTag habitTag = tag.getCompound("habits");
+        for (Drug drug : Drug.ALL) habits[drug.ordinal()] = habitTag.getFloat(drug.name());
+        if (tag.contains("dependence")) setHabit(Drug.OPIOID, tag.getFloat("dependence")); // Bodies that only knew opioids.
         fatal = null;
         episode = null;
         String running = tag.getString("episode");
@@ -876,6 +951,7 @@ public final class HealthState {
         wave = Math.max(trip > 0 ? 1 : 0, tag.getInt("wave"));
         waves = tag.getInt("waves");
         lull = tag.getFloat("lull");
+        tripStrength = tag.contains("tripStrength") ? tag.getFloat("tripStrength") : 1;
         tripSeed = tag.getInt("tripSeed");
         panicking = tag.getBoolean("panicking");
         journey = Journey.LYSERGIDE;

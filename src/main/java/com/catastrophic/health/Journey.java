@@ -7,7 +7,8 @@ public enum Journey {
     PSILOCYBIN(120, 1, 16, 0.75F, 0.75F),
     LYSERGIDE(100, 3, 30, 0.6F, 1),
     MESCALINE(95, 4, 32, 0.5F, 1.1F),
-    DIMETHYLTRYPTAMINE(80, 1, 10, 1.35F, 1.35F),
+    /** Not deep. It only lies, see HealthState.hubris. */
+    DIMETHYLTRYPTAMINE(80, 1, 10, 0.5F, 0.6F),
     SALVINORIN(75, 1, 10, 1.2F, 1.2F),
     AYAHUASCA(90, 5, 34, 0.55F, 1.3F),
     IBOGAINE(100, 6, 38, 0.45F, 1.6F),

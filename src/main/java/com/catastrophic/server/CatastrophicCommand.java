@@ -77,7 +77,8 @@ public final class CatastrophicCommand {
         INFLICTIONS.put("cte", (s, l) -> s.brain.cte = 70);
         INFLICTIONS.put("torn_artery", (s, l) -> { l.artery = 0.9F; l.skin = 45; });
         INFLICTIONS.put("eye_injury", (s, l) -> s.leftEye = s.rightEye = 85);
-        INFLICTIONS.put("deafness", (s, l) -> s.deafness = 80);
+        INFLICTIONS.put("deafness", (s, l) -> s.deafness = 100);
+        INFLICTIONS.put("addiction", (s, l) -> s.setHabit(Drug.OPIOID, 80));
         INFLICTIONS.put("swollen_airway", (s, l) -> s.airway = 60);
         INFLICTIONS.put("exhaustion", (s, l) -> s.energy = 8);
         INFLICTIONS.put("sleep_deprivation", (s, l) -> s.awake = 6 * HealthState.DAY);

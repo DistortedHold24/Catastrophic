@@ -88,7 +88,7 @@ public final class Config {
         CHOKING = number("choking", 0.004, 0, 1, "Chance of choking on each thing eaten.");
         BUILDER.pop().push("drugs");
         DRUG_STRENGTH = number("strength", 1, 0.1, 5, "How strongly a dose of any drug works.");
-        ADDICTION = times("addiction", "How fast the body gets used to opioids. 0 turns it off.");
+        ADDICTION = times("addiction", "How fast the body gets used to drugs, so that a dose does less and less, and misses them afterwards. 0 turns it off.");
         TRIP = whole("psychedelicWaveSeconds", 240, 5, 600, "The longest that one wave of a psychedelic can bend the picture, in seconds.");
         WAVES = whole("psychedelicWaves", Journey.MOST_WAVES, 1, Journey.MOST_WAVES, "The most waves a psychedelic can come in. Each is stronger than the one before.");
         STRAYING = flag("psychedelicsWalk", true, "Whether the legs go their own way on a psychedelic, now and then, even over edges.");

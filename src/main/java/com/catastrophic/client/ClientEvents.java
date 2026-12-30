@@ -188,6 +188,7 @@ public final class ClientEvents {
     static void tick(TickEvent.ClientTickEvent event) {
         Minecraft minecraft = Minecraft.getInstance();
         LocalPlayer player = minecraft.player;
+        if (player == null) Hearing.listen(new HealthState()); // The menu is never muffled.
         if (event.phase != TickEvent.Phase.END || player == null || minecraft.isPaused()) return;
         HealthState state = HealthCapability.get(player);
         while (PANEL.consumeClick()) {
@@ -204,10 +205,8 @@ public final class ClientEvents {
         giveUpTicks = state.unconscious && minecraft.screen == null && minecraft.options.keyJump.isDown() ? giveUpTicks + 1 : 0;
         if (giveUpTicks == GIVE_UP_TICKS) Network.giveUp();
 
-        float ringing = Math.max(state.brain.concussion, state.deafness);
-        if (ringing > 35 && player.tickCount % 80 == 0) {
-            playUi(ModSounds.TINNITUS.get(), 1, ringing / 100 * 0.35F);
-        }
+        if (state.deafness > 10 && player.tickCount % 80 == 0) playUi(ModSounds.TINNITUS.get(), 1, state.deafness / 100 * 0.25F);
+        if (state.hubris() > 0.35F && !state.unconscious && !EpisodeHud.active() && player.tickCount % 440 == 0) player.displayClientMessage(Component.translatable("hubris.catastrophic." + player.getRandom().nextInt(6)), true);
         if (state.systolic < 70 && !state.unconscious && player.tickCount % 46 == 0) playUi(ModSounds.BLOOD_RUSH.get(), 1, (75 - state.systolic) / 60);
         // Not from running alone: it takes a racing or failing heart, or a blow that just landed.
         boolean pounding = ClientConfig.heartbeat() && (state.unconscious || state.heartRate > 165 || state.fibrillation > 0 || state.systolic < 60 || state.rush > 45 || state.shock > 55);

@@ -44,9 +44,10 @@ public final class Physiology {
             boolean jumps = !player.onGround() && !player.isPassenger() && !player.getAbilities().flying && !still;
             // Swinging a pickaxe or a sword is work as well.
             float exertion = player.isSprinting() || player.isSwimming() ? 1 : Math.max(still ? 0 : jumps ? 0.6F : 0.2F, player.swinging ? 0.6F : 0);
+            float air = Climate.ambient(player);
             return new Surroundings(player.getAirSupply() > 0 && !player.isInWall(), exertion,
-                    player.getFoodData().getFoodLevel() / 20F, player.hasEffect(MobEffects.REGENERATION), Climate.heat(player, exertion),
-                    player.isSleeping(), dirt(player), player.isUnderWater(), Climate.air(player), Climate.moisture(player));
+                    player.getFoodData().getFoodLevel() / 20F, player.hasEffect(MobEffects.REGENERATION), Climate.heat(player, exertion, air),
+                    player.isSleeping(), dirt(player), player.isUnderWater(), Climate.air(player), Climate.moisture(player, air));
         }
 
         /** Under water with nothing left to hold. */
@@ -84,6 +85,7 @@ public final class Physiology {
     public static void step(HealthState s, Surroundings around, @Nullable RandomSource random) {
         float nourishment = around.nourishment * (0.3F + 0.7F * s.organ(Organ.STOMACH) / 100);
         s.decayDrugs(STEP);
+        s.grow(MINUTES);
         s.fadeAftermath(STEP);
         overdoses(s, random);
         limbs(s, nourishment, around, random);
@@ -155,7 +157,7 @@ public final class Physiology {
                 case CEFTRIAXONE -> s.setOrgan(Organ.LIVER, s.organ(Organ.LIVER) - 12 * over);
                 case VANCOMYCIN -> {
                     s.setOrgan(Organ.KIDNEYS, s.organ(Organ.KIDNEYS) - 28 * over);
-                    s.deafness = Math.min(100, s.deafness + 30 * over);
+                    s.deafness = Math.max(s.deafness, Math.min(60, 40 * perMinute));
                 }
                 case MEROPENEM -> brain.epilepsy = Math.min(100, brain.epilepsy + 50 * over);
                 case AMPHOTERICIN -> {
@@ -165,7 +167,7 @@ public final class Physiology {
                 case OSELTAMIVIR -> brain.delirium = Math.min(100, brain.delirium + 14 * over);
                 case ALBENDAZOLE -> s.setOrgan(Organ.LIVER, s.organ(Organ.LIVER) - 22 * over);
                 case QUININE -> {
-                    s.deafness = Math.min(100, s.deafness + 70 * over);
+                    s.deafness = Math.max(s.deafness, Math.min(80, 80 * perMinute));
                     if (perMinute(random, 0.8F * perMinute)) s.fibrillate(5);
                 }
                 case AMPHETAMINE -> {
@@ -206,7 +208,7 @@ public final class Physiology {
                 }
                 case FUROSEMIDE -> {
                     s.drink(-28 * over);
-                    s.deafness = Math.min(100, s.deafness + 45 * over);
+                    s.deafness = Math.max(s.deafness, Math.min(70, 60 * perMinute));
                 }
                 case MODAFINIL -> {
                     brain.delirium = Math.min(100, brain.delirium + 25 * over);
@@ -221,12 +223,12 @@ public final class Physiology {
     private static void senses(HealthState s, Surroundings around, @Nullable RandomSource random) {
         if (s.leftEye < 70) s.leftEye = Math.max(0, s.leftEye - 2 * MINUTES);
         if (s.rightEye < 70) s.rightEye = Math.max(0, s.rightEye - 2 * MINUTES);
-        s.deafness = Math.max(0, s.deafness - (s.deafness > 85 ? 1.5F : 6) * MINUTES);
+        s.deafness = Math.max(0, s.deafness - (s.deafness > HealthState.DEAF ? 0.7F : 1.7F) * STEP); // A minute, from nothing at all to every whisper.
         s.airway = Math.max(0, s.airway - (3 + s.drug(Drug.DEXAMETHASONE) * 0.12F + s.drug(Drug.SALBUTAMOL) * 0.3F) * MINUTES);
         s.tube = Math.max(0, s.tube - STEP);
         s.stress = Mth.clamp(s.stress - (0.7F + s.drug(Drug.DIAZEPAM) * 0.04F + s.drug(Drug.DEXMEDETOMIDINE) * 0.05F + s.drug(Drug.MELATONIN) * 0.015F - s.drug(Drug.AMPHETAMINE) * 0.025F + s.tripping() * 30) * MINUTES, 0, 100);
         if (s.journeyOn(STEP) && random != null) wave(s, random);
-        s.energy = Math.min(100, s.energy + (s.drug(Drug.AMPHETAMINE) * 0.2F + s.drug(Drug.MODAFINIL) * 0.06F) * MINUTES);
+        s.energy = Math.min(100, s.energy + (s.drug(Drug.AMPHETAMINE) * 0.2F + s.drug(Drug.MODAFINIL) * 0.06F - Math.max(s.craving(Drug.AMPHETAMINE), s.craving(Drug.MODAFINIL)) * 0.03F) * MINUTES);
         // More than two hours at rest, less than one on the run.
         s.energy = Mth.clamp(s.energy + (around.asleep ? 9 * STEP : -((0.7F + 0.9F * around.exertion) * (1 + s.dry()) * (1 - Math.min(0.7F, s.drug(Drug.MELATONIN) * 0.012F) * (1 - around.exertion)) + s.pain * 0.006F + Math.max(0, Math.abs(s.temperature - 37) - 1.5F) * 0.6F) * MINUTES), 0, 100);
         // One night, which is a few seconds in bed, makes up for five days. Being drugged is a poor kind of sleep, fainting is none.
@@ -558,7 +560,7 @@ public final class Physiology {
 
     /** What the cold takes, in degrees per minute. Wet clothes keep nothing in. */
     private static float chill(HealthState s, Surroundings around) {
-        return Math.max(0, -around.heat) * Config.of(Config.WEATHER) * (1 + s.wet * 0.009F) * (s.warmth > 0 ? 0.4F : 1) * (0.5F + 0.5F * s.course());
+        return Math.max(0, -around.heat) * Config.of(Config.WEATHER) * (1 + s.wet * 0.006F) * (s.warmth > 0 ? 0.4F : 1) * (0.5F + 0.5F * s.course());
     }
 
     private static void pain(HealthState s) {
@@ -570,9 +572,6 @@ public final class Physiology {
         wanted -= s.opioidEffect() * 0.9F + s.drug(Drug.ANALGESIC) * 0.25F + s.drug(Drug.PARACETAMOL) * 0.2F + s.drug(Drug.KETAMINE) * 0.75F + s.drug(Drug.NAPROXEN) * 0.24F + s.drug(Drug.KETOROLAC) * 0.5F + s.drug(Drug.METAMIZOLE) * 0.38F + s.drug(Drug.GABAPENTIN) * 0.15F
                 + s.drug(Drug.NITROUS_OXIDE) * 0.65F + s.drug(Drug.DEXMEDETOMIDINE) * 0.35F + s.drug(Drug.EPINEPHRINE) * 0.15F + s.drug(Drug.PROPOFOL) * 0.8F + s.rush * 0.5F + s.tripping() * 40;
         s.pain = towards(s.pain, Mth.clamp(wanted * Config.of(Config.PAIN), 0, 100), 1.5F + s.opioidEffect() * 0.1F, 4);
-
-        float opioid = s.opioidEffect();
-        s.dependence = Mth.clamp(s.dependence + (opioid > 8 ? opioid * 0.06F * Config.of(Config.ADDICTION) : -1) * MINUTES, 0, 100);
     }
 
     private static void shock(HealthState s) {
@@ -615,7 +614,7 @@ public final class Physiology {
 
         if (brain.seizure > 0) {
             brain.seizure = Math.max(0, brain.seizure - STEP * (s.drug(Drug.DIAZEPAM) > 15 || s.drug(Drug.PROPOFOL) > 15 ? 5 : s.drug(Drug.LEVETIRACETAM) > 20 ? 2.5F : 1));
-        } else if (s.drug(Drug.DIAZEPAM) < 25 && s.drug(Drug.PROPOFOL) < 15 && s.drug(Drug.LEVETIRACETAM) < 25 && perMinute(random, brain.epilepsy * 0.005F + Math.max(0, pressure - 45) * 0.01F
+        } else if (s.drug(Drug.DIAZEPAM) < 25 && s.drug(Drug.PROPOFOL) < 15 && s.drug(Drug.LEVETIRACETAM) < 25 && perMinute(random, brain.epilepsy * 0.005F + s.craving(Drug.DIAZEPAM) * 0.0015F + Math.max(0, pressure - 45) * 0.01F
                 + Math.max(0, brain.concussion - 70) * 0.01F + Math.max(0, s.temperature - 40.5F) * 0.3F + Math.max(0, s.daysAwake() - 7) * 0.08F)) {
             if (s.unconscious) {
                 brain.seizure = 8 + random.nextInt(8);
@@ -648,7 +647,7 @@ public final class Physiology {
     private static void delirium(HealthState s) {
         BrainState brain = s.brain;
         float gain = Math.max(0, s.temperature - 39.3F) * 6 + Math.max(0, s.sepsis - 35) * 0.12F + (8 > s.energy ? 5 : 0) + Math.max(0, s.daysAwake() - 5) * 1.6F
-                + (s.inWithdrawal() && s.dependence > 60 ? 4 : 0) + Math.max(0, s.toxins - 55) * 0.1F + Math.max(0, s.dry() - 0.65F) * 12;
+                + (s.withdrawal() > 60 ? 4 : 0) + Math.max(0, s.toxins - 55) * 0.1F + Math.max(0, s.dry() - 0.65F) * 12;
         float trip = Math.min(70, Math.max(0, s.drug(Drug.KETAMINE) - 35) * 0.9F);
         if (brain.delirium < trip) gain += 120;
         float loss = 5 + (s.drug(Drug.HALOPERIDOL) > 20 ? 30 : 0);

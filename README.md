@@ -61,7 +61,8 @@ The first three days are milder, most of all on Easy. From day 4 it is the full 
 
 - A concussion fades with rest. A second head impact before it does can cause a brain bleed.
 - A brain bleed shows no symptoms for the first minutes. Mannitol buys time, a trepan cures it.
-- CTE adds up with every head impact and never heals. Helmets halve head trauma.
+- CTE adds up over many hard blows to the head and never heals. Helmets halve head trauma.
+- Ears ring after a blow or a blast: slightly muffled, muffled, or nothing at all. They come back within about a minute. Going fully deaf takes a blast that nearly kills.
 - Nothing tells you what will happen next. Watch the patient, not only the numbers.
 - Where a brain is hurt decides how: the back of the head takes colour and motion, the side one half of the world.
 - A crisis ends well or badly depending on what you do in it. Some can only be ended with an item, or with food.
@@ -75,7 +76,7 @@ The first three days are milder, most of all on Easy. From day 4 it is the full 
 - Drugs in vials need a syringe. It is drawn up in mL, up to 10. The label says how much and how often. A few mL are a dose, all of them are an overdose, and it takes time to arrive.
 - Dressings have a quality in percent. A good one covers better and lasts up to eight uses, a hurried one wastes itself.
 - Bad treatment hurts, and the riskier the treatment the more it does.
-- Thin air on high mountains and bad air deep down make you breathe faster. Cold, heat and wet clothes reach the body too. Fire, shade and what you wear help.
+- Thin air on high mountains and bad air deep down make you breathe faster. Cold, heat and wet clothes reach the body too: naked in the snow is a matter of minutes, leather makes it bearable. Fire, shade and what you wear help.
 - A heart that nothing restarts can be carried by a heart-lung machine, if someone can run it.
 - No antibiotic kills everything. A culture kit shows what a germ looks like. Some look alike, and only the full-scale examination tells them apart.
 - The orb between hearts and food is your temperature. Grey is fine, ice is cold, fire is hot. Everybody can feel it. The number takes a monitor.
@@ -89,6 +90,9 @@ The first three days are milder, most of all on Easy. From day 4 it is the full 
 - A journey can turn into panic. Heart, hands and legs feel it for as long as anything is left in the blood. Diazepam helps, and so do calm nerves beforehand.
 - No two journeys are alike, not even with the same thing. Dragonfly and yopo go further than all others.
 - A quiet minute after a psychedelic does not have to be the end of it. Some come back up to five times, each time further away.
+- Dimethyltryptamine is the odd one out. It shows little and promises everything. Amphetamine lies the same way. Do not believe your hearts.
+- Bodies get used to drugs. The same dose does less each time, and some are missed badly when they are gone. Only going without makes up for it, and then the old dose is too much.
+- Leaving the game stops nothing. You come back to the body you left.
 - Not every painkiller is an opioid. The others do not stop the breath, but stomach, kidneys, liver and heart have limits too.
 - The Rx list of the monitor names what was really given.
 - Lost crises linger. So do delirium and lost memory, and neither tells you what is real.

@@ -67,7 +67,7 @@ public final class MedicalRecord {
             int now = condition.severity(s), before = known[condition.ordinal()];
             if (now >= 2 && now > before) {
                 known[condition.ordinal()] = (byte) now;
-                add(time, Kind.CONDITION, Component.translatable(now == 3 ? "record.catastrophic.critical" : "record.catastrophic.onset", condition.label()), vitals(s));
+                add(time, Kind.CONDITION, Component.translatable(now == 3 ? "record.catastrophic.critical" : "record.catastrophic.onset", condition.label(now)), vitals(s));
             } else if (now == 0 && before > 0) {
                 known[condition.ordinal()] = 0;
                 add(time, Kind.CONDITION, Component.translatable("record.catastrophic.passed", condition.label()));

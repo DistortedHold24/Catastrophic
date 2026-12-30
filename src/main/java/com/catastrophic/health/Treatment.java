@@ -229,7 +229,7 @@ public enum Treatment {
     /** The heart pays for it. In return the body forgets what it was used to. */
     IBOGAINE(Minigame.NONE, Check.MOUTH, (s, p, quality, dose, r) -> {
                 s.travel(Journey.IBOGAINE, r);
-                s.dependence *= 0.4F;
+                for (Drug drug : Drug.ALL) if (drug != Drug.PSYCHEDELIC) s.setHabit(drug, s.habit(drug) * 0.4F);
             }),
     DRAGONFLY(Minigame.NONE, Check.MOUTH, travel(Journey.DRAGONFLY)),
     YOPO(Minigame.NONE, Check.MOUTH, travel(Journey.YOPO)),

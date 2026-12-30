@@ -50,6 +50,24 @@ public enum Drug {
         return onset;
     }
 
+    /** How fast the body gets used to it, 1 like an opioid, 0 not at all. */
+    float habit() {
+        return switch (this) {
+            case PSYCHEDELIC -> 2;
+            case OPIOID, DIAZEPAM, AMPHETAMINE -> 1;
+            case KETAMINE, NITROUS_OXIDE, GABAPENTIN, DEXMEDETOMIDINE, PROPOFOL, MODAFINIL, NITROGLYCERIN, SALBUTAMOL, MELATONIN -> 0.5F;
+            default -> 0;
+        };
+    }
+
+    /** Whether a body that got used to it wants it back. */
+    boolean craved() {
+        return switch (this) {
+            case OPIOID, DIAZEPAM, AMPHETAMINE, KETAMINE, NITROUS_OXIDE, GABAPENTIN, MODAFINIL -> true;
+            default -> false;
+        };
+    }
+
     public boolean antibiotic() {
         return spectrum != null;
     }

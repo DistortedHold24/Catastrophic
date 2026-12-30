@@ -406,7 +406,7 @@ public final class Network {
         CHANNEL.sendToServer(new WearMonitor(worn));
     }
 
-    // shortcut: sends the full state twice a second (about 3 KB each), send only changes when servers get crowded
+    // shortcut: sends the full state twice a second (1 KB for a healthy body, up to 9 KB), send only changes when servers get crowded
     public static void sync(ServerPlayer player) {
         Crises.told(player);
         CHANNEL.send(PacketDistributor.TRACKING_ENTITY_AND_SELF.with(() -> player),

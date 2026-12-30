@@ -36,7 +36,7 @@ public final class Climate {
         float base = biome.getBaseTemperature();
         float air = base <= 1 ? base * 25 - 3 : 22 + (base - 1) * 18;
         if (level.dimensionType().ultraWarm()) {
-            air = 46;
+            air = 44;
         } else if (level.dimensionType().natural()) {
             air += Seasons.warmth(level, place);
             boolean open = level.canSeeSky(pos);
@@ -70,13 +70,12 @@ public final class Climate {
      * How the surroundings push a body, in degrees Celsius per minute. Below 0.7 either way it holds its own, a little
      * warmer or cooler than it would like to be: also a mild day and a cool night can be read off a thermometer.
      */
-    static float heat(Player player, float exertion) {
+    static float heat(Player player, float exertion, float air) {
         boolean fireproof = player.hasEffect(MobEffects.FIRE_RESISTANCE);
         if (player.isInLava() && !fireproof) return 25;
         if (player.isOnFire() && !fireproof) return 6;
         if (player.isInPowderSnow) return player.canFreeze() ? -7 : -1.5F;
 
-        float air = ambient(player);
         float kept = 0, heavy = 0; // Leather holds warmth, metal only gets hot.
         for (ItemStack worn : player.getArmorSlots()) {
             if (!(worn.getItem() instanceof ArmorItem armor)) continue;
@@ -86,18 +85,23 @@ public final class Climate {
         }
         if (player.isSleeping()) kept = Math.max(kept, 0.7F);
         boolean swims = player.isInWater();
-        if (swims && air < COOL + 9) return (air - COOL - 9) * 0.095F * (1 - kept * 0.5F) + exertion * 0.4F;
+        if (swims && air < COOL + 9) return (air - COOL - 9) * 0.12F * (1 - kept * 0.5F) + exertion * 0.4F;
+        return push(fireproof || swims ? Math.min(air, WARM) : air, kept, heavy, exertion);
+    }
+
+    /** The further from comfortable, the faster: a cool night is a nuisance, a frozen peak is a matter of minutes. @param kept what clothes hold back, 0 to 1 */
+    public static float push(float air, float kept, float heavy, float exertion) {
         float mild = (Mth.clamp(air, COOL, WARM) - (COOL + WARM) / 2) * 0.04F;
-        if (air < COOL) return Math.min(0, (air - COOL) * 0.06F * (1 - kept) + exertion * 0.5F) + mild;
-        if (air > WARM && !fireproof && !swims) return (air - WARM) * 0.05F * (1 + heavy) + exertion * 0.3F + mild;
-        return mild;
+        float cold = Math.max(0, COOL - air), hot = Math.max(0, air - WARM);
+        if (cold > 0) return Math.min(0, exertion * 0.5F - Math.min(4.5F, cold * 0.06F + cold * cold * 0.003F) * (1 - kept)) + mild;
+        return hot > 0 ? (hot * 0.05F + hot * hot * 0.002F) * (1 + heavy) + exertion * 0.3F + mild : mild;
     }
 
     /** How wet a body gets here, per minute. Negative where it dries. */
-    static float moisture(Player player) {
+    static float moisture(Player player, float air) {
         if (player.isInWater()) return 1200;
         if (player.isInWaterOrRain()) return 45;
-        return player.isInPowderSnow ? 20 : -14 - Math.max(0, ambient(player) - 10) * 1.2F;
+        return player.isInPowderSnow ? 20 : -14 - Math.max(0, air - 10) * 1.2F;
     }
 
     /** How much there is in a breath: 1 at the sea, about 0.55 at the top of the world. Deep caves, smoke and the void are not much better. */

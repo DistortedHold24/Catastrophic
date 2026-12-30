@@ -13,6 +13,7 @@ Minecraft 1.20.1 mod (Forge 47.x, Java 17, official Mojang mappings) that replac
 | `./gradlew build runGameTestServer runClient -Pshowcase --continue` | All of it in parallel, about six minutes |
 | `./gradlew runClient -Pshowcase=12_,game_suture` | Only pictures whose name starts with one of these, faster |
 | `./gradlew runClient -Pshowcase=play_` | A bot plays every minigame to its end through screen, mouse and network |
+| `./gradlew runClient -Pshowcase=60_` | Measures what each journey and a concussion cost the graphics card at 2560x1440, in the log |
 | `-PshowcaseRun=other` | Runs the showcase in `run/other`, so that several can run side by side |
 | `python tools/gen_assets.py` | Regenerates textures, models, recipes, damage types, tags and sounds (needs Pillow, numpy and ffmpeg) |
 
@@ -68,7 +69,7 @@ After a change to a screen or minigame, run the showcase and look at the picture
   text under `response.catastrophic.<name>`. A new `Response` needs a `Crisis` with its case in `Crisis.create`, a `CrisisView` with its case in `CrisisView.create`, pictures in `tools/episode_art.py`.
 - **Vision effect:** a `Sense` in `Perception`, a uniform in both `perception.json` and `perception.fsh`.
 - **Sound:** a constant in `ModSounds`, a recipe in `tools/sound_art.py`, a subtitle. Lines of the AED are recordings in `tools/voice`, made by `speak.ps1`.
-- **Drug:** a constant in `Drug` with half-life, limit and onset, what it does and what too much of it does in `Physiology`, text.
+- **Drug:** a constant in `Drug` with half-life, limit and onset, what it does and what too much of it does in `Physiology`, text. In `Drug.habit` if the body gets used to it, in `Drug.craved` if it misses it.
 - **Particle:** a sprite in `tools/ui_art.py`, a type in `ModParticles`, its provider in `Vfx`.
 - **Skeleton or organs:** edit `tools/models/*.bbmodel` in Blockbench, then run `gen_assets.py`. Group names are the enum names.
 - **Minigame:** a constant in `Minigame`, a `Procedure` with its case in `Procedure.create`, a `Workspace` with its case in `Workspace.create`, text under
@@ -84,6 +85,7 @@ Tests fail if text, recipes or damage types are missing.
 - `Physiology.step` with `random == null` must stay free of chance, because `forecast` relies on it to name the cause when a player gives up.
 - A `Procedure` may use only its input, its seed and `patient`. No clock, no other random, no `Math.sin`: client and server must get the same result.
 - The same goes for a `Crisis`: only its moves, vitals and `random`, and that one from `begin` on, never in a constructor. A `CrisisView` only looks, and has its own `random`.
+- After a change to `perception.*`, measure it with `-Pshowcase=60_`. No picture should cost more than 3 ms on a GTX 1060. What is the same for every pixel goes into `perception.vsh`.
 - What only looks good (particles, blood level, animation) belongs in the `Workspace`, not in the `Procedure`.
 - Minigames never change the system cursor and draw no hand. The cursor is the hand.
 - Draw on `Draw.pixelated` canvases in whole pixels. Item textures are 16x16.

@@ -243,12 +243,15 @@ public final class HealthScreen extends Screen {
             Draw.badge(g, condition, condition.severity(s), x, 3, time);
             if (!inside(mx, my, x, 3, step, Draw.BADGE)) continue;
             tooltip.clear();
-            tooltip.add(forgotten() ? Component.translatable("tooltip.catastrophic.forgotten") : condition.label());
+            tooltip.add(forgotten() ? Component.translatable("tooltip.catastrophic.forgotten") : condition.label(condition.severity(s)));
             if (!forgotten()) tooltip.add(condition.description().copy().withStyle(ChatFormatting.GRAY));
         }
     }
 
     // --- Left: monitor ---
+
+    private float around;
+    private int feltAt = -1;
 
     /** Nothing on the wrist, nothing on the screen. */
     private void noSignal(GuiGraphics g, float time) {
@@ -309,7 +312,8 @@ public final class HealthScreen extends Screen {
         lab(g, "gas", number(gas) + " mmHg", gas / 90, gas < 38 ? Draw.grade(gas, 34, 16) : Draw.grade(gas, 44, 70));
         lab(g, "air", percent(air * 100), air, Draw.grade(air, 0.95F, 0.6F));
         group(g, "warmth");
-        float around = Climate.ambient(patient);
+        if (feltAt != patient.tickCount) around = Climate.ambient(patient); // It looks at two hundred blocks, too many for every frame.
+        feltAt = patient.tickCount;
         lab(g, "core", degrees(s.temperature), (s.temperature - 24) / 19, s.temperature < 37 ? Draw.grade(s.temperature, 36, 31) : Draw.grade(s.temperature, 37.8F, 41));
         lab(g, "around", degrees(around), (around + 20) / 70, around < 22 ? Draw.grade(around, 15, -10) : Draw.grade(around, 30, 45));
         lab(g, "wet", percent(s.wet), s.wet / 100, Draw.grade(s.wet, 5, 90));

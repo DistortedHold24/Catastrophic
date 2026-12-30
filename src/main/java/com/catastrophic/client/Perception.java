@@ -37,6 +37,10 @@ import net.minecraftforge.event.TickEvent;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
 import net.minecraftforge.fml.common.Mod;
 import org.lwjgl.opengl.GL11;
+import com.mojang.blaze3d.vertex.PoseStack;
+import com.mojang.blaze3d.vertex.VertexSorting;
+import net.minecraft.client.renderer.GameRenderer;
+import org.joml.Matrix4f;
 import org.lwjgl.opengl.GL30;
 
 /**
@@ -94,6 +98,13 @@ public final class Perception {
     private static RenderTarget frame;
     @Nullable
     private static RenderTarget last;
+    /** Where a journey is painted, before it is laid over the picture. */
+    @Nullable
+    private static RenderTarget next;
+    /** A journey costs the graphics card a lot for every pixel, so it gets no more of them than this, on any screen. */
+    private static final int JOURNEY_PIXELS = 1_000_000;
+    /** A blurred picture has no fine lines to lose, and blurring costs the most of all. */
+    private static boolean blurred;
 
     private Perception() {}
 
@@ -270,6 +281,12 @@ public final class Perception {
         want(Sense.LENS, d * 0.8F * Mth.sin(time * 0.031F));
         want(Sense.TILT, d * (0.3F + more) * Mth.sin(time * 0.022F));
         want(Sense.PRISM, d * (0.35F + 0.65F * slow));
+        if (s.journey == Journey.DIMETHYLTRYPTAMINE) { // Clear, bright, and the world a little too small for its owner.
+            for (Sense sense : new Sense[] {Sense.WARP, Sense.HUE, Sense.SPLIT, Sense.HOLD, Sense.TILT, Sense.PRISM}) wanted[sense.ordinal()] *= 0.3F;
+            wanted[Sense.LENS.ordinal()] = d * -0.5F;
+            want(Sense.NEON, d * 0.35F);
+            return;
+        }
         switch (s.journey) {
             case PSILOCYBIN -> {
                 want(Sense.MELT, d * 0.7F);
@@ -290,14 +307,6 @@ public final class Perception {
                 want(Sense.MANDALA, d * 0.9F);
                 want(Sense.NEON, d * 0.7F);
                 want(Sense.MIRROR, d * quick);
-            }
-            case DIMETHYLTRYPTAMINE -> {
-                want(Sense.FOLD, d);
-                want(Sense.DIVE, d * slow);
-                want(Sense.MANDALA, d);
-                want(Sense.EYES, d);
-                want(Sense.ECHO, d * 0.8F);
-                want(Sense.PRISM, d);
             }
             case SALVINORIN -> {
                 want(Sense.MELT, d);
@@ -504,26 +513,34 @@ public final class Perception {
             if (minecraft.player != null && minecraft.options.hideGui && !minecraft.player.isSpectator()) blackout(minecraft.getMainRenderTarget());
             return;
         }
-        boolean any = false;
+        float strongest = 0, journey = 0;
         for (Sense sense : SENSES) {
             float value = strength(sense, partialTick);
             shader.safeGetUniform(sense.uniform).set(value);
-            any |= Math.abs(value) > 0.004F;
+            strongest = Math.max(strongest, Math.abs(value));
+            if (sense.ordinal() >= Sense.MIRROR.ordinal()) journey = Math.max(journey, Math.abs(value));
         }
-        if (!any) {
+        if (strongest <= 0.004F) {
             if (last != null) release();
             return;
         }
         RenderTarget main = minecraft.getMainRenderTarget();
-        boolean fresh = frame == null || frame.width != main.width || frame.height != main.height;
-        if (fresh) {
-            release();
-            frame = new TextureTarget(main.width, main.height, false, Minecraft.ON_OSX);
-            last = new TextureTarget(main.width, main.height, false, Minecraft.ON_OSX);
-            copy(main, last);
+        float blur = strength(Sense.BLUR, partialTick);
+        blurred = blur > (blurred ? 0.1F : 0.3F); // Two limits, because blur comes and goes, and every change needs new canvases.
+        float scale = journey > 0.004F || blurred ? Math.min(1, Mth.sqrt((float) JOURNEY_PIXELS / (main.width * main.height))) : 1;
+        int width = Math.max(1, Math.round(main.width * scale)), height = Math.max(1, Math.round(main.height * scale));
+        if (frame == null || frame.width != width || frame.height != height) {
+            RenderTarget seen = last;
+            last = canvas(width, height);
+            copy(seen == null ? main : seen, last);
+            if (seen != null) seen.destroyBuffers();
+            if (frame != null) frame.destroyBuffers();
+            if (next != null) next.destroyBuffers();
+            frame = canvas(width, height);
+            next = canvas(width, height);
         }
         copy(main, frame);
-        main.bindWrite(true);
+        next.bindWrite(true);
         shader.safeGetUniform("Time").set((minecraft.player.tickCount % 72000 + partialTick) / 20);
         shader.safeGetUniform("Seed").set(HealthCapability.get(minecraft.player).luck().nextFloat());
         shader.safeGetUniform("Drift").set(Math.min(3, minecraft.getDeltaFrameTime()));
@@ -542,12 +559,53 @@ public final class Perception {
         buffer.vertex(1, 1, 0).uv(1, 1).endVertex();
         buffer.vertex(-1, 1, 0).uv(0, 1).endVertex();
         BufferUploader.drawWithShader(buffer.end());
-        copy(main, last);
-        main.bindWrite(true);
+        // A small canvas is softer than the picture, so it comes in gently.
+        lay(next, main, scale < 1 ? Math.min(1, strongest / 0.25F) : 1);
+        RenderTarget painted = next;
+        next = last;
+        last = painted;
         RenderSystem.depthMask(true);
         RenderSystem.enableDepthTest();
         RenderSystem.enableBlend();
         RenderSystem.defaultBlendFunc();
+    }
+
+    private static RenderTarget canvas(int width, int height) {
+        RenderTarget made = new TextureTarget(width, height, false, Minecraft.ON_OSX);
+        made.setFilterMode(GL11.GL_LINEAR);
+        return made;
+    }
+
+    /** Lays one picture over another, whatever their sizes. */
+    private static void lay(RenderTarget from, RenderTarget over, float share) {
+        if (share >= 1) {
+            copy(from, over);
+            over.bindWrite(true);
+            return;
+        }
+        over.bindWrite(true);
+        RenderSystem.enableBlend();
+        RenderSystem.defaultBlendFunc();
+        Matrix4f projection = RenderSystem.getProjectionMatrix();
+        VertexSorting sorting = RenderSystem.getVertexSorting();
+        RenderSystem.setProjectionMatrix(new Matrix4f(), VertexSorting.ORTHOGRAPHIC_Z);
+        PoseStack view = RenderSystem.getModelViewStack();
+        view.pushPose();
+        view.setIdentity();
+        RenderSystem.applyModelViewMatrix();
+        RenderSystem.setShader(GameRenderer::getPositionTexColorShader);
+        RenderSystem.setShaderTexture(0, from.getColorTextureId());
+        RenderSystem.setShaderColor(1, 1, 1, 1);
+        BufferBuilder buffer = Tesselator.getInstance().getBuilder();
+        buffer.begin(VertexFormat.Mode.QUADS, DefaultVertexFormat.POSITION_TEX_COLOR);
+        buffer.vertex(-1, -1, 0).uv(0, 0).color(1, 1, 1, share).endVertex();
+        buffer.vertex(1, -1, 0).uv(1, 0).color(1, 1, 1, share).endVertex();
+        buffer.vertex(1, 1, 0).uv(1, 1).color(1, 1, 1, share).endVertex();
+        buffer.vertex(-1, 1, 0).uv(0, 1).color(1, 1, 1, share).endVertex();
+        BufferUploader.drawWithShader(buffer.end());
+        view.popPose();
+        RenderSystem.applyModelViewMatrix();
+        RenderSystem.setProjectionMatrix(projection, sorting);
     }
 
     /** Without an interface there is no overlay to hide the world from somebody who is out cold. */
@@ -560,13 +618,14 @@ public final class Perception {
     private static void copy(RenderTarget from, RenderTarget to) {
         GlStateManager._glBindFramebuffer(GL30.GL_READ_FRAMEBUFFER, from.frameBufferId);
         GlStateManager._glBindFramebuffer(GL30.GL_DRAW_FRAMEBUFFER, to.frameBufferId);
-        GlStateManager._glBlitFrameBuffer(0, 0, from.width, from.height, 0, 0, to.width, to.height, GL11.GL_COLOR_BUFFER_BIT, GL11.GL_NEAREST);
+        GlStateManager._glBlitFrameBuffer(0, 0, from.width, from.height, 0, 0, to.width, to.height, GL11.GL_COLOR_BUFFER_BIT, from.width == to.width && from.height == to.height ? GL11.GL_NEAREST : GL11.GL_LINEAR);
         GlStateManager._glBindFramebuffer(GL30.GL_FRAMEBUFFER, 0);
     }
 
     private static void release() {
         if (frame != null) frame.destroyBuffers();
         if (last != null) last.destroyBuffers();
-        frame = last = null;
+        if (next != null) next.destroyBuffers();
+        frame = last = next = null;
     }
 }

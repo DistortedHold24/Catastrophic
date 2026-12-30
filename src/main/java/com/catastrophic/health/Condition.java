@@ -28,7 +28,7 @@ public enum Condition {
     SEPSIS(s -> s.sepsis, 5, 35, 65),
     ISCHEMIA(s -> worst(s, l -> l.ischemia), 60, 180, 240),
     DRUGGED(HealthState::opioidEffect, 10, 45, 75),
-    WITHDRAWAL(s -> s.inWithdrawal() ? s.dependence : 0, 25, 50, 75),
+    WITHDRAWAL(s -> s.withdrawal(), 25, 50, 75),
     ADRENALINE(s -> s.drug(Drug.EPINEPHRINE), 15, 70, 120),
     SHOCK(s -> s.shock, 20, 45, 70),
     PNEUMOTHORAX(s -> s.pneumothorax, 10, 35, 60),
@@ -57,7 +57,7 @@ public enum Condition {
     AXONAL_INJURY(s -> s.brain.axonal, 10, 35, 65),
     SKULL_LEAK(s -> s.brain.leak, 10, 35, 65),
     BLINDNESS(s -> Math.max(s.leftEye, s.rightEye), 20, 50, 85),
-    DEAFNESS(s -> s.deafness, 15, 45, 80),
+    DEAFNESS(s -> s.deafness, 15, 45, HealthState.DEAF),
     AIRWAY_BURN(s -> s.airway, 15, 40, 65),
     EXHAUSTION(s -> 100 - s.energy, 65, 80, 90),
     STRESS(s -> s.stress, 30, 55, 80),
@@ -72,7 +72,8 @@ public enum Condition {
     HYPERTENSION(s -> s.systolic, 145, 162, 180),
     /** Something the body caught. Its name is another matter. */
     ILLNESS(HealthState::sickness, 0.03, 0.3, 0.6),
-    PANIC(HealthState::dread, 0.02, 0.5, 2);
+    PANIC(HealthState::dread, 0.02, 0.5, 2),
+    TOLERANCE(HealthState::worstHabit, 20, 50, 80);
 
     public static final Condition[] ALL = values();
 
@@ -104,6 +105,11 @@ public enum Condition {
 
     public Component description() {
         return Component.translatable(key() + ".desc");
+    }
+
+    /** Its name, or for ears, how much they still hear. */
+    public Component label(int severity) {
+        return this == DEAFNESS ? Component.translatable(key() + "." + severity) : label();
     }
 
     private static double worstOrgan(HealthState s) {

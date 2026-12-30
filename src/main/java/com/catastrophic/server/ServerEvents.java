@@ -153,6 +153,22 @@ public final class ServerEvents {
         if (player.isAlive() && player.tickCount % STEP_TICKS == 0) update(player);
     }
 
+    // A client takes a body it knows nothing about for healthy. It gets the real one at once, not with the next step.
+    @SubscribeEvent
+    static void join(PlayerEvent.PlayerLoggedInEvent event) {
+        if (event.getEntity() instanceof ServerPlayer player) Network.sync(player);
+    }
+
+    @SubscribeEvent
+    static void respawn(PlayerEvent.PlayerRespawnEvent event) {
+        if (event.getEntity() instanceof ServerPlayer player) Network.sync(player);
+    }
+
+    @SubscribeEvent
+    static void travel(PlayerEvent.PlayerChangedDimensionEvent event) {
+        if (event.getEntity() instanceof ServerPlayer player) Network.sync(player);
+    }
+
     @SubscribeEvent
     static void leave(PlayerEvent.PlayerLoggedOutEvent event) {
         if (event.getEntity() instanceof ServerPlayer player) Sessions.leave(player);

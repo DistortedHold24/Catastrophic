@@ -46,6 +46,9 @@ uniform float Seed;      // which journey this is, 0 to 1
 uniform float Drift;     // how long the last frame took, in twentieths of a second
 
 in vec2 texCoord;
+// The same for every pixel, so the four corners work them out.
+flat in vec4 lots[7];
+flat in vec3 creases[4];
 out vec4 fragColor;
 
 const float TURN = 6.2831853;
@@ -73,13 +76,15 @@ vec3 pick(vec2 at) {
     return texture(Frame, clamp(m, 0.001, 0.999)).rgb;
 }
 
+// A sunflower.
+const vec2 TAPS[13] = vec2[13](vec2(0.00000, 0.00000), vec2(-0.20451, 0.18735), vec2(0.03429, -0.39073), vec2(0.29228, 0.38123), vec2(-0.54622, -0.09662), vec2(0.52327, -0.33287), vec2(-0.17637, 0.65607), vec2(-0.33821, -0.65121), vec2(0.73686, 0.26910), vec2(-0.76910, 0.31748), vec2(0.37174, -0.79438), vec2(0.27530, 0.87770), vec2(-0.83127, -0.48173));
+
 vec3 look(vec2 at, float radius) {
     vec2 drift = (at - 0.5) * Split * 0.05;
     vec3 sum = vec3(0.0);
     int taps = radius > 0.0004 ? 13 : 1;
     for (int i = 0; i < taps; i++) {
-        float a = float(i) * 2.399963;
-        vec2 o = vec2(cos(a) / Aspect, sin(a)) * sqrt(float(i) / 13.0) * radius;
+        vec2 o = vec2(TAPS[i].x / Aspect, TAPS[i].y) * radius;
         if (Split > 0.01) sum += vec3(pick(at + o - drift).r, pick(at + o).g, pick(at + o + drift).b);
         else sum += pick(at + o);
     }
@@ -92,12 +97,12 @@ mat2 turned(float angle) {
 }
 
 // A number from 0 to 1 that stays the same for a whole wave and is another one in every other.
-float lot(float which) {
-    return fract(sin(Seed * 91.7 + which * 37.31) * 4375.85);
+float lot(int which) {
+    return lots[which / 4][which % 4];
 }
 
 vec3 rainbow(float t) {
-    return 0.5 + 0.5 * cos(TURN * (t * (0.8 + 0.5 * lot(1.0)) + lot(2.0) + vec3(0.0, 0.2 + 0.2 * lot(3.0), 0.52 + 0.26 * lot(4.0))));
+    return 0.5 + 0.5 * cos(TURN * (t * (0.8 + 0.5 * lot(1)) + lot(2) + vec3(0.0, 0.2 + 0.2 * lot(3), 0.52 + 0.26 * lot(4))));
 }
 
 // Where in its hexagon a point lies, and which hexagon that is.
@@ -144,21 +149,21 @@ void main() {
         p = vec2(q.x * Aspect, q.y);
     }
     if (Mirror > 0.01) {
-        float sector = TURN / floor(5.0 + 9.0 * lot(5.0));
+        float sector = TURN / floor(5.0 + 9.0 * lot(5));
         float a = abs(mod(atan(p.y, p.x) + Time * 0.13, sector) - sector * 0.5);
         p = mix(p, length(p) * (1.0 + 0.2 * sin(Time * 0.5)) * vec2(cos(a - Time * 0.09), sin(a - Time * 0.09)), smoothstep(0.0, 0.6, Mirror));
     }
     if (Fold > 0.01) {
         vec2 q = p;
         for (int i = 0; i < 4; i++) {
-            q = abs(q) - 0.13 - 0.14 * lot(6.0) - 0.07 * sin(Time * 0.23 + float(i) * 1.7);
-            q = turned(0.25 + 0.6 * lot(7.0) + 0.12 * sin(Time * 0.11 + float(i))) * q * 1.22;
+            q = abs(q) - creases[i].x;
+            q = mat2(creases[i].z, creases[i].y, -creases[i].y, creases[i].z) * q * 1.22;
         }
         p = mix(p, q * 0.75, Fold);
     }
     if (Dive > 0.01) {
         float r = length(p);
-        vec2 wall = vec2((atan(p.y, p.x) / TURN + 0.5) * floor(2.0 + 5.0 * lot(8.0)) + 0.25 * sin(Time * 0.21), 0.17 / max(r, 0.015) + Time * mix(0.42, -0.42, step(0.6, lot(9.0)))) - 0.5;
+        vec2 wall = vec2((atan(p.y, p.x) / TURN + 0.5) * floor(2.0 + 5.0 * lot(8)) + 0.25 * sin(Time * 0.21), 0.17 / max(r, 0.015) + Time * mix(0.42, -0.42, step(0.6, lot(9)))) - 0.5;
         p = mix(p, vec2(wall.x * Aspect, wall.y), smoothstep(0.0, 0.5, Dive));
     }
     if (Melt > 0.01) {
@@ -168,18 +173,18 @@ void main() {
     }
     if (Droste > 0.01) {
         // Around the middle and towards it are the same direction. Mirrored from ring to ring, so that nothing tears.
-        float ring = 0.9 + 0.7 * lot(12.0), arms = floor(1.0 + 3.0 * lot(13.0)), way = lot(14.0) < 0.5 ? -1.0 : 1.0;
+        float ring = 0.9 + 0.7 * lot(12), arms = floor(1.0 + 3.0 * lot(13)), way = lot(14) < 0.5 ? -1.0 : 1.0;
         float r = log(max(length(p), 0.002)), a = atan(p.y, p.x);
-        float u = abs(mod(r + way * a / TURN * 2.0 * ring * arms - Time * (0.25 + 0.2 * lot(15.0)), 2.0 * ring) - ring);
-        a += r * way * (0.3 + 0.5 * lot(16.0)) + Time * 0.07;
+        float u = abs(mod(r + way * a / TURN * 2.0 * ring * arms - Time * (0.25 + 0.2 * lot(15)), 2.0 * ring) - ring);
+        a += r * way * (0.3 + 0.5 * lot(16)) + Time * 0.07;
         p = mix(p, exp(u - ring) * 0.62 * vec2(cos(a), sin(a)), smoothstep(0.0, 0.6, Droste));
     }
     float rim = 0.0;
     vec4 cell6 = vec4(0.0);
     if (Facet > 0.01) {
         // The nearer to the edge of the eye, the smaller its lenses, and each looks a little elsewhere.
-        float many = 5.0 + 6.0 * lot(17.0) + 1.5 * sin(Time * 0.17);
-        cell6 = comb(turned(Time * 0.05 * (lot(18.0) - 0.5)) * wide * (1.0 + 0.5 * far) * many);
+        float many = 5.0 + 6.0 * lot(17) + 1.5 * sin(Time * 0.17);
+        cell6 = comb(turned(Time * 0.05 * (lot(18) - 0.5)) * wide * (1.0 + 0.5 * far) * many);
         vec2 h = abs(cell6.xy);
         float deep = 0.5 - max(h.x, dot(h, vec2(0.5, 0.8660254)));
         rim = smoothstep(0.075, 0.0, deep) * Facet;
@@ -227,9 +232,9 @@ void main() {
     }
     if (Fractal > 0.01) {
         // One rule, six times over: every ring is full of rings. What the world looked like only tints it.
-        vec2 z = turned(Time * 0.06 * (lot(19.0) < 0.5 ? -1.0 : 1.0)) * mix(wide, p, 0.18 + 0.6 * Facet) * (1.5 + 0.5 * sin(Time * 0.11 + 6.0 * lot(20.0)));
-        vec2 rule = vec2(0.62 + 0.3 * lot(21.0) + 0.07 * sin(Time * 0.19), 0.38 + 0.4 * lot(22.0) + 0.07 * cos(Time * 0.13));
-        mat2 turn = turned(0.35 * lot(23.0) + 0.1 * sin(Time * 0.09));
+        vec2 z = turned(Time * 0.06 * (lot(19) < 0.5 ? -1.0 : 1.0)) * mix(wide, p, 0.18 + 0.6 * Facet) * (1.5 + 0.5 * sin(Time * 0.11 + 6.0 * lot(20)));
+        vec2 rule = vec2(0.62 + 0.3 * lot(21) + 0.07 * sin(Time * 0.19), 0.38 + 0.4 * lot(22) + 0.07 * cos(Time * 0.13));
+        mat2 turn = turned(0.35 * lot(23) + 0.1 * sin(Time * 0.09));
         float grown = 1.0, glow = 0.0, thread = 9.0, ring = 9.0, which = 0.0;
         for (int i = 0; i < 6; i++) {
             float d = clamp(dot(z, z), 0.08, 40.0);
@@ -238,7 +243,7 @@ void main() {
             float fine = smoothstep(12.0, 70.0, grown); // Too small for a pixel: without it there would be noise.
             float near = min(abs(z.x), abs(z.y)) / (1.0 + 0.25 * float(i)) + fine * 0.6;
             if (near < thread) { thread = near; which = float(i); }
-            ring = min(ring, abs(length(z) - 0.55 - 0.4 * lot(24.0)) + fine * 0.6);
+            ring = min(ring, abs(length(z) - 0.55 - 0.4 * lot(24)) + fine * 0.6);
             glow += exp(-3.0 * length(z)) * (1.0 - fine);
         }
         vec3 pattern = rainbow(which * 0.13 + glow * 0.35 - Time * 0.07 + tint) * (0.18 + 0.82 * smoothstep(0.0, 0.5, ring)) * (0.45 + 0.55 * min(glow, 1.2));
@@ -255,7 +260,7 @@ void main() {
     if (Mandala > 0.01) {
         float a = atan(wide.y, wide.x);
         for (int i = 0; i < 3; i++) {
-            float n = floor(3.0 + 7.0 * lot(10.0)) + floor(2.0 + 4.0 * lot(11.0)) * float(i), way = i == 1 ? -1.0 : 1.0;
+            float n = floor(3.0 + 7.0 * lot(10)) + floor(2.0 + 4.0 * lot(11)) * float(i), way = i == 1 ? -1.0 : 1.0;
             float petal = cos(a * n + way * Time * 0.35) * (0.5 + 0.5 * sin(Time * 0.23 + float(i)));
             float w = far * (7.0 + 4.0 * float(i)) + petal * 0.55 - Time * (0.28 + 0.12 * float(i));
             float line = smoothstep(0.16, 0.03, abs(fract(w) - 0.5)) * smoothstep(0.02, 0.14, far);
@@ -290,13 +295,12 @@ void main() {
     if (Blind > 0.01) {
         float blot = noise(wide * 3.1 + vec2(Time * 0.05, 4.0)) * 0.7 + noise(wide * 7.3 - Time * 0.04) * 0.3;
         float gone = smoothstep(0.78 - Blind * 0.42, 0.84 - Blind * 0.36, blot);
-        vec3 guess = look(at + vec2(0.09, 0.05), 0.06); // The brain fills the hole with its surroundings.
-        color = mix(color, guess * 0.6 + 0.05 * hash(floor(texCoord * 220.0) + floor(Time * 8.0)), gone);
+        // The brain fills the hole with its surroundings.
+        if (gone > 0.002) color = mix(color, look(at + vec2(0.09, 0.05), 0.06) * 0.6 + 0.05 * hash(floor(texCoord * 220.0) + floor(Time * 8.0)), gone);
     }
     if (abs(Neglect) > 0.01) {
         float side = smoothstep(0.02, 0.3, c.x * sign(Neglect) + 0.05 * sin(c.y * 7.0 + Time * 0.4)) * abs(Neglect);
-        vec3 fog = vec3(dot(look(vec2(0.5 - sign(Neglect) * 0.02, at.y), 0.05), vec3(0.33))) * 0.5;
-        color = mix(color, fog, side);
+        if (side > 0.002) color = mix(color, vec3(dot(look(vec2(0.5 - sign(Neglect) * 0.02, at.y), 0.05), vec3(0.33))) * 0.5, side);
     }
 
     // Light that is not there
@@ -310,7 +314,8 @@ void main() {
         float bars = step(0.5, fract(angle * 7.2 + floor(Time * 7.0) * 0.5));
         float band = smoothstep(0.028, 0.012, ring) * crescent * Aura;
         vec3 shimmer = mix(vec3(0.05), mix(vec3(1.0), vec3(0.55, 0.75, 1.0), bars), step(0.45, fract(ring * 60.0 + bars * 0.5)));
-        color = mix(color, look(at, 0.04) * 0.7, smoothstep(size, size - 0.08, length(q)) * crescent * Aura * 0.8);
+        float within = smoothstep(size, size - 0.08, length(q)) * crescent * Aura * 0.8;
+        if (within > 0.002) color = mix(color, look(at, 0.04) * 0.7, within);
         color = mix(color, shimmer, band);
     }
     if (Flash > 0.01) {
