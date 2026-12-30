@@ -140,3 +140,8 @@ Needs JDK 17.
 
 The simulation is in `health/` and knows nothing about the game around it. To add a treatment, add a constant to
 `Treatment`, then a texture and recipe in `tools/gen_assets.py` and text in `en_us.json`; the item registers itself.
+
+## License
+
+Catastrophic is free software under the GNU Lesser General Public License, version 3 only (`LGPL-3.0-only`): see [COPYING.LESSER](COPYING.LESSER) and the
+[COPYING](COPYING) it builds on. It covers the code, the art and the sounds. A mod that only works together with Catastrophic may have any license.
