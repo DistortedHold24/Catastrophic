@@ -12,8 +12,10 @@ import com.catastrophic.health.Illness;
 import com.catastrophic.health.LimbState;
 import com.catastrophic.health.Lobe;
 import com.catastrophic.health.Minigame;
+import com.catastrophic.health.Nutrient;
 import com.catastrophic.health.Organ;
 import com.catastrophic.health.Treatment;
+import com.catastrophic.item.Improvised;
 import com.catastrophic.item.MedicalItem;
 import com.catastrophic.item.ModItems;
 import com.catastrophic.item.MonitorSlot;
@@ -220,7 +222,13 @@ public final class HealthScreen extends Screen {
                 g.pose().popPose();
             }
         } else if (!hovered.isEmpty()) {
-            g.renderTooltip(font, hovered, mouseX, mouseY);
+            Treatment meant = trayAt(mx, my);
+            if (Improvised.standsIn(hovered, meant)) {
+                float quality = Improvised.quality(minecraft.player, hovered, meant);
+                g.renderTooltip(font, List.of(meant.label(), Component.translatable("screen.catastrophic.improvised", hovered.getHoverName()).withStyle(ChatFormatting.GRAY),
+                        Component.translatable("item.catastrophic.quality", Math.round(quality * 100)).withStyle(quality >= 0.75F ? ChatFormatting.GREEN : quality >= 0.45F ? ChatFormatting.YELLOW : ChatFormatting.RED)
+                ).stream().map(Component::getVisualOrderText).toList(), mouseX, mouseY);
+            } else g.renderTooltip(font, hovered, mouseX, mouseY);
         } else if (!tooltip.isEmpty()) {
             g.renderTooltip(font, tooltip.stream().flatMap(line -> font.split(line, 180).stream()).toList(), mouseX, mouseY);
         }
@@ -319,11 +327,11 @@ public final class HealthScreen extends Screen {
         lab(g, "wet", percent(s.wet), s.wet / 100, Draw.grade(s.wet, 5, 90));
         group(g, "strength");
         lab(g, "hydration", percent(s.hydration), s.hydration / 100, Draw.grade(s.hydration, 70, 20));
+        for (Nutrient each : Nutrient.ALL) lab(g, each.name().toLowerCase(Locale.ROOT), percent(s.nutrient(each)), s.nutrient(each) / 100, Draw.grade(s.nutrient(each), 45, 5));
         lab(g, "energy", percent(s.vigor()), s.vigor() / 100, Draw.grade(s.vigor(), 80, 20));
         lab(g, "awake", String.format(Locale.ROOT, "%.1f d", s.daysAwake()), s.daysAwake() / 9, Draw.grade(s.daysAwake(), 1.2F, 5));
         lab(g, "stress", percent(s.stress), s.stress / 100, Draw.grade(s.stress, 10, 80));
         lab(g, "sepsis", percent(s.sepsis), s.sepsis / 100, Draw.grade(s.sepsis, 0, 50));
-        lab(g, "skull", percent(s.intracranialPressure()), s.intracranialPressure() / 100, Draw.grade(s.intracranialPressure(), 10, 60));
     }
 
     private static String degrees(float value) {
@@ -341,7 +349,7 @@ public final class HealthScreen extends Screen {
         Draw.caption(g, Component.translatable("lab.catastrophic." + key), LEFT_X + 8, text, Draw.DIM);
         Draw.bar(g, LEFT_X + 56, labY + 2, 32, 3, fraction, color);
         Draw.captionRight(g, value, LEFT_X + LEFT_W - 5, text, color);
-        labY += 7.6F;
+        labY += 6.9F;
     }
 
     private void monitor(GuiGraphics g, HealthState s) {
@@ -760,6 +768,12 @@ public final class HealthScreen extends Screen {
         for (int i = 0; i < inventory.getContainerSize(); i++) {
             if (inventory.getItem(i).getItem() instanceof MedicalItem item) carried.computeIfAbsent(item.treatment, each -> Network.find(inventory, each));
         }
+        // Then what could stand in for the rest, as long as the chosen part has a use for it.
+        for (Treatment treatment : Treatment.ALL) {
+            if (treatment.byHand() || carried.containsKey(treatment) || !Improvised.sensible(state(), selected, treatment)) continue;
+            ItemStack found = Improvised.find(minecraft.player, treatment);
+            if (!found.isEmpty()) carried.put(treatment, found);
+        }
         return carried;
     }
 
@@ -767,6 +781,8 @@ public final class HealthScreen extends Screen {
     private List<Map.Entry<Treatment, ItemStack>> shelf() {
         List<Map.Entry<Treatment, ItemStack>> all = new ArrayList<>(carried().entrySet());
         all.sort((a, b) -> Boolean.compare(b.getKey().usable(state(), selected), a.getKey().usable(state(), selected)));
+        ItemStack hand = minecraft.player.getMainHandItem();
+        all.sort((a, b) -> Boolean.compare(b.getValue() == hand, a.getValue() == hand)); // What somebody holds they mean to use.
         int rows = Mth.positiveCeilDiv(all.size(), TRAY_COLUMNS);
         shelfRow = Mth.clamp(shelfRow, 0, Math.max(0, rows - TRAY_ROWS));
         return all.subList(shelfRow * TRAY_COLUMNS, Math.min(all.size(), (shelfRow + TRAY_ROWS) * TRAY_COLUMNS));

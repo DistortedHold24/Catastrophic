@@ -2,13 +2,16 @@
   "type": "minecraft:crafting_shaped",
   "category": "misc",
   "pattern": [
-    "LLL",
+    "LBL",
     " S ",
     "SS "
   ],
   "key": {
     "L": {
       "item": "minecraft:leather"
+    },
+    "B": {
+      "item": "catastrophic:buckle"
     },
     "S": {
       "item": "catastrophic:surgical_steel"

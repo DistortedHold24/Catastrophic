@@ -73,7 +73,11 @@ public enum Condition {
     /** Something the body caught. Its name is another matter. */
     ILLNESS(HealthState::sickness, 0.03, 0.3, 0.6),
     PANIC(HealthState::dread, 0.02, 0.5, 2),
-    TOLERANCE(HealthState::worstHabit, 20, 50, 80);
+    TOLERANCE(HealthState::worstHabit, 20, 50, 80),
+    LOW_SUGAR(s -> s.lacking(Nutrient.SUGAR), 0.15, 0.5, 0.85),
+    WASTING(s -> s.lacking(Nutrient.PROTEIN), 0.15, 0.5, 0.85),
+    ANEMIA(s -> s.lacking(Nutrient.IRON), 0.15, 0.5, 0.85),
+    SCURVY(s -> s.lacking(Nutrient.VITAMIN_C), 0.15, 0.5, 0.85);
 
     public static final Condition[] ALL = values();
 

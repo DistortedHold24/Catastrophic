@@ -1,0 +1,6 @@
+{
+  "type": "forge:add_features",
+  "biomes": "#catastrophic:has_chamomile",
+  "features": "catastrophic:chamomile",
+  "step": "vegetal_decoration"
+}

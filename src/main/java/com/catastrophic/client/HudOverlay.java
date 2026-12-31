@@ -38,6 +38,8 @@ final class HudOverlay {
     private static final float ORB_COLDEST = 28, ORB_HOTTEST = 42;
     private static int shownHalves = 20;
     private static int blinkUntil;
+    /** When the last microsleep began and ended, in the ticks of the player. */
+    private static int nodFrom, nodUntil;
 
     private HudOverlay() {}
 
@@ -202,12 +204,33 @@ final class HudOverlay {
         if (faint > 0.3F) Draw.rect(g, 0, 0, width, height, Draw.alpha(0, (faint - 0.3F) * 0.9F));
         Memories.draw(g, partialTick, width, height);
         Forgetting.draw(g, partialTick, width, height);
+        eyelids(g, time, width, height);
         Draw.vignette(g, 0, 0, width, height, 0xFFC24A, hubris * (0.3F + 0.08F * Mth.sin(time * 0.05F)));
         float trip = state.journey == Journey.DIMETHYLTRYPTAMINE ? 0 : state.tripping();
         for (int i = 0; i < 3 && trip > 0; i++) Draw.vignette(g, 0, 0, width, height, Mth.hsvToRgb((time * 0.004F + i / 3F) % 1, 0.75F, 1), trip * (0.45F + 0.4F * Mth.sin(time * 0.07F + i * 2.1F)));
         if (state.unconscious) {
             WAVES.advance(state);
             unconscious(minecraft, g, width, height, state);
+        }
+    }
+
+    /** A microsleep, one or two seconds long. Hands and feet do not notice. */
+    static void nod(HealthState state) {
+        LocalPlayer player = Minecraft.getInstance().player;
+        nodFrom = player.tickCount;
+        nodUntil = nodFrom + 18 + player.getRandom().nextInt(8) + Math.round(16 * state.sleepDebt());
+    }
+
+    /** They fall, stay shut, and come up again in two attempts. */
+    private static void eyelids(GuiGraphics g, float time, int width, int height) {
+        if (time < nodFrom || time > nodUntil) return; // The second also when the player is a new one with a new clock.
+        float left = nodUntil - time;
+        float shut = Math.min(Mth.clamp((time - nodFrom) / 5, 0, 1), left > 9 ? 1 : left > 6 ? 1 - (9 - left) / 3 * 0.45F : left > 4 ? 0.55F + (6 - left) / 2 * 0.3F : left / 4 * 0.85F);
+        for (int i = 0; i < 3; i++) { // Lashes: the edge is not sharp.
+            int lid = Math.round(height * 0.52F * shut + (2 - i) * 24 * shut * (1 - shut));
+            int color = Draw.alpha(0x050304, i == 2 ? 1 : 0.45F);
+            Draw.rect(g, 0, 0, width, lid, color);
+            Draw.rect(g, 0, height - lid, width, lid, color);
         }
     }
 

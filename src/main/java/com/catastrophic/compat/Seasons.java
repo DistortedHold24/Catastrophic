@@ -23,7 +23,7 @@ public final class Seasons {
     /** The same from the share of the year that is over, which begins in early spring. */
     public static float warmth(float year, boolean tropical) {
         if (tropical) return 0.5F - 2.5F * Mth.cos(year * Mth.TWO_PI); // The dry season is in the middle.
-        return 11 * Mth.cos((year - 0.375F) * Mth.TWO_PI) - 4; // From 7 in midsummer to -15 in midwinter.
+        return 8 * Mth.cos((year - 0.375F) * Mth.TWO_PI) - 2; // From 6 in midsummer to -10 in midwinter.
     }
 
     /** Apart, so that nobody looks for the other mod when it is not there. */

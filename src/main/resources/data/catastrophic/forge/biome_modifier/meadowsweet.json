@@ -1,0 +1,6 @@
+{
+  "type": "forge:add_features",
+  "biomes": "#catastrophic:has_meadowsweet",
+  "features": "catastrophic:meadowsweet",
+  "step": "vegetal_decoration"
+}

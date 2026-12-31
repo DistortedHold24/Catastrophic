@@ -6,9 +6,12 @@ import com.catastrophic.ModSounds;
 import com.catastrophic.health.HealthCapability;
 import com.catastrophic.health.HealthState;
 import com.catastrophic.server.Lapse;
+import java.lang.reflect.Field;
+import java.util.Set;
 import net.minecraft.ChatFormatting;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphics;
+import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
 import net.minecraft.client.player.Input;
 import net.minecraft.client.player.LocalPlayer;
 import net.minecraft.network.chat.Component;
@@ -22,6 +25,7 @@ import net.minecraftforge.client.event.ContainerScreenEvent;
 import net.minecraftforge.client.event.RenderGuiOverlayEvent;
 import net.minecraftforge.client.event.RenderNameTagEvent;
 import net.minecraftforge.client.event.RenderTooltipEvent;
+import net.minecraftforge.client.event.ScreenEvent;
 import net.minecraftforge.client.gui.overlay.VanillaGuiOverlay;
 import net.minecraftforge.event.entity.player.ItemTooltipEvent;
 import net.minecraftforge.eventbus.api.Event;
@@ -34,7 +38,7 @@ import net.minecraftforge.fml.common.Mod;
  * parts of the interface slip the mind. What is forgotten stays so for two minutes, then it is something else.
  */
 @Mod.EventBusSubscriber(modid = Catastrophic.MOD_ID, value = Dist.CLIENT)
-final class Forgetting {
+public final class Forgetting {
     /** Ticks since the last lapse began, which blackens the view. */
     private static int lapse = 1000;
     /** Ticks without anybody at home, and until the picture is whole again. */
@@ -108,12 +112,42 @@ final class Forgetting {
         if (gone(event.getItemStack(), 3)) event.getTooltipElements().removeIf(element -> element.right().isPresent());
     }
 
-    /** Then the things themselves. */
+    /** The thing itself is gone, not only its name. */
+    public static boolean faceless(ItemStack stack) {
+        return gone(stack, 22);
+    }
+
     @SubscribeEvent
     static void slots(ContainerScreenEvent.Render.Foreground event) {
+        ItemStack carried = event.getContainerScreen().getMenu().getCarried();
         for (Slot slot : event.getContainerScreen().getMenu().slots) {
-            if (slot.isActive() && gone(slot.getItem(), 22)) smudge(event.getGuiGraphics(), slot.x, slot.y, slot.getItem().getItem().hashCode());
+            ItemStack stack = faceless(carried) && spreadOver(event.getContainerScreen()).contains(slot) ? carried : slot.getItem();
+            if (slot.isActive() && faceless(stack)) smudge(event.getGuiGraphics(), slot.x, slot.y, stack.getItem().hashCode());
         }
+    }
+
+    /** Taking it in hand does not bring it back. */
+    @SubscribeEvent
+    static void carried(ScreenEvent.Render.Post event) {
+        if (!(event.getScreen() instanceof AbstractContainerScreen<?> screen) || !faceless(screen.getMenu().getCarried())) return;
+        event.getGuiGraphics().pose().pushPose();
+        event.getGuiGraphics().pose().translate(0, 0, 150); // Above the thing on the cursor and its number.
+        smudge(event.getGuiGraphics(), event.getMouseX() - 8, event.getMouseY() - 8, screen.getMenu().getCarried().getItem().hashCode());
+        event.getGuiGraphics().pose().popPose();
+    }
+
+    /** The slots a stack is being dragged across, which show it before they hold it. The only set in the screen. */
+    private static Set<?> spreadOver(AbstractContainerScreen<?> screen) {
+        try {
+            for (Field field : AbstractContainerScreen.class.getDeclaredFields()) {
+                if (field.getType() != Set.class) continue;
+                field.setAccessible(true);
+                return (Set<?>) field.get(screen);
+            }
+        } catch (IllegalAccessException e) {
+            throw new IllegalStateException(e);
+        }
+        return Set.of();
     }
 
     /** A blot where a picture should be. */
@@ -125,9 +159,7 @@ final class Forgetting {
         Draw.Pixels p = Draw.pixels(g);
         for (int i = 0; i < 64; i++) {
             int shade = 40 + random.nextInt(70) + (Math.floorMod(i * 7 + turn * 5, 11) == 0 ? 30 : 0);
-            int cx = i % 8, cy = i / 8;
-            if (Mth.square(cx - 3.5F) + Mth.square(cy - 3.5F) > 15 + random.nextInt(8)) continue;
-            p.add(x + cx * 2, y + cy * 2, 2, 2, 0xF4000000 | shade << 16 | shade << 8 | shade + 6);
+            p.add(x + i % 8 * 2, y + i / 8 * 2, 2, 2, 0xF4000000 | shade << 16 | shade << 8 | shade + 6);
         }
         p.end();
         g.pose().popPose();
@@ -150,7 +182,7 @@ final class Forgetting {
         int x = event.getWindow().getGuiScaledWidth() / 2 - 88, y = event.getWindow().getGuiScaledHeight() - 19;
         for (int i = 0; i < 9; i++) {
             ItemStack stack = minecraft.player.getInventory().getItem(i);
-            if (gone(stack, 22)) smudge(event.getGuiGraphics(), x + i * 20, y, stack.getItem().hashCode());
+            if (faceless(stack)) smudge(event.getGuiGraphics(), x + i * 20, y, stack.getItem().hashCode());
         }
     }
 

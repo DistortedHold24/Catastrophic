@@ -94,6 +94,7 @@ public final class Physiology {
         organs(s, nourishment, around, random);
         blood(s, nourishment, random);
         thirst(s, around);
+        hunger(s, around, random);
         water(s, around, random);
         lungs(s, around);
         heart(s, around, random);
@@ -238,10 +239,10 @@ public final class Physiology {
         float days = s.daysAwake();
         s.stress = Math.min(100, s.stress + Math.max(0, days - 3) * 0.5F * MINUTES);
         s.brain.amnesia = Math.min(100, s.brain.amnesia + Math.max(0, days - 4.5F) * 1.2F * MINUTES);
-        float nod = Math.max(0, 12 - s.vigor()) * 0.09F + Math.max(0, days - 3.5F) * 0.22F;
+        // The eyes fall shut for a second. The body goes on with what it was doing.
+        float nod = Math.max(0, 12 - s.vigor()) * 0.2F + Math.max(0, days - 3.5F) * 0.55F;
         if (!s.unconscious && s.drug(Drug.EPINEPHRINE) < 20 && s.drug(Drug.AMPHETAMINE) < 15 && s.drug(Drug.MODAFINIL) < 15 && s.rush < 20 && perMinute(random, nod)) {
-            s.consciousness = Math.min(s.consciousness, 10);
-            s.energy = Math.min(100, s.energy + 4);
+            s.energy = Math.min(100, s.energy + 1.5F);
             s.events.add(MedicalEvent.NODDED_OFF);
         }
     }
@@ -260,7 +261,7 @@ public final class Physiology {
     }
 
     private static void limbs(HealthState s, float nourishment, Surroundings around, @Nullable RandomSource random) {
-        float healing = (0.3F + nourishment) * (around.regenerating ? 5 : 1) * (around.asleep ? 3 : 1) * (1 - 0.6F * s.sleepDebt()) * (1 - 0.5F * s.dry()) * Config.of(Config.HEALING) * MINUTES;
+        float healing = (0.3F + nourishment) * (around.regenerating ? 5 : 1) * (around.asleep ? 3 : 1) * (1 - 0.6F * s.sleepDebt()) * (1 - 0.5F * s.dry()) * (1 - 0.6F * s.lacking(Nutrient.PROTEIN)) * (1 - 0.6F * s.lacking(Nutrient.VITAMIN_C)) * Config.of(Config.HEALING) * MINUTES;
         float clotting = s.clotting(), course = s.course() * MINUTES;
         float worst = 0;
         Strain strain = null;
@@ -323,7 +324,7 @@ public final class Physiology {
         else for (Strain each : Strain.ALL) medicine = Math.max(medicine, s.antibiotic(each));
         float resistance = 0.8F + medicine * 0.05F;
         s.sepsis = Mth.clamp(s.sepsis + ((worst > 70 ? (worst - 40) * 0.05F * s.course() * Config.of(Config.INFECTION_SPEED) : 0) - resistance) * MINUTES, 0, 100);
-        float wantedImmunity = 40 + 60 * nourishment - s.dry() * 45 - Math.min(30, s.drug(Drug.DEXAMETHASONE) * 0.4F) - s.sepsis * 0.3F - s.burnedShare() * 0.5F - (s.inWithdrawal() ? 20 : 0) - Math.max(0, 60 - s.vigor()) * 0.6F;
+        float wantedImmunity = 40 + 60 * nourishment - s.dry() * 45 - Math.min(30, s.drug(Drug.DEXAMETHASONE) * 0.4F) - s.sepsis * 0.3F - s.burnedShare() * 0.5F - s.lacking(Nutrient.PROTEIN) * 25 - s.lacking(Nutrient.VITAMIN_C) * 15 - (s.inWithdrawal() ? 20 : 0) - Math.max(0, 60 - s.vigor()) * 0.6F;
         s.immunity = Mth.clamp(towards(s.immunity, wantedImmunity, 0.03F, 0.05F), 0, 100);
     }
 
@@ -400,6 +401,24 @@ public final class Physiology {
         if (dry > 0.9F) s.brain.integrity = Math.max(0, s.brain.integrity - (dry - 0.9F) * 60 * s.course() * MINUTES);
     }
 
+    /** Food is more than a full stomach. Work burns sugar, and the rest is missed only days later, each in its own way. */
+    private static void hunger(HealthState s, Surroundings around, @Nullable RandomSource random) {
+        float speed = Config.of(Config.NUTRITION);
+        for (Nutrient each : Nutrient.ALL) s.feed(each, -each.perDay * speed * STEP / HealthState.DAY);
+        // A full stomach makes up for what a quiet body burns. An empty one takes what is left.
+        float burnt = 0.3F + 3 * around.exertion * around.exertion + Math.max(0, 0.3F - around.nourishment) * 14 + Math.max(0, 36 - s.temperature) * 0.5F;
+        float made = s.nutrient(Nutrient.SUGAR) < 60 ? 0.5F * around.nourishment : 0;
+        s.feed(Nutrient.SUGAR, around.asleep ? 0 : (made - burnt) * speed * MINUTES);
+        s.energy = Math.max(0, s.energy - s.lacking(Nutrient.IRON) * (0.5F + around.exertion) * MINUTES);
+        // Without vitamin C not even an old scar holds.
+        float scurvy = s.lacking(Nutrient.VITAMIN_C);
+        if (scurvy < 0.5F || !perMinute(random, (scurvy - 0.4F) * 0.4F)) return;
+        LimbState limb = s.limb(BodyPart.ALL[random.nextInt(BodyPart.ALL.length)]);
+        if (limb.severed) return;
+        limb.skin = Math.max(30, limb.skin - 18);
+        limb.bleed = Math.min(2, limb.bleed + 0.05F);
+    }
+
     private static void organs(HealthState s, float nourishment, Surroundings around, @Nullable RandomSource random) {
         float pressure = Config.of(Config.BLOOD_PRESSURE), strain = s.hypertension();
         float starvation = Math.max(0, 62 - s.systolic) * 0.08F * pressure + Math.max(0, s.shock - 55) * 0.1F;
@@ -431,7 +450,10 @@ public final class Physiology {
 
     private static void blood(HealthState s, float nourishment, @Nullable RandomSource random) {
         s.blood -= s.totalBleedRate() * MINUTES;
-        s.blood = Mth.clamp(s.blood + 0.06F * (0.3F + nourishment) * MINUTES, 0, HealthState.FULL_BLOOD);
+        // New blood wants iron.
+        float made = Mth.clamp(HealthState.FULL_BLOOD - s.blood, 0, 0.06F * (0.3F + nourishment) * (1 - 0.7F * s.lacking(Nutrient.IRON)) * MINUTES);
+        s.blood = Math.max(0, s.blood + made);
+        s.feed(Nutrient.IRON, -made * 12 * Config.of(Config.NUTRITION));
         if (s.internalBleed > 0) {
             s.hemothorax = Math.min(100, s.hemothorax + s.internalBleed * 60 * s.course() * MINUTES);
             s.internalBleed = Math.max(0, s.internalBleed - (0.006F + s.internalBleed * 0.05F) * s.clotting() * MINUTES);
@@ -476,7 +498,7 @@ public final class Physiology {
         LimbState thorax = s.limb(BodyPart.THORAX);
         // Every step up takes something out of the breath, and the chest makes up for it as long as it can.
         float thin = Math.min(0.9F, (1 - around.air) * (0.4F + 0.6F * s.course()));
-        float drive = 16 + thin * 42 + around.exertion * 14 + s.pain * 0.08F + Math.max(0, 94 - s.oxygen) * 0.2F + s.shock * 0.06F;
+        float drive = 16 + thin * 42 + around.exertion * (14 + s.lacking(Nutrient.IRON) * 10) + s.pain * 0.08F + Math.max(0, 94 - s.oxygen) * 0.2F + s.shock * 0.06F;
         // Opioids and sedatives are bad enough alone. Together they are worse than their sum.
         float opioid = s.opioidEffect(), sedative = s.drug(Drug.DIAZEPAM);
         drive *= Mth.clamp(1.05F - opioid / 112 - sedative / 330 - opioid * (sedative + s.drug(Drug.GABAPENTIN) * 0.6F) / 9000 - Math.max(0, s.drug(Drug.KETAMINE) - 90) / 160, 0, 1);
@@ -504,7 +526,7 @@ public final class Physiology {
         if (!s.arrested) {
             float wanted = 72 + (HealthState.FULL_BLOOD - s.blood) * 30 + s.pain * 0.25F + around.exertion * 45
                     + s.drug(Drug.EPINEPHRINE) * 0.5F + s.drug(Drug.ATROPINE) * 0.4F - s.drug(Drug.AMIODARONE) * 0.28F + s.drug(Drug.AMPHETAMINE) * 0.5F - s.drug(Drug.LABETALOL) * 0.4F + s.drug(Drug.SALBUTAMOL) * 0.3F + s.drug(Drug.NITROGLYCERIN) * 0.15F - s.drug(Drug.DEXMEDETOMIDINE) * 0.35F
-                    - (s.journey == Journey.IBOGAINE ? s.tripping() * 14 : s.journey == Journey.DRAGONFLY ? s.tripping() * -30 : 0) + s.dry() * 28 + s.rush * 0.4F + s.sepsis * 0.4F + s.shock * 0.3F
+                    - (s.journey == Journey.IBOGAINE ? s.tripping() * 14 : s.journey == Journey.DRAGONFLY ? s.tripping() * -30 : 0) + s.dry() * 28 + s.lacking(Nutrient.IRON) * 16 + s.lacking(Nutrient.SUGAR) * 14 + s.rush * 0.4F + s.sepsis * 0.4F + s.shock * 0.3F
                     + Math.max(0, 90 - s.oxygen) * 0.6F + Math.max(0, s.temperature - 37.5F) * 9
                     + (s.inWithdrawal() ? 20 : 0) - s.opioidEffect() * 0.2F - Math.max(0, 34 - s.temperature) * 7;
             if (s.paced > 0) wanted = Mth.clamp(wanted, 70, 105);
@@ -566,7 +588,7 @@ public final class Physiology {
     private static void pain(HealthState s) {
         float wanted = s.brain.concussion * 0.15F + s.intracranialPressure() * 0.3F + (s.inWithdrawal() ? 25 : 0)
                 + (s.leftEye + s.rightEye) * 0.12F + s.airway * 0.2F + s.sleepDebt() * 20 + s.pneumonia * 0.15F
-                + s.dry() * 14 + s.hypertension() * 16 + s.sickness() * 14; // A splitting head, aching limbs.
+                + s.dry() * 14 + s.hypertension() * 16 + s.sickness() * 14 + s.lacking(Nutrient.VITAMIN_C) * 16; // A splitting head, aching limbs.
         for (BodyPart part : BodyPart.ALL) wanted += s.limb(part).pain();
         for (Organ organ : Organ.ALL) wanted += (100 - s.organ(organ)) * 0.1F;
         wanted -= s.opioidEffect() * 0.9F + s.drug(Drug.ANALGESIC) * 0.25F + s.drug(Drug.PARACETAMOL) * 0.2F + s.drug(Drug.KETAMINE) * 0.75F + s.drug(Drug.NAPROXEN) * 0.24F + s.drug(Drug.KETOROLAC) * 0.5F + s.drug(Drug.METAMIZOLE) * 0.38F + s.drug(Drug.GABAPENTIN) * 0.15F
@@ -629,7 +651,7 @@ public final class Physiology {
         wanted -= Math.max(0, brain.concussion - 60) * 0.8F + Math.max(0, s.pain - 80) * 3 + s.sepsis * 0.3F
                 + Math.max(0, s.opioidEffect() - 40) * 1.1F + Math.max(0, s.drug(Drug.DIAZEPAM) - 45) * 0.8F + Math.max(0, s.drug(Drug.KETAMINE) - 60) * 1.4F + Math.max(0, s.drug(Drug.PROPOFOL) - 12) * 2.6F + Math.min(14, s.drug(Drug.MELATONIN) * 0.12F)
                 + Mth.clamp((s.drug(Drug.DEXMEDETOMIDINE) - 30) * 0.5F, 0, 45) + Math.max(0, s.drug(Drug.NITROUS_OXIDE) - 75) * 1.1F + Math.max(0, s.drug(Drug.GABAPENTIN) - 70) * 0.4F
-                + Math.max(0, s.dry() - 0.6F) * 90 + s.sickness() * 12 - Math.min(25, s.drug(Drug.AMPHETAMINE) * 0.4F)
+                + Math.max(0, s.dry() - 0.6F) * 90 + s.lacking(Nutrient.SUGAR) * 22 + s.sickness() * 12 - Math.min(25, s.drug(Drug.AMPHETAMINE) * 0.4F)
                 + brain.axonal * 0.45F + Math.max(0, 20 - s.vigor()) * 1.1F + Math.max(0, 40 - brain.integrity) + Math.max(0, pressure - 50)
                 + Math.max(0, s.toxins - 50) * 0.8F + Math.max(0, s.shock - 60) * 0.8F + Math.max(0, 32 - s.temperature) * 14;
         if (brain.seizure > 0) wanted = 0;

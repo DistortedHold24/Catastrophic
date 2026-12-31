@@ -57,7 +57,7 @@ public class MedicalItem extends ToolItem {
     public UseAnim getUseAnimation(ItemStack stack) {
         if (!treatment.byMouth()) return UseAnim.NONE;
         return switch (treatment) {
-            case REHYDRATION_SALTS, AYAHUASCA -> UseAnim.DRINK;
+            case REHYDRATION_SALTS, AYAHUASCA, CHAMOMILE_TEA, MEADOWSWEET_TEA, THYME_SYRUP -> UseAnim.DRINK;
             case SALBUTAMOL, NITROUS_OXIDE, DIMETHYLTRYPTAMINE -> UseAnim.TOOT_HORN;
             default -> UseAnim.EAT;
         };

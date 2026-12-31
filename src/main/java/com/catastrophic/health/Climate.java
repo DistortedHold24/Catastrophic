@@ -1,10 +1,13 @@
 package com.catastrophic.health;
 
+import com.catastrophic.Catastrophic;
 import com.catastrophic.Config;
 import com.catastrophic.compat.Seasons;
 import net.minecraft.core.BlockPos;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.tags.BlockTags;
 import net.minecraft.tags.FluidTags;
+import net.minecraft.tags.TagKey;
 import net.minecraft.util.Mth;
 import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.entity.player.Player;
@@ -12,7 +15,11 @@ import net.minecraft.world.item.ArmorItem;
 import net.minecraft.world.item.ArmorMaterials;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
+import net.minecraft.world.level.block.AbstractCandleBlock;
+import net.minecraft.world.level.block.AbstractFurnaceBlock;
+import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.block.TorchBlock;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 
@@ -24,6 +31,8 @@ public final class Climate {
     /** From here up the air gets thinner. */
     private static final int THIN = 140;
     private static final int FIRE_REACH = 3;
+    /** For other mods and data packs: blocks that are always as hot as lava. */
+    private static final TagKey<Block> HOT = BlockTags.create(new ResourceLocation(Catastrophic.MOD_ID, "heat_sources"));
 
     private Climate() {}
 
@@ -58,12 +67,24 @@ public final class Climate {
         for (BlockPos at : BlockPos.betweenClosed(pos.offset(-FIRE_REACH, -1, -FIRE_REACH), pos.offset(FIRE_REACH, 2, FIRE_REACH))) {
             BlockState state = level.getBlockState(at);
             if (state.isAir()) continue;
-            boolean lit = state.hasProperty(BlockStateProperties.LIT) && state.getValue(BlockStateProperties.LIT);
-            float heat = state.getFluidState().is(FluidTags.LAVA) ? 9 : state.is(BlockTags.FIRE) || lit && state.is(BlockTags.CAMPFIRES) ? 14
-                    : lit && state.getLightEmission() >= 13 ? 9 : state.is(Blocks.MAGMA_BLOCK) ? 4 : state.is(Blocks.TORCH) || state.is(Blocks.WALL_TORCH) ? 1.5F : 0;
+            float heat = warmthOf(state);
             if (heat > 0) total += heat / (1 + (float) Math.sqrt(at.distSqr(pos)) * 0.5F);
         }
         return Math.min(total, 24);
+    }
+
+    /** What a block gives off right beside it, in degrees. Everything hot counts but torches: a tunnel full of them would be a sauna. */
+    public static float warmthOf(BlockState state) {
+        if (state.getBlock() instanceof TorchBlock) return 0;
+        boolean lit = state.hasProperty(BlockStateProperties.LIT) && state.getValue(BlockStateProperties.LIT);
+        if (state.is(BlockTags.FIRE) || lit && state.is(BlockTags.CAMPFIRES)) return 14;
+        if (lit && state.getBlock() instanceof AbstractFurnaceBlock) return 12; // Furnace, smoker, blast furnace, and those of other mods.
+        if (state.getFluidState().is(FluidTags.LAVA) || state.is(Blocks.LAVA_CAULDRON) || state.is(HOT)) return 9;
+        if (state.is(Blocks.BREWING_STAND)) return 5;
+        if (state.is(Blocks.MAGMA_BLOCK)) return 4;
+        if (state.is(Blocks.LANTERN) || state.is(Blocks.SOUL_LANTERN) || state.is(Blocks.JACK_O_LANTERN) || state.is(Blocks.REDSTONE_LAMP) && lit) return 2.5F;
+        if (lit && state.getBlock() instanceof AbstractCandleBlock) return state.getLightEmission() / 3F; // One degree for every flame.
+        return lit && state.getLightEmission() >= 13 ? 9 : 0; // Whatever else burns so brightly.
     }
 
     /**
@@ -80,20 +101,20 @@ public final class Climate {
         for (ItemStack worn : player.getArmorSlots()) {
             if (!(worn.getItem() instanceof ArmorItem armor)) continue;
             boolean leather = armor.getMaterial() == ArmorMaterials.LEATHER;
-            kept += leather ? 0.17F : 0.07F;
+            kept += leather ? 0.19F : 0.1F;
             heavy += leather ? 0.06F : 0.12F;
         }
         if (player.isSleeping()) kept = Math.max(kept, 0.7F);
         boolean swims = player.isInWater();
-        if (swims && air < COOL + 9) return (air - COOL - 9) * 0.12F * (1 - kept * 0.5F) + exertion * 0.4F;
+        if (swims && air < COOL + 9) return (air - COOL - 9) * 0.08F * (1 - kept * 0.5F) + exertion * 0.4F;
         return push(fireproof || swims ? Math.min(air, WARM) : air, kept, heavy, exertion);
     }
 
-    /** The further from comfortable, the faster: a cool night is a nuisance, a frozen peak is a matter of minutes. @param kept what clothes hold back, 0 to 1 */
+    /** The further from comfortable, the faster: a cool night is a nuisance, a winter night wants a fire or clothes, a frozen peak at night is a matter of minutes. @param kept what clothes hold back, 0 to 1 */
     public static float push(float air, float kept, float heavy, float exertion) {
         float mild = (Mth.clamp(air, COOL, WARM) - (COOL + WARM) / 2) * 0.04F;
         float cold = Math.max(0, COOL - air), hot = Math.max(0, air - WARM);
-        if (cold > 0) return Math.min(0, exertion * 0.5F - Math.min(4.5F, cold * 0.06F + cold * cold * 0.003F) * (1 - kept)) + mild;
+        if (cold > 0) return Math.min(0, exertion * 0.5F - Math.min(3, cold * 0.035F + cold * cold * 0.001F) * (1 - kept)) + mild;
         return hot > 0 ? (hot * 0.05F + hot * hot * 0.002F) * (1 + heavy) + exertion * 0.3F + mild : mild;
     }
 

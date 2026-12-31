@@ -206,7 +206,7 @@ final class Bot {
                 main = near(2) && pulse();
             }
             case PUSH -> {
-                go(InjectProcedure.BARREL_X, InjectProcedure.stopperY(game.drawn - Math.min(game.drawn, game.dose + 0.7F)));
+                go(InjectProcedure.BARREL_X, InjectProcedure.stopperY(game.drawn - Math.min(game.drawn, game.dose + 0.7F)) + 0.5F); // A little further: the mouse only knows whole pixels.
                 main = p.holding || near(4) && pulse();
             }
         }

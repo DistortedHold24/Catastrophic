@@ -1,0 +1,51 @@
+{
+  "values": [
+    "minecraft:bread",
+    "minecraft:cookie",
+    "minecraft:honey_bottle",
+    "minecraft:pumpkin_pie",
+    "minecraft:apple",
+    "minecraft:golden_apple",
+    "minecraft:enchanted_golden_apple",
+    "minecraft:melon_slice",
+    "minecraft:sweet_berries",
+    "minecraft:glow_berries",
+    "minecraft:potato",
+    "minecraft:baked_potato",
+    "minecraft:carrot",
+    "minecraft:golden_carrot",
+    "minecraft:beetroot",
+    "minecraft:chorus_fruit",
+    "minecraft:rabbit_stew",
+    "minecraft:suspicious_stew",
+    "minecraft:poisonous_potato",
+    {
+      "id": "#forge:bread",
+      "required": false
+    },
+    {
+      "id": "#forge:fruits",
+      "required": false
+    },
+    {
+      "id": "#forge:berries",
+      "required": false
+    },
+    {
+      "id": "#forge:foods/bread",
+      "required": false
+    },
+    {
+      "id": "#forge:foods/fruits",
+      "required": false
+    },
+    {
+      "id": "#forge:foods/pasta",
+      "required": false
+    },
+    {
+      "id": "#forge:foods/rice",
+      "required": false
+    }
+  ]
+}

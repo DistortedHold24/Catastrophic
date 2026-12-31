@@ -19,6 +19,7 @@ public final class Hydration {
         if (item instanceof MedicalItem medicine) {
             return switch (medicine.treatment) {
                 case REHYDRATION_SALTS -> 45;
+                case CHAMOMILE_TEA, MEADOWSWEET_TEA -> 25;
                 case AYAHUASCA -> 8;
                 default -> 0;
             };

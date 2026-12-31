@@ -14,7 +14,7 @@
       "tag": "forge:gems/amethyst"
     },
     "C": {
-      "tag": "forge:ingots/copper"
+      "item": "catastrophic:battery"
     },
     "B": {
       "item": "catastrophic:circuit_board"

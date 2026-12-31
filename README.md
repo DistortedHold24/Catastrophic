@@ -78,12 +78,14 @@ The first three days are milder, most of all on Easy. From day 4 it is the full 
 - Drugs in vials need a syringe. It is drawn up in mL, up to 10. The label says how much and how often. A few mL are a dose, all of them are an overdose, and it takes time to arrive.
 - Dressings have a quality in percent. A good one covers better and lasts up to eight uses, a hurried one wastes itself.
 - Bad treatment hurts, and the riskier the treatment the more it does.
-- Thin air on high mountains and bad air deep down make you breathe faster. Cold, heat and wet clothes reach the body too: naked in the snow is a matter of minutes, leather makes it bearable. Fire, shade and what you wear help.
+- Thin air on high mountains and bad air deep down make you breathe faster. Cold, heat and wet clothes reach the body too: naked in the snow is dangerous within minutes, leather makes it bearable. Anything that works with heat warms: fire, furnaces, smokers, brewing stands, lava, lanterns. Torches do not. Shade and what you wear help too.
 - A heart that nothing restarts can be carried by a heart-lung machine, if someone can run it.
 - No antibiotic kills everything. A culture kit shows what a germ looks like. Some look alike, and only the full-scale examination tells them apart.
 - The orb between hearts and food is your temperature. Grey is fine, ice is cold, fire is hot. Everybody can feel it. The number takes a monitor.
-- With Serene Seasons, winter is about 15 degrees colder and summer 7 warmer. Dress for it. Coughs go round in winter, mosquitoes do not.
+- With Serene Seasons, winter is about 10 degrees colder and summer 6 warmer. Dress for it. Coughs go round in winter, mosquitoes do not.
 - Drink. The drops in the tooltip of food and drink show how much water is in it, brown ones that it is dry. Running, fighting, heat and fever take water, and a dry body is weak, open to every germ, and in the end dead.
+- Eat more than one thing. Food holds sugar, protein, iron and vitamin C, and its tooltip shows which. Bread alone ends in bleeding gums and wounds that stay open, a long fight on an empty body in shaking hands.
+- The right thing is not at hand? A belt, a stick and string, wool, honey or a torch stand in for it. Choose the hurt part in the panel, or crouch and use the thing itself. It is worse than the real thing, how much depends on what it is, how worn and wet it is, and what else you carry.
 - Raw meat, open water, bites, swamps at night and other people's coughs can make you ill. It starts days later.
 - An infected wound that nobody treats spreads and rots. Frostbite rots as well.
 - A hand that is gone holds nothing. The other one takes over.
@@ -98,7 +100,7 @@ The first three days are milder, most of all on Easy. From day 4 it is the full 
 - Not every painkiller is an opioid. The others do not stop the breath, but stomach, kidneys, liver and heart have limits too.
 - The Rx list of the monitor names what was really given.
 - Lost crises linger. So do delirium and lost memory, and neither tells you what is real.
-- Two nights can be skipped. From the third day it shows, from the ninth it kills. One night in a bed pays back about five days, coffee none.
+- Two nights can be skipped. From the third day it shows, from the ninth it kills. Before that the eyes fall shut for a second now and then. One night in a bed pays back about five days, coffee none.
 - Coming out of the water alive is not the end of it. Washed out lungs fill up again later, and may get infected. Mannitol or a breathing tube helps.
 - Someone who drowned and lies there unconscious needs compressions, even with a pulse.
 - An injured memory loses names, then faces, then minutes.
@@ -109,10 +111,13 @@ The first three days are milder, most of all on Easy. From day 4 it is the full 
 - What grows by itself grows wild: mushrooms, cacti, vines, leaves and seeds, on the ground, below leaves and beside the bark of trees, each where it does in the real world. Synthetic drugs
   have to be made.
 
+- Six herbs grow wild and can be planted: yarrow, calendula, chamomile, meadowsweet, comfrey and thyme. Any earth will do, a watered field is faster. Poultices, salves, teas and syrup from them are weaker
+  than what a laboratory makes, and no two are equally strong. They only grow in chunks that are new.
+
 ### Crafting
 
 Medicine is built from its own parts: surgical steel, needles, empty vials, tablet binder, blister packs, pill bottles, gauze, tubing, circuit boards,
-electrodes, ethanol, reagent, mold and ergot.
+electrodes, batteries, lenses, buckles, waxed thread, beeswax, tea bags, dropper bottles, a mortar and pestle, ethanol, reagent, mold and ergot.
 
 Every item has its own recipe, with a pattern and a set of ingredients no other one shares. The recipe book shows each one as soon as you
 carry its rarest ingredient.

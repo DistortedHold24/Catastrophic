@@ -14,6 +14,8 @@ import com.catastrophic.health.MedicalEvent;
 import com.catastrophic.health.Organ;
 import com.catastrophic.health.Physiology;
 import com.catastrophic.health.Trauma;
+import com.catastrophic.item.Improvised;
+import net.minecraft.world.InteractionResult;
 import com.catastrophic.network.Network;
 import java.util.Locale;
 import java.util.UUID;
@@ -126,6 +128,7 @@ public final class ServerEvents {
         }
         if (part == BodyPart.HEAD && random.nextFloat() >= Config.HEAD_TRAUMA_CHANCE.get()) part = BodyPart.THORAX;
         Trauma.hit(state, kind, part, amount, !player.getItemBySlot(EquipmentSlot.HEAD).isEmpty(), random);
+        Signatures.leave(source, state, part, amount, random);
         Records.injury(player, state, source, kind, part, amount);
         if (kind == Trauma.Kind.SLASH || kind == Trauma.Kind.BLUNT) if (source.getDirectEntity() != null) Contagion.bite(player, state, source.getDirectEntity());
         if (source.is(DamageTypes.STING) && random.nextFloat() < 0.06F * state.severity()) state.begin(Episode.ANAPHYLAXIS);
@@ -151,6 +154,14 @@ public final class ServerEvents {
         state.busy = Sessions.active(player) || Network.looksAtPanel(player);
         if (player.tickCount % Contagion.LOOK_TICKS == 0 && player.isAlive() && !player.isCreative() && !player.isSpectator() && !Hardship.off(player.level())) Contagion.look(player, state);
         if (player.isAlive() && player.tickCount % STEP_TICKS == 0) update(player);
+    }
+
+    /** The other half of ClientEvents.useItem: what is about to become a splint is not thrown or drunk. Last, because the client opens its panel first. */
+    @SubscribeEvent(priority = EventPriority.LOWEST)
+    static void makeDo(PlayerInteractEvent.RightClickItem event) {
+        if (Improvised.meant(event.getEntity(), event.getEntity(), event.getItemStack()) == null) return;
+        event.setCancellationResult(InteractionResult.SUCCESS);
+        event.setCanceled(true);
     }
 
     // A client takes a body it knows nothing about for healthy. It gets the real one at once, not with the next step.
@@ -266,10 +277,11 @@ public final class ServerEvents {
                 case ARTERY_TORN -> Network.Effect.ARTERY;
                 case EYE_HIT -> Network.Effect.EYE;
                 case HEART_RESTARTED, HEART_ATTACK -> Network.Effect.HEARTBEAT;
+                case NODDED_OFF -> Network.Effect.NOD;
                 default -> null;
             };
             if (effect != null) Network.effect(player, effect, event == MedicalEvent.LIMB_LOST ? lostLimb(state) : event == MedicalEvent.ARTERY_TORN ? torn(state) : BodyPart.THORAX);
-            if (event == MedicalEvent.HEAD_STRUCK || event == MedicalEvent.COUGHED) continue; // Felt, not told.
+            if (event == MedicalEvent.HEAD_STRUCK || event == MedicalEvent.COUGHED || event == MedicalEvent.NODDED_OFF) continue; // Felt, not told.
             if (event == MedicalEvent.VOMITED) {
                 player.getFoodData().setFoodLevel(Math.max(0, player.getFoodData().getFoodLevel() - 4));
                 state.drink(-8 * Config.of(Config.THIRST));

@@ -2,6 +2,7 @@ package com.catastrophic.health;
 
 import com.catastrophic.Config;
 import java.util.Locale;
+import java.util.Map;
 import net.minecraft.network.chat.Component;
 import net.minecraft.util.Mth;
 import net.minecraft.util.RandomSource;
@@ -34,8 +35,8 @@ public enum Treatment {
             }),
     ANTISEPTIC(Minigame.NONE, (s, p) -> s.limb(p).skin < 100 || s.limb(p).infection > 0,
             (s, p, quality, dose, r) -> {
-                s.limb(p).antiseptic = 600;
-                s.limb(p).dirt = Math.max(0, s.limb(p).dirt - 60);
+                s.limb(p).antiseptic = Math.max(s.limb(p).antiseptic, 600 * quality);
+                s.limb(p).dirt = Math.max(0, s.limb(p).dirt - 60 * quality);
                 hurt(s, 12);
             }),
     SUTURE(Minigame.SUTURE, (s, p) -> s.limb(p).bleed > 0.01F || s.limb(p).artery > 0 || p == BodyPart.HEAD && s.brain.leak > 0 || s.limb(p).skin < 70,
@@ -126,7 +127,7 @@ public enum Treatment {
                 s.limb(p).antiseptic = Math.max(s.limb(p).antiseptic, 240);
                 s.pain = Math.max(0, s.pain - 10);
             }),
-    EMERGENCY_BLANKET(Minigame.NONE, (s, p) -> p == BodyPart.THORAX && s.warmth <= 0, (s, p, quality, dose, r) -> s.warmth = 300),
+    EMERGENCY_BLANKET(Minigame.NONE, (s, p) -> p == BodyPart.THORAX && s.warmth <= 0, (s, p, quality, dose, r) -> s.warmth = 300 * quality),
     BLOOD_BAG(Minigame.TRANSFUSE, (s, p) -> p.isLimb() && !missing(s, p),
             (s, p, quality, dose, r) -> {
                 s.blood = Math.min(HealthState.FULL_BLOOD, s.blood + 1.2F * dose);
@@ -290,10 +291,10 @@ public enum Treatment {
             }),
     ICE_PACK(Minigame.NONE, (s, p) -> !s.limb(p).severed,
             (s, p, quality, dose, r) -> {
-                s.limb(p).swelling = Math.max(0, s.limb(p).swelling - 35);
+                s.limb(p).swelling = Math.max(0, s.limb(p).swelling - 35 * quality);
                 s.limb(p).frost = Math.min(100, s.limb(p).frost + 6);
-                if (s.temperature > 37.5F) s.temperature -= 0.8F;
-                if (p == BodyPart.HEAD) s.brain.edema = Math.max(0, s.brain.edema - 8);
+                if (s.temperature > 37.5F) s.temperature -= 0.8F * quality;
+                if (p == BodyPart.HEAD) s.brain.edema = Math.max(0, s.brain.edema - 8 * quality);
             }),
     EYE_WASH(Minigame.NONE, (s, p) -> p == BodyPart.HEAD && Math.max(s.leftEye, s.rightEye) > 0,
             (s, p, quality, dose, r) -> {
@@ -350,6 +351,63 @@ public enum Treatment {
                     s.heartRate = 64;
                     s.events.add(MedicalEvent.HEART_RESTARTED);
                 }
+            }),
+    GLUCOSE(Minigame.NONE, Check.MOUTH, (s, p, quality, dose, r) -> {}, Map.of(Nutrient.SUGAR, 35F)),
+    SUPPLEMENTS(Minigame.NONE, Check.MOUTH, (s, p, quality, dose, r) -> {}, Map.of(Nutrient.IRON, 20F, Nutrient.VITAMIN_C, 25F)),
+    // From the garden. Weaker than what a laboratory makes, and no two sprigs are equally strong.
+    /** Dries a wound up. What was on the leaves stays in it. */
+    YARROW_POULTICE(Minigame.NONE, (s, p) -> s.limb(p).bleed > 0,
+            (s, p, quality, dose, r) -> {
+                s.limb(p).bleed *= 1 - 0.4F * sprig(r);
+                s.limb(p).dirt = Math.min(100, s.limb(p).dirt + 5 + 15 * r.nextFloat());
+                hurt(s, 6);
+            }),
+    CALENDULA_SALVE(Minigame.NONE, (s, p) -> s.limb(p).skin < 100 || s.limb(p).burn > 0,
+            (s, p, quality, dose, r) -> {
+                float strength = sprig(r);
+                s.limb(p).antiseptic = Math.max(s.limb(p).antiseptic, 200 * strength);
+                s.limb(p).burn = Math.max(0, s.limb(p).burn - 9 * strength);
+                s.limb(p).dirt = Math.max(0, s.limb(p).dirt - 12 * strength);
+            }),
+    /** Knits what is bruised under the skin. Through an open wound it closes in what does not belong there. */
+    COMFREY_POULTICE(Minigame.NONE, (s, p) -> !s.limb(p).severed && (s.limb(p).muscle < 100 || s.limb(p).swelling > 0),
+            (s, p, quality, dose, r) -> {
+                float strength = sprig(r);
+                s.limb(p).muscle = Math.max(s.limb(p).muscle, Math.min(100 - s.limb(p).necrosis, s.limb(p).muscle + 12 * strength));
+                s.limb(p).swelling = Math.max(0, s.limb(p).swelling - 20 * strength);
+                if (s.limb(p).skin >= 80 && s.limb(p).bleed <= 0) return;
+                s.limb(p).dirt = Math.min(100, s.limb(p).dirt + 30 * strength);
+                s.toxins = Math.min(100, s.toxins + 8 * strength);
+            }),
+    CHAMOMILE_TEA(Minigame.NONE, Check.MOUTH, (s, p, quality, dose, r) -> {
+                float strength = sprig(r);
+                s.drink(25);
+                s.stress = Math.max(0, s.stress - 16 * strength);
+                s.takeDrug(Drug.MELATONIN, 25 * strength);
+                if (r.nextFloat() < 0.02F && s.drug(Drug.ANTIHISTAMINE) < 20) s.begin(Episode.ANAPHYLAXIS); // Whoever sneezes at daisies.
+            }),
+    /** The plant that aspirin was made after, and it thins the blood as well. */
+    MEADOWSWEET_TEA(Minigame.NONE, Check.MOUTH, (s, p, quality, dose, r) -> {
+                float strength = sprig(r);
+                s.drink(25);
+                s.takeDrug(Drug.ANALGESIC, 24 * strength);
+                s.viscosity = Math.max(-100, s.viscosity - 10 * strength);
+            }),
+    THYME_SYRUP(Minigame.NONE, Check.MOUTH, (s, p, quality, dose, r) -> {
+                float strength = sprig(r);
+                s.airway = Math.max(0, s.airway - 9 * strength);
+                s.lungEdema = Math.max(0, s.lungEdema - 3 * strength);
+            }),
+    /** Something hot, pressed on what does not stop. There is no item for it, only things that glow, see Improvised. */
+    CAUTERY(Minigame.NONE, (s, p) -> !missing(s, p) && (s.limb(p).bleed > 0 || s.limb(p).artery > 0),
+            (s, p, quality, dose, r) -> {
+                s.limb(p).bleed *= 1 - 0.95F * quality;
+                s.limb(p).artery *= 1 - 0.8F * quality;
+                s.limb(p).dirt = Math.max(0, s.limb(p).dirt - 40 * quality);
+                s.limb(p).burn = Math.min(100, s.limb(p).burn + 24);
+                s.limb(p).skin = Math.max(0, s.limb(p).skin - 6);
+                hurt(s, 50);
+                if (!s.unconscious) s.stress = Math.min(100, s.stress + 20);
             });
 
     public static final Treatment[] ALL = values();
@@ -357,11 +415,17 @@ public enum Treatment {
     public final Minigame minigame;
     private final Check check;
     private final Effect effect;
+    private final Map<Nutrient, Float> feeds;
     /** For dressings: how good the cloth can be, in percent. */
     public final int leastQuality = name().equals("STERILE_DRESSING") ? 70 : 25;
     public final int mostQuality = name().equals("STERILE_DRESSING") ? 100 : 60;
 
     Treatment(Minigame minigame, Check check, Effect effect) {
+        this(minigame, check, effect, Map.of());
+    }
+
+    Treatment(Minigame minigame, Check check, Effect effect, Map<Nutrient, Float> feeds) {
+        this.feeds = feeds;
         this.minigame = minigame;
         this.check = check;
         this.effect = effect;
@@ -380,6 +444,16 @@ public enum Treatment {
     /** True for treatments that need no item. */
     public boolean byHand() {
         return this == BARE_HANDS || examination() || this == REMOVE_SPLINT || this == REMOVE_TOURNIQUET;
+    }
+
+    /** True for treatments that have an item of their own. */
+    public boolean hasItem() {
+        return !byHand() && this != CAUTERY;
+    }
+
+    /** What of it is food rather than medicine. */
+    public Map<Nutrient, Float> feeds() {
+        return feeds;
     }
 
     /** Looks and changes nothing. The instruments for it hang on the vital monitor. */
@@ -426,8 +500,14 @@ public enum Treatment {
 
     /** @param quality how well the minigame went, 0 to 1. @param dose how much was given, 0 to 1, or millilitres */
     public void apply(HealthState s, BodyPart part, float quality, float dose, RandomSource random) {
+        apply(s, part, quality, dose, 1, random);
+    }
+
+    /** @param material how good the thing is it was done with, 0 to 1. A poor one makes a poor result, but not a mistake */
+    public void apply(HealthState s, BodyPart part, float quality, float dose, float material, RandomSource random) {
         s.giving = this;
-        effect.run(s, part, quality, dose, random);
+        effect.run(s, part, quality * material, dose, random);
+        feeds.forEach(s::feed);
         s.giving = null;
         malpractice(s, part, quality, random);
     }
@@ -473,7 +553,7 @@ public enum Treatment {
     }
 
     public Component label() {
-        return Component.translatable((byHand() ? "treatment.catastrophic." : "item.catastrophic.") + name().toLowerCase(Locale.ROOT));
+        return Component.translatable((!hasItem() ? "treatment.catastrophic." : "item.catastrophic.") + name().toLowerCase(Locale.ROOT));
     }
 
     /** Cut into and left alone: the price of walking away from a started treatment, or of ruining it. */
@@ -502,6 +582,11 @@ public enum Treatment {
     /** The best cloth is worth little if it was thrown on in a hurry. */
     private static void dress(HealthState s, BodyPart part, float quality, float dose, RandomSource random) {
         s.limb(part).dressing = dose * (0.35F + 0.65F * quality);
+    }
+
+    /** How strong a herb turned out: the sun, the soil and the day it was picked. */
+    private static float sprig(RandomSource random) {
+        return 0.5F + random.nextFloat();
     }
 
     private static boolean wounded(HealthState s, BodyPart part) {

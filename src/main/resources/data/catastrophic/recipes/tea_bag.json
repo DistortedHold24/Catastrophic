@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "  T",
+    "PT ",
+    "PP "
+  ],
+  "key": {
+    "T": {
+      "item": "minecraft:string"
+    },
+    "P": {
+      "item": "minecraft:paper"
+    }
+  },
+  "result": {
+    "item": "catastrophic:tea_bag",
+    "count": 6
+  }
+}

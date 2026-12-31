@@ -1,0 +1,6 @@
+{
+  "type": "forge:add_features",
+  "biomes": "#catastrophic:has_thyme",
+  "features": "catastrophic:thyme",
+  "step": "vegetal_decoration"
+}

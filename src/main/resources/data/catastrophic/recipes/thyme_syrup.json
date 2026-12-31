@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "TTT",
+    "THT",
+    " D "
+  ],
+  "key": {
+    "T": {
+      "item": "catastrophic:thyme"
+    },
+    "H": {
+      "item": "minecraft:honey_bottle"
+    },
+    "D": {
+      "item": "catastrophic:dropper_bottle"
+    }
+  },
+  "result": {
+    "item": "catastrophic:thyme_syrup",
+    "count": 1
+  }
+}

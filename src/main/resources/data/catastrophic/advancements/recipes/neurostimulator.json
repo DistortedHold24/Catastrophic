@@ -6,7 +6,9 @@
       "conditions": {
         "items": [
           {
-            "tag": "forge:gems/amethyst"
+            "items": [
+              "minecraft:echo_shard"
+            ]
           }
         ]
       }

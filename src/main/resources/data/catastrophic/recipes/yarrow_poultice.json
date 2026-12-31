@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "YY ",
+    "YM ",
+    " G "
+  ],
+  "key": {
+    "Y": {
+      "item": "catastrophic:yarrow"
+    },
+    "M": {
+      "item": "catastrophic:mortar_and_pestle"
+    },
+    "G": {
+      "item": "catastrophic:gauze"
+    }
+  },
+  "result": {
+    "item": "catastrophic:yarrow_poultice",
+    "count": 2
+  }
+}

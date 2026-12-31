@@ -1,0 +1,42 @@
+{
+  "values": [
+    "minecraft:apple",
+    "minecraft:golden_apple",
+    "minecraft:enchanted_golden_apple",
+    "minecraft:melon_slice",
+    "minecraft:sweet_berries",
+    "minecraft:glow_berries",
+    "minecraft:potato",
+    "minecraft:baked_potato",
+    "minecraft:carrot",
+    "minecraft:golden_carrot",
+    "minecraft:beetroot",
+    "minecraft:beetroot_soup",
+    "minecraft:chorus_fruit",
+    "minecraft:suspicious_stew",
+    {
+      "id": "#forge:fruits",
+      "required": false
+    },
+    {
+      "id": "#forge:berries",
+      "required": false
+    },
+    {
+      "id": "#forge:vegetables",
+      "required": false
+    },
+    {
+      "id": "#forge:foods/fruits",
+      "required": false
+    },
+    {
+      "id": "#forge:foods/vegetables",
+      "required": false
+    },
+    {
+      "id": "#forge:foods/salads",
+      "required": false
+    }
+  ]
+}

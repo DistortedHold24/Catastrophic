@@ -306,6 +306,9 @@ public final class Vfx {
                 if (own) Forgetting.lapse();
                 else for (int i = 0; i < 18; i++) spark(level, at(player, BodyPart.HEAD), ModParticles.MOTE, new Color(206, 190, 240), new Color(60, 40, 90), 0.06F, 26, 0.05F);
             }
+            case NOD -> {
+                if (own) HudOverlay.nod(HealthCapability.get(player));
+            }
             case STROKE -> {
                 Vec3 head = at(player, BodyPart.HEAD);
                 if (!own) for (int i = 0; i < 8; i++) spark(level, head, ModParticles.ARC, new Color(214, 170, 255), new Color(90, 40, 180), 0.14F, 8, 0.05F);

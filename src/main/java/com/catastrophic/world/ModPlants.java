@@ -3,6 +3,8 @@ package com.catastrophic.world;
 import com.catastrophic.Catastrophic;
 import com.catastrophic.health.Treatment;
 import com.catastrophic.item.ModItems;
+import java.util.HashMap;
+import java.util.Map;
 import java.util.function.Supplier;
 import net.minecraft.tags.BlockTags;
 import net.minecraft.tags.TagKey;
@@ -23,6 +25,9 @@ public final class ModPlants {
     public static final DeferredRegister<Block> BLOCKS = DeferredRegister.create(ForgeRegistries.BLOCKS, Catastrophic.MOD_ID);
     public static final DeferredRegister<Feature<?>> FEATURES = DeferredRegister.create(ForgeRegistries.FEATURES, Catastrophic.MOD_ID);
 
+    /** Those that can be sown, by the name of their item. */
+    public static final Map<String, RegistryObject<Block>> HERBS = new HashMap<>();
+
     static {
         ground("wild_psilocybe", 9, ModItems.BY_TREATMENT.get(Treatment.PSILOCYBIN), SoundType.FUNGUS, BlockTags.DIRT);
         ground("wild_peyote", 6, ModItems.BY_TREATMENT.get(Treatment.MESCALINE), SoundType.WOOL, BlockTags.SAND, BlockTags.TERRACOTTA);
@@ -31,6 +36,11 @@ public final class ModPlants {
         ground("wild_chacruna", 14, ModItems.PARTS.get("chacruna_leaves"), SoundType.AZALEA, BlockTags.DIRT);
         BLOCKS.register("wild_caapi", () -> new TreePlant(look(SoundType.VINE), ModItems.PARTS.get("caapi_vine"), BlockTags.JUNGLE_LOGS));
         BLOCKS.register("wild_yopo", () -> new TreePlant(look(SoundType.CAVE_VINES), ModItems.BY_TREATMENT.get(Treatment.YOPO), BlockTags.ACACIA_LOGS));
+        ModItems.HERBS.forEach((name, herb) -> HERBS.put(name, BLOCKS.register(name, () -> new HerbPlant(look(SoundType.CROP).randomTicks(), switch (name) {
+            case "thyme" -> 9;
+            case "calendula", "chamomile" -> 11;
+            default -> 15;
+        }, herb))));
         FEATURES.register("on_trees", () -> new TreeFeature(BlockStateConfiguration.CODEC));
     }
 

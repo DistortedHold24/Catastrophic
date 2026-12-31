@@ -30,7 +30,7 @@ public enum Episode {
             s -> {},
             (s, r) -> {},
             (s, r) -> { s.toxins = Math.max(0, s.toxins - 14); s.pain = Math.min(100, s.pain + 5); s.events.add(MedicalEvent.VOMITED); }),
-    NOSEBLEED(Response.PINCH, 3, 15, false, (s, a) -> (s.brain.concussion > 25 || s.viscosity < -35 ? 0.1F : 0) + s.hypertension() * 0.5F,
+    NOSEBLEED(Response.PINCH, 3, 15, false, (s, a) -> (s.brain.concussion > 25 || s.viscosity < -35 ? 0.1F : 0) + s.hypertension() * 0.5F + s.lacking(Nutrient.VITAMIN_C) * 0.25F,
             s -> s.blood -= 0.0012F,
             (s, r) -> {},
             (s, r) -> s.limb(BodyPart.HEAD).bleed = Math.min(2, s.limb(BodyPart.HEAD).bleed + 0.07F)),
@@ -82,7 +82,7 @@ public enum Episode {
             s -> s.oxygen = Math.max(30, s.oxygen - 0.7F),
             (s, r) -> {},
             (s, r) -> { s.oxygen = Math.max(25, s.oxygen - 30); s.shock = Math.min(95, s.shock + 25); }),
-    LOW_SUGAR(Response.EAT, 1.6F, 60, false, (s, a) -> a.nourishment() < 0.25F ? 0.4F : 0,
+    LOW_SUGAR(Response.EAT, 1.6F, 60, false, (s, a) -> s.lacking(Nutrient.SUGAR) > 0.15F ? 0.3F + s.lacking(Nutrient.SUGAR) * 0.9F : 0,
             s -> {},
             (s, r) -> {},
             (s, r) -> s.consciousness = Math.min(s.consciousness, 15)),
@@ -183,7 +183,7 @@ public enum Episode {
         // Hidden behind a panel nobody can answer it, so it holds still.
         s.grip += s.relief(this) * 7 * Physiology.STEP;
         if (!s.busy || forTheUnconscious()) s.grip -= pull * Hardship.pull(s.hardship) * Physiology.STEP;
-        if (response == Response.EAT && around.nourishment() >= 0.35F || this == ANAPHYLAXIS && s.drug(Drug.EPINEPHRINE) > 30
+        if (this == ANAPHYLAXIS && s.drug(Drug.EPINEPHRINE) > 30
                 || this == PALPITATIONS && s.fibrillation > 0 || this == DROWNING && !around.drowning()) s.grip = 100;
         if (forTheUnconscious()) {
             s.grip = Math.max(0, Math.min(100, s.grip));

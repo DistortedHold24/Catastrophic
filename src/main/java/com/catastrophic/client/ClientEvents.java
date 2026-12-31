@@ -8,15 +8,19 @@ import com.catastrophic.health.Hardship;
 import com.catastrophic.health.HealthCapability;
 import com.catastrophic.health.HealthState;
 import com.catastrophic.health.Lobe;
+import com.catastrophic.health.BodyPart;
+import com.catastrophic.item.Improvised;
 import com.catastrophic.item.MedicalItem;
 import com.catastrophic.item.MonitorSlot;
 import com.catastrophic.network.Network;
 import com.catastrophic.server.ServerEvents;
 import com.mojang.blaze3d.platform.InputConstants;
+import com.mojang.blaze3d.systems.RenderSystem;
 import java.util.Set;
 import java.util.stream.Collectors;
 import java.util.stream.Stream;
 import net.minecraft.client.KeyMapping;
+import javax.annotation.Nullable;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.player.Input;
 import net.minecraft.client.player.LocalPlayer;
@@ -55,6 +59,7 @@ import net.minecraftforge.eventbus.api.SubscribeEvent;
 import net.minecraftforge.fml.ModLoadingContext;
 import net.minecraftforge.fml.common.Mod;
 import net.minecraftforge.fml.event.lifecycle.FMLClientSetupEvent;
+import org.lwjgl.opengl.GL11;
 
 @Mod.EventBusSubscriber(modid = Catastrophic.MOD_ID, value = Dist.CLIENT)
 public final class ClientEvents {
@@ -161,11 +166,24 @@ public final class ClientEvents {
         WoundLayer.hideMissing(event.getRenderer().getModel(), HealthCapability.get(event.getEntity()));
     }
 
+    /** The world is drawn and the hands follow, on top of everything. */
+    private static boolean handsNext;
+
+    /** With Oculus, Lodestone leaves depth writing off after the world, so the game cannot clear the depth and every close block cuts into the hands. */
+    @SubscribeEvent(priority = EventPriority.HIGHEST)
+    static void clearForHands(RenderHandEvent event) {
+        if (!handsNext) return;
+        handsNext = false;
+        RenderSystem.depthMask(false); // Off and on, in case the game believes that it is on already.
+        RenderSystem.depthMask(true);
+        RenderSystem.clear(GL11.GL_DEPTH_BUFFER_BIT, Minecraft.ON_OSX);
+    }
+
     @SubscribeEvent
     static void hideMissingHand(RenderHandEvent event) {
         LocalPlayer player = Minecraft.getInstance().player;
         boolean right = player.getMainArm() == HumanoidArm.RIGHT == (event.getHand() == InteractionHand.MAIN_HAND);
-        if (HealthCapability.get(player).handless(right) || HealthCapability.get(player).unconscious) event.setCanceled(true);
+        if (HealthCapability.get(player).handless(right) || HealthCapability.get(player).unconscious || Forgetting.faceless(event.getItemStack())) event.setCanceled(true);
     }
 
     /** A new body, a new record. */
@@ -328,6 +346,7 @@ public final class ClientEvents {
     @SubscribeEvent
     static void world(RenderLevelStageEvent event) {
         EpisodeHud.world(event);
+        handsNext = event.getStage() == RenderLevelStageEvent.Stage.AFTER_LEVEL;
     }
 
     @SubscribeEvent
@@ -346,9 +365,15 @@ public final class ClientEvents {
 
     @SubscribeEvent
     static void useItem(PlayerInteractEvent.RightClickItem event) {
-        if (event.getLevel().isClientSide && event.getItemStack().getItem() instanceof MedicalItem item && !item.treatment.byMouth()) {
-            Minecraft.getInstance().setScreen(new HealthScreen(event.getEntity()));
-        }
+        if (!event.getLevel().isClientSide) return;
+        BodyPart meant = Improvised.meant(event.getEntity(), event.getEntity(), event.getItemStack());
+        if (meant != null || event.getItemStack().getItem() instanceof MedicalItem item && !item.treatment.byMouth()) open(event.getEntity(), meant);
+    }
+
+    private static void open(Player patient, @Nullable BodyPart part) {
+        HealthScreen screen = new HealthScreen(patient);
+        if (part != null) screen.show(part, BodyRenderer.Layer.SKIN);
+        Minecraft.getInstance().setScreen(screen);
     }
 
     /** Crouching with an empty hand over water: a sip. */
@@ -376,8 +401,9 @@ public final class ClientEvents {
     static void usePlayer(PlayerInteractEvent.EntityInteract event) {
         if (!event.getLevel().isClientSide || !(event.getTarget() instanceof Player patient)) return;
         boolean checking = event.getEntity().isShiftKeyDown() && MonitorSlot.equipped(event.getEntity());
-        if (!checking && !(event.getItemStack().getItem() instanceof MedicalItem)) return;
-        Minecraft.getInstance().setScreen(new HealthScreen(patient));
+        BodyPart meant = Improvised.meant(event.getEntity(), patient, event.getItemStack());
+        if (!checking && !(event.getItemStack().getItem() instanceof MedicalItem) && meant == null) return;
+        open(patient, meant);
         event.setCancellationResult(InteractionResult.SUCCESS);
         event.setCanceled(true);
     }

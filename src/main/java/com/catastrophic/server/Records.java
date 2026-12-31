@@ -59,7 +59,7 @@ public final class Records {
 
     static void event(ServerPlayer player, HealthState state, MedicalEvent event) {
         // Head blows, slips of a medic and lost crises are written down where more is known about them.
-        if (event == MedicalEvent.HEAD_STRUCK || event == MedicalEvent.COUGHED || event == MedicalEvent.MALPRACTICE) return;
+        if (event == MedicalEvent.HEAD_STRUCK || event == MedicalEvent.COUGHED || event == MedicalEvent.NODDED_OFF || event == MedicalEvent.MALPRACTICE) return;
         add(player, Kind.EVENT, text("event." + event.name().toLowerCase(Locale.ROOT)), MedicalRecord.vitals(state));
     }
 

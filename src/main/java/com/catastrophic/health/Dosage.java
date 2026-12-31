@@ -61,6 +61,11 @@ public record Dosage(float least, float most, float minutes, String unit) {
             case CIPROFLOXACIN -> new Dosage(1, 1, 8, "tablet");
             case DOXYCYCLINE -> new Dosage(1, 1, 12, "tablet");
             case CHARCOAL -> new Dosage(1, 2, 2, "spoon");
+            case GLUCOSE -> new Dosage(1, 3, 1, "tablet");
+            case SUPPLEMENTS -> new Dosage(1, 1, 10, "tablet");
+            case CHAMOMILE_TEA -> new Dosage(1, 2, 5, "cup");
+            case MEADOWSWEET_TEA -> new Dosage(1, 1, 5, "cup");
+            case THYME_SYRUP -> new Dosage(1, 2, 3, "spoon");
             case SALINE -> new Dosage(1, 1, 5, "bag");
             case BLOOD_BAG -> new Dosage(1, 1, 3, "bag");
             default -> null;

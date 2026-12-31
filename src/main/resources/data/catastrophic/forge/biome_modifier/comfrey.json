@@ -1,0 +1,6 @@
+{
+  "type": "forge:add_features",
+  "biomes": "#catastrophic:has_comfrey",
+  "features": "catastrophic:comfrey",
+  "step": "vegetal_decoration"
+}

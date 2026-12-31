@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "SSS",
+    " W ",
+    "SSS"
+  ],
+  "key": {
+    "S": {
+      "item": "minecraft:string"
+    },
+    "W": {
+      "item": "catastrophic:beeswax"
+    }
+  },
+  "result": {
+    "item": "catastrophic:silk_thread",
+    "count": 4
+  }
+}

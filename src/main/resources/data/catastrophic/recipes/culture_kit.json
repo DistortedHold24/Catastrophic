@@ -2,13 +2,16 @@
   "type": "minecraft:crafting_shaped",
   "category": "misc",
   "pattern": [
-    "S  ",
+    "S L",
     "GUG",
     "GGG"
   ],
   "key": {
     "S": {
       "item": "minecraft:stick"
+    },
+    "L": {
+      "item": "catastrophic:lens"
     },
     "G": {
       "item": "minecraft:glass_pane"

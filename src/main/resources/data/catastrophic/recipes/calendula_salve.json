@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "CC",
+    "MW",
+    "CC"
+  ],
+  "key": {
+    "C": {
+      "item": "catastrophic:calendula"
+    },
+    "M": {
+      "item": "catastrophic:mortar_and_pestle"
+    },
+    "W": {
+      "item": "catastrophic:beeswax"
+    }
+  },
+  "result": {
+    "item": "catastrophic:calendula_salve",
+    "count": 1
+  }
+}

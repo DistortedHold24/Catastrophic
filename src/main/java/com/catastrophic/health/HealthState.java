@@ -96,6 +96,8 @@ public final class HealthState {
     public float pneumonia;
     /** Water in the body, 0 to 100. Everything that costs strength costs water. */
     public float hydration = 100;
+    /** What is left of what food is made of, 0 to 100. */
+    private final float[] nutrients = new float[Nutrient.ALL.length];
     /** How far each illness has come, and how well the body knows it, 0 to 100. */
     private final float[] illness = new float[Illness.ALL.length];
     private final float[] antibodies = new float[Illness.ALL.length];
@@ -162,6 +164,7 @@ public final class HealthState {
     public HealthState() {
         for (int i = 0; i < limbs.length; i++) limbs[i] = new LimbState();
         Arrays.fill(organs, 100);
+        Arrays.fill(nutrients, Nutrient.USUAL);
     }
 
     public LimbState[] limbs() {
@@ -212,7 +215,7 @@ public final class HealthState {
 
     /** How well blood clots, 1 being normal. A cold body and a bad liver both ruin it. */
     public float clotting() {
-        return Mth.clamp(1 + viscosity / 60 + drug(Drug.TRANEXAMIC_ACID) / 80, 0.1F, 2.5F) * (0.4F + 0.6F * organ(Organ.LIVER) / 100)
+        return Mth.clamp(1 + viscosity / 60 + drug(Drug.TRANEXAMIC_ACID) / 80, 0.1F, 2.5F) * (1 - 0.5F * lacking(Nutrient.VITAMIN_C)) * (0.4F + 0.6F * organ(Organ.LIVER) / 100)
                 * Mth.clamp((temperature - 30) / 5, 0.3F, 1);
     }
 
@@ -259,6 +262,21 @@ public final class HealthState {
     /** What the missing water does, from 0 at a good half to 1 when nothing is left. */
     public float dry() {
         return Mth.clamp((55 - hydration) / 55 * Config.of(Config.DEHYDRATION), 0, 1);
+    }
+
+    public float nutrient(Nutrient which) {
+        return nutrients[which.ordinal()];
+    }
+
+    /** Something with sugar in it is the answer to shaking hands, however little it is. */
+    public void feed(Nutrient which, float amount) {
+        nutrients[which.ordinal()] = Mth.clamp(nutrients[which.ordinal()] + amount, 0, 100);
+        if (which == Nutrient.SUGAR && amount >= 5 && episode == Episode.LOW_SUGAR) grip = 120; // It pulls once more before it ends.
+    }
+
+    /** What too little of it does, from 0 at a third to 1 when nothing is left. */
+    public float lacking(Nutrient which) {
+        return Config.NUTRITION.get() <= 0 ? 0 : Mth.clamp((35 - nutrient(which)) / 35, 0, 1);
     }
 
     public void drink(float amount) {
@@ -688,16 +706,16 @@ public final class HealthState {
         return Mth.clamp(1 - Math.max(0, 35 - temperature) * 0.07F - Math.max(0, temperature - 39.5F) * 0.1F, 0.4F, 1);
     }
 
-    /** What a psychedelic leaves of every movement. Fear takes far more than the drug alone. */
+    /** What a psychedelic and an empty body leave of every movement. Fear takes far more than the drug alone. */
     private float strength() {
-        return 1 - 0.12F * influence() - 0.33F * dread();
+        return (1 - 0.12F * influence() - 0.33F * dread()) * (1 - 0.25F * lacking(Nutrient.SUGAR)) * (1 - 0.15F * lacking(Nutrient.PROTEIN)) * (1 - 0.15F * lacking(Nutrient.IRON));
     }
 
     /** How much this person's hands shake, 0 to 1. */
     public float tremor() {
         return Mth.clamp(pain * 0.005F + brain.cte * 0.005F + brain.concussion * 0.004F + (inWithdrawal() ? 0.35F : 0) + dread() * 0.25F
                 + drug(Drug.EPINEPHRINE) * 0.003F + (100 - consciousness) * 0.004F + Mth.clamp(35.5F - temperature, 0, 3) * 0.12F
-                + brain.lobe(Lobe.CEREBELLUM) * 0.005F + Math.max(0, 35 - vigor()) * 0.006F + brain.delirium * 0.003F
+                + brain.lobe(Lobe.CEREBELLUM) * 0.005F + Math.max(0, 35 - vigor()) * 0.006F + lacking(Nutrient.SUGAR) * 0.3F + brain.delirium * 0.003F
                 + overdose(Drug.HALOPERIDOL) * 0.6F - Math.min(0.2F, drug(Drug.DIAZEPAM) * 0.003F), 0, 1);
     }
 
@@ -841,6 +859,9 @@ public final class HealthState {
         tag.putFloat("hardship", hardship);
         tag.putFloat("wet", wet);
         tag.putFloat("hydration", hydration);
+        CompoundTag meals = new CompoundTag();
+        for (Nutrient each : Nutrient.ALL) meals.putFloat(each.name(), nutrient(each));
+        tag.put("nutrients", meals);
         CompoundTag illnesses = new CompoundTag(), defences = new CompoundTag();
         for (Illness each : Illness.ALL) {
             if (illness(each) > 0) illnesses.putFloat(each.name(), illness(each));
@@ -894,6 +915,7 @@ public final class HealthState {
             for (Drug drug : Drug.ALL) if (drug.name().equals(one.getString("drug"))) sources.put(treatment, new Source(drug, one.getFloat("weight")));
         }
         brain.load(tag.getCompound("brain"));
+        for (Nutrient each : Nutrient.ALL) nutrients[each.ordinal()] = tag.contains("nutrients") ? tag.getCompound("nutrients").getFloat(each.name()) : Nutrient.USUAL;
         blood = tag.getFloat("blood");
         viscosity = tag.getFloat("viscosity");
         internalBleed = tag.getFloat("internalBleed");

@@ -23,7 +23,7 @@
       "item": "minecraft:iron_block"
     },
     "R": {
-      "item": "minecraft:redstone_block"
+      "item": "catastrophic:battery"
     }
   },
   "result": {

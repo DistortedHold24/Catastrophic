@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "F F",
+    "FMF",
+    "RRR"
+  ],
+  "key": {
+    "F": {
+      "item": "catastrophic:comfrey"
+    },
+    "M": {
+      "item": "catastrophic:mortar_and_pestle"
+    },
+    "R": {
+      "item": "catastrophic:ripped_dressing"
+    }
+  },
+  "result": {
+    "item": "catastrophic:comfrey_poultice",
+    "count": 2
+  }
+}

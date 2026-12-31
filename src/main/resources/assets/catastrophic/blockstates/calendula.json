@@ -1,0 +1,44 @@
+{
+  "variants": {
+    "age=0": [
+      {
+        "model": "catastrophic:block/calendula_0",
+        "y": 0
+      },
+      {
+        "model": "catastrophic:block/calendula_0",
+        "y": 90
+      }
+    ],
+    "age=1": [
+      {
+        "model": "catastrophic:block/calendula_1",
+        "y": 0
+      },
+      {
+        "model": "catastrophic:block/calendula_1",
+        "y": 90
+      }
+    ],
+    "age=2": [
+      {
+        "model": "catastrophic:block/calendula_2",
+        "y": 0
+      },
+      {
+        "model": "catastrophic:block/calendula_2",
+        "y": 90
+      }
+    ],
+    "age=3": [
+      {
+        "model": "catastrophic:block/calendula_3",
+        "y": 0
+      },
+      {
+        "model": "catastrophic:block/calendula_3",
+        "y": 90
+      }
+    ]
+  }
+}

@@ -1,0 +1,6 @@
+{
+  "type": "forge:add_features",
+  "biomes": "#catastrophic:has_yarrow",
+  "features": "catastrophic:yarrow",
+  "step": "vegetal_decoration"
+}

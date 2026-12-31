@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "AP ",
+    "PPP",
+    " P "
+  ],
+  "key": {
+    "A": {
+      "tag": "forge:gems/amethyst"
+    },
+    "P": {
+      "item": "minecraft:glass_pane"
+    }
+  },
+  "result": {
+    "item": "catastrophic:lens",
+    "count": 2
+  }
+}

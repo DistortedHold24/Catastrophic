@@ -13,7 +13,7 @@
       "item": "minecraft:bone_meal"
     },
     "B": {
-      "item": "minecraft:glass_bottle"
+      "item": "catastrophic:dropper_bottle"
     }
   },
   "result": {

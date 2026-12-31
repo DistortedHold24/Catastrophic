@@ -2,6 +2,7 @@ package com.catastrophic.item;
 
 import com.catastrophic.Catastrophic;
 import com.catastrophic.health.Treatment;
+import com.catastrophic.world.ModPlants;
 import java.util.EnumMap;
 import java.util.LinkedHashMap;
 import java.util.List;
@@ -28,11 +29,16 @@ public final class ModItems {
     /** What the rest is made of. All but the last two come from a table, those grow in the wild. */
     public static final Map<String, RegistryObject<Item>> PARTS = new LinkedHashMap<>();
 
+    /** What a garden gives. Each is its own seed. */
+    public static final Map<String, RegistryObject<Item>> HERBS = new LinkedHashMap<>();
+
     static {
+        for (String herb : List.of("yarrow", "calendula", "chamomile", "meadowsweet", "comfrey", "thyme")) HERBS.put(herb, ITEMS.register(herb, () -> new HerbItem(ModPlants.HERBS.get(herb).get())));
+        PARTS.put("mortar_and_pestle", ITEMS.register("mortar_and_pestle", MortarItem::new));
         for (String part : List.of("surgical_steel", "needle", "empty_vial", "tablet_binder", "blister_pack", "pill_bottle", "gauze", "rubber_tubing", "circuit_board", "electrode",
-                "ethanol", "reagent", "mold_culture", "ergot", "chacruna_leaves", "caapi_vine")) PARTS.put(part, ITEMS.register(part, () -> new ToolItem(new Item.Properties())));
+                "beeswax", "silk_thread", "tea_bag", "dropper_bottle", "lens", "battery", "buckle", "ethanol", "reagent", "mold_culture", "ergot", "chacruna_leaves", "caapi_vine")) PARTS.put(part, ITEMS.register(part, () -> new ToolItem(new Item.Properties())));
         for (Treatment treatment : Treatment.ALL) {
-            if (treatment.byHand()) continue;
+            if (!treatment.hasItem()) continue;
             int uses = uses(treatment);
             BY_TREATMENT.put(treatment, ITEMS.register(treatment.name().toLowerCase(Locale.ROOT), () -> new MedicalItem(treatment,
                     uses > 1 ? new Item.Properties().durability(uses) : new Item.Properties().stacksTo(16))));
@@ -45,6 +51,7 @@ public final class ModItems {
                     output.accept(SYRINGE.get());
                     output.accept(MEDICAL_MANUAL.get());
                     BY_TREATMENT.values().forEach(item -> output.accept(item.get()));
+                    HERBS.values().forEach(item -> output.accept(item.get()));
                     PARTS.values().forEach(item -> output.accept(item.get()));
                 })
                 .build());
@@ -62,8 +69,8 @@ public final class ModItems {
             case SUTURE, BURN_GEL -> 4;
             case ANTISEPTIC, TREPAN -> 6;
             case CODEINE, ASPIRIN, MELATONIN, AMPHETAMINE, OSELTAMIVIR, ALBENDAZOLE, QUININE, AMOXICILLIN, DOXYCYCLINE, CIPROFLOXACIN, IBUPROFEN, PARACETAMOL, ANTIHISTAMINE, CAFFEINE, CHARCOAL, DEFIBRILLATOR, AED,
-                    NAPROXEN, GABAPENTIN, SUMATRIPTAN, ONDANSETRON, NITROGLYCERIN, MODAFINIL, SALBUTAMOL -> 8;
-            case HEMOSTATIC_POWDER, CULTURE_KIT, EYE_WASH -> 5;
+                    NAPROXEN, GABAPENTIN, SUMATRIPTAN, ONDANSETRON, NITROGLYCERIN, MODAFINIL, SALBUTAMOL, GLUCOSE, SUPPLEMENTS -> 8;
+            case HEMOSTATIC_POWDER, CULTURE_KIT, EYE_WASH, THYME_SYRUP, CALENDULA_SALVE -> 5;
             case NEUROSTIMULATOR -> 12;
             case FORCEPS -> 32;
             case JOINT_WRENCH -> 64;

@@ -20,7 +20,7 @@ import static com.catastrophic.health.Treatment.*;
  */
 public final class MedicalManualItem extends ToolItem {
     /** Chapters of instructions, as the last part of a text key. */
-    public static final List<String> INSTRUCTIONS = List.of("start", "reading", "order", "organs", "bleeding", "breath", "pressure", "water", "temperature", "wounds", "illness", "mind", "crises", "doses", "parts", "limbs", "days");
+    public static final List<String> INSTRUCTIONS = List.of("start", "reading", "order", "organs", "bleeding", "breath", "pressure", "water", "food", "temperature", "wounds", "improvise", "illness", "mind", "crises", "doses", "parts", "garden", "limbs", "days");
     /** Things that are used and not taken, by the names of their items. */
     public static final List<String> EQUIPMENT = List.of("vital_monitor", "syringe", "splint", "suture", "forceps", "joint_wrench", "culture_kit", "aed", "chest_drain", "defibrillator", "surgical_saw",
             "prosthesis", "airway_tube", "trepan", "neurostimulator", "surgical_kit", "heart_lung_machine");
@@ -29,7 +29,7 @@ public final class MedicalManualItem extends ToolItem {
             Minigame.AED, Minigame.TRANSFUSE, Minigame.DRAIN, Minigame.DEFIBRILLATE, Minigame.SAW, Minigame.PROSTHESIS, Minigame.INTUBATE, Minigame.DIAGNOSE, Minigame.TREPAN, Minigame.NEUROSTIMULATE,
             Minigame.SURGERY, Minigame.PERFUSE);
     /** Opiates and psychedelics are not in it. They are no medicine in the eyes of whoever wrote this. */
-    public static final List<Treatment> MEDICINES = List.of(RIPPED_DRESSING, STERILE_DRESSING, TOURNIQUET, ANTISEPTIC, REHYDRATION_SALTS, CHARCOAL, PARACETAMOL, IBUPROFEN, ASPIRIN, HEMOSTATIC_POWDER,
+    public static final List<Treatment> MEDICINES = List.of(RIPPED_DRESSING, STERILE_DRESSING, TOURNIQUET, ANTISEPTIC, REHYDRATION_SALTS, GLUCOSE, YARROW_POULTICE, CALENDULA_SALVE, CHAMOMILE_TEA, MEADOWSWEET_TEA, SUPPLEMENTS, COMFREY_POULTICE, THYME_SYRUP, CHARCOAL, PARACETAMOL, IBUPROFEN, ASPIRIN, HEMOSTATIC_POWDER,
             ICE_PACK, BURN_GEL, BRUISE_KIT, EMERGENCY_BLANKET, EYE_WASH, NAPROXEN, LIDOCAINE_PATCH, CAFFEINE, MELATONIN, ANTIHISTAMINE, ONDANSETRON, SALBUTAMOL, NITROUS_OXIDE, SUMATRIPTAN, METAMIZOLE, SALINE, BLOOD_BAG, AMOXICILLIN, DOXYCYCLINE, CIPROFLOXACIN, CEFTRIAXONE, VANCOMYCIN,
             EPINEPHRINE, NALOXONE, PROCOAGULANT, TRANEXAMIC_ACID, STREPTOKINASE, LIDOCAINE, KETOROLAC, GABAPENTIN, NITROGLYCERIN, DIAZEPAM, LEVETIRACETAM, FUROSEMIDE, OSELTAMIVIR, ALBENDAZOLE, QUININE, IMMUNOGLOBULIN, ATROPINE, AMIODARONE, MANNITOL, HALOPERIDOL, DEXAMETHASONE,
             LABETALOL, NOREPINEPHRINE, DEXMEDETOMIDINE, KETAMINE, MODAFINIL, AMPHETAMINE, MEROPENEM, AMPHOTERICIN, PROPOFOL);

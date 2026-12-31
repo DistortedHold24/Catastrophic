@@ -49,7 +49,7 @@ awareness, shock, toxins, immunity, sepsis, drug levels, opioid dependence, and 
 - **Drowning:** once the air is used up, water runs into the lungs, slowly while the throat is locked, fast in someone unconscious. On land it is
   coughed up, or pushed out by compressions. Minutes later the washed out lungs weep (edema), and what was in the water can start pneumonia,
   which feeds fever and sepsis and answers to the antibiotics for water germs.
-- **No sleep** (`HealthState.awake`): from 2.25 days heavy eyes, blur and yawns. From 3.5 seconds of sleep on one's feet, stress, weak immunity. From 5
+- **No sleep** (`HealthState.awake`): from 2.25 days heavy eyes, blur and yawns. From 3.5 the eyes fall shut for a second or two (`Physiology.nod`, `HudOverlay.eyelids`), stress, weak immunity. From 5
   delirium, hallucinations and lost memory. From 7 seizures. From 8.5 the heart stumbles, from 9 the brain dies, by day 11 at the latest.
 - **Water** (`HealthState.hydration`): leaves with breath, and faster with work, heat, fever, vomiting and blood. Below about half it weakens
   strength, immunity and pressure by degrees, then thickens the blood, then takes the kidneys and the mind. The drops above the hunger bar show it.
@@ -115,10 +115,13 @@ Minigame margins follow it too, but less.
 The first three days of a world are milder: on Easy they begin at 35% of its difficulty, on Normal at 45%, on Hard at 60%, in Hardcore at 75%. Each
 day is harder than the one before, and the fourth has all of it.
 
+- **Food** (`Nutrient`, `item/Nutrition`): sugar is burned by work, protein, iron and vitamin C by days. What each food holds is in the tags `catastrophic:nutrition/...`, how much follows from how filling it is.
+  Without sugar the hands shake and the head goes light, without protein nothing heals and strength fades, without iron the blood is not made again, without vitamin C gums bleed and wounds open. `body.nutrition` sets how fast.
+
 ## Surroundings
 
 `Climate` reads the place around a player. Biome, time of day, height, depth, shade, rain, water, fire and clothes move the body's temperature, and with Serene Seasons the time of year does too. Wet
-clothes cool for a while after the water. The further from comfortable, the faster it goes (`Climate.push`): naked on a snowy plain 35 degrees are reached in two minutes, in leather not at all by day. High up, deep underground and in the Nether there is less oxygen in the air: breathing gets faster, and
+clothes cool for a while after the water. The further from comfortable, the faster it goes (`Climate.push`): naked on a snowy plain it is a matter of minutes, in leather it is bearable by day. Whatever works with heat warms (`Climate.warmthOf`, and the block tag `catastrophic:heat_sources` for other mods), except torches. High up, deep underground and in the Nether there is less oxygen in the air: breathing gets faster, and
 above a certain height that is no longer enough.
 
 ## Ways to die
@@ -192,6 +195,12 @@ it into some chests of villages, pillager outposts and woodland mansions.
 where it hangs from leaves or grows beside the bark and looks different in each place. They are drawn like vanilla plants, in `tools/plant_art.py`.
 **Parts** (`ModItems.PARTS`): what medicine is built from, such as surgical steel, needles, vials and circuit boards.
 
+**Making do** (`item/Improvised`). Ordinary things stand in for medical ones when those are not in the bag. How good they are follows from the thing, its wear, the rain and what else is carried: string for a splint,
+a stick to twist a strap. The minigame stays the same, the result is multiplied by it, and dirt comes with it. The tray shows what fits the chosen part. `body.improvisation` sets how good, 0 turns it off. Other mods and packs
+can add belts and spirits through the item tags `catastrophic:improvised/belts` and `catastrophic:improvised/spirits`.
+
+**Herbs** (`world/HerbPlant`). Six of them grow wild and can be sown with a sprig of themselves. What is made of them is weaker than a drug, and its strength differs each time (`Treatment.sprig`).
+
 ## What the player sees
 
 - **Vital Monitor:** worn in its own slot above the off hand. Without it, treating someone shows only their skin, open wounds and
@@ -234,8 +243,8 @@ where it hangs from leaves or grows beside the bark and looks different in each 
   while they hallucinate, and only names while their head is not clear. It speaks last, so this counts for add-ons such as **Jade Addons** as well. Only the server can switch this off (`[jade]` in its config).
 - **Curios** (`compat/Curio`): the monitor can also be worn as a bracelet.
 - **AppleSkin** draws its saturation and hunger preview as always, and the drops blink for the water in the food at hand (`HudOverlay.hydration`). Without it the
-  tooltips still show the water (`DropsTooltip`, `item/Hydration`). A forgotten item shows neither, and a bar that is hidden gives nothing away.
-- **Serene Seasons** (`compat/Seasons`): the air is up to 7 degrees warmer in midsummer and 15 colder in midwinter, in small steps every day. Tropical places have a hot dry
+  tooltips still show the water (`DropsTooltip`, `item/Hydration`). What a food is made of stands below its hunger preview (`NutrientTooltip`). A forgotten item shows neither, and a bar that is hidden gives nothing away.
+- **Serene Seasons** (`compat/Seasons`): the air is up to 6 degrees warmer in midsummer and 10 colder in midwinter, in small steps every day. Tropical places have a hot dry
   and a cool wet season. That reaches everything `Climate.ambient` does: cold, heat, thirst, drying. Flu spreads more in winter, malaria not at all. `body.seasons` sets how much.
 - **What Are They Up To** needs nothing: the panel, minigames and the manual are screens like any other to it.
 - **PlayerRevive and Cold Sweat** change the same things. Forge refuses to start with them, on purpose, until both are supported.
@@ -245,3 +254,5 @@ where it hangs from leaves or grows beside the bark and looks different in each 
 ## Not in the mod yet
 
 Radiation.
+
+What single creatures do to a body besides the wound: blast lung, venom, burst eardrums. The place for it is there (`server/Signatures`), and other mods can use it already: a signature is registered for an entity type and called after every wound that creature makes.

@@ -24,7 +24,7 @@ public final class Config {
     public static final ForgeConfigSpec.DoubleValue MARGIN, MALPRACTICE;
 
     public static final ForgeConfigSpec.DoubleValue BLEEDING, PAIN, BRAIN_INJURY, BLOOD_PRESSURE, REVIVAL;
-    public static final ForgeConfigSpec.DoubleValue WEATHER, SEASONS, THIN_AIR, THIRST, DEHYDRATION, SLEEPINESS;
+    public static final ForgeConfigSpec.DoubleValue WEATHER, SEASONS, THIN_AIR, THIRST, DEHYDRATION, NUTRITION, SLEEPINESS, IMPROVISATION;
     public static final ForgeConfigSpec.DoubleValue WOUND_INFECTION, INFECTION_SPEED, ILLNESS, ILLNESS_SPEED;
     public static final ForgeConfigSpec.BooleanValue SPREADING;
     public static final ForgeConfigSpec.BooleanValue WANDERING, STRAYING;
@@ -74,7 +74,9 @@ public final class Config {
         THIN_AIR = times("thinAir", "How much air is missing at a height and in other dimensions. 0 turns it off.");
         THIRST = times("thirst", "How fast the body loses water. 0 turns thirst off.");
         DEHYDRATION = times("dehydration", "How much missing water harms the body.");
+        NUTRITION = times("nutrition", "How fast the body uses up the sugar, protein, iron and vitamin C from food. 0 turns nutrition off.");
         SLEEPINESS = times("sleepiness", "How fast sleeplessness adds up. 0 turns it off.");
+        IMPROVISATION = times("improvisation", "How good ordinary things are when they stand in for medical ones: a belt, a stick, honey. 0 turns it off.");
         BUILDER.pop().push("infections");
         WOUND_INFECTION = times("woundInfection", "How likely open wounds, frostbite and dead tissue become infected. 0 turns it off.");
         INFECTION_SPEED = times("infectionSpeed", "How fast an infected wound gets worse. At 1 it takes days.");

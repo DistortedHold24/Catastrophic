@@ -3,6 +3,7 @@ package com.catastrophic.gametest;
 import com.catastrophic.Catastrophic;
 import com.catastrophic.ClientConfig;
 import com.catastrophic.client.BodyRenderer;
+import com.catastrophic.client.Forgetting;
 import com.catastrophic.client.HealthScreen;
 import com.catastrophic.client.ManualScreen;
 import com.catastrophic.client.Memories;
@@ -67,6 +68,8 @@ import net.minecraftforge.api.distmarker.Dist;
 import net.minecraftforge.event.TickEvent;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
 import net.minecraftforge.fml.common.Mod;
+import org.lwjgl.opengl.GL11;
+import org.lwjgl.opengl.GL30;
 import org.slf4j.Logger;
 
 /** Opens every screen in a throwaway world, saves screenshots and quits: ./gradlew runClient -Pshowcase */
@@ -101,7 +104,7 @@ final class Showcase {
     private static int current = -1;
     private static int waited;
     private static boolean loading;
-    private static int clock, pictures;
+    private static int clock, pictures, handsOf = -1;
     private static long spent;
 
     private Showcase() {}
@@ -184,6 +187,22 @@ final class Showcase {
         if (!move.confirm() && last.confirm()) screen.keyReleased(InputConstants.KEY_SPACE, 0, 0);
         if (move.wheel() != 0) screen.mouseScrolled(at[0], at[1], move.wheel());
         last = move;
+    }
+
+    /** Hands are drawn on an empty depth buffer. Whatever is left in it cuts pieces out of them. */
+    @SubscribeEvent
+    static void hands(net.minecraftforge.client.event.RenderHandEvent event) {
+        if (WANTED == null || steps == null || current < 0 || !wanted(steps.get(current).picture) || handsOf == current) return;
+        if (waited < 20) return;
+        handsOf = current;
+        float[] depth = new float[1];
+        var main = Minecraft.getInstance().getMainRenderTarget();
+        int read = GL11.glGetInteger(GL30.GL_READ_FRAMEBUFFER_BINDING);
+        GL30.glBindFramebuffer(GL30.GL_READ_FRAMEBUFFER, main.frameBufferId);
+        GL11.glReadPixels(main.width / 2, 4, 1, 1, GL11.GL_DEPTH_COMPONENT, GL11.GL_FLOAT, depth);
+        GL30.glBindFramebuffer(GL30.GL_READ_FRAMEBUFFER, read);
+        LOGGER.info("SHOWCASE hands judged {} in {}: depth {}, written {}, canvas {} of {}", depth[0] < 1 ? "WRONG" : "right", steps.get(current).picture, depth[0],
+                GL11.glGetBoolean(GL11.GL_DEPTH_WRITEMASK), GL11.glGetInteger(GL30.GL_DRAW_FRAMEBUFFER_BINDING), main.frameBufferId);
     }
 
     /** The first and the last to hear of the finished interface stand on both sides of the picture's shader. */
@@ -361,8 +380,16 @@ final class Showcase {
             });
             for (int i = 0; i < 6; i++) Phantoms.appear(minecraft.player);
         }));
+        steps.add(new Step("14_mind_nod", 3, () -> Vfx.show(minecraft.player.getId(), Network.Effect.NOD, BodyPart.HEAD)));
+        steps.add(new Step("14_mind_nod_shut", 9, () -> {}));
         steps.add(new Step("14_mind_dissolve", 8, () -> Vfx.dissolve(minecraft.player)));
         steps.add(new Step("14_mind_forgotten", 14, () -> minecraft.setScreen(new InventoryScreen(minecraft.player))));
+        steps.add(new Step("14_mind_forgotten_carried", 14, () -> {
+            for (int slot = 9; slot < 36 && minecraft.player.inventoryMenu.getCarried().isEmpty(); slot++) {
+                ItemStack stack = minecraft.player.getInventory().getItem(slot);
+                if (Forgetting.faceless(stack)) minecraft.player.inventoryMenu.setCarried(stack.copyWithCount(3));
+            }
+        }));
         steps.add(new Step("14_mind_flashback", 100, () -> minecraft.setScreen(null)));
         steps.add(new Step("14_mind_flashback_a", 14, () -> {
             Perception.force();
@@ -441,6 +468,34 @@ final class Showcase {
             panel(minecraft, BodyPart.RIGHT_UPPER_ARM, BodyRenderer.Layer.SKIN);
             ((HealthScreen) minecraft.screen).say(net.minecraft.network.chat.Component.translatable("screen.catastrophic.useless", Treatment.AED.label(), BodyPart.RIGHT_UPPER_ARM.label()));
         }));
+        // Nothing medical in the bag, and a broken arm that bleeds.
+        steps.add(new Step("02_panel_makeshift", 40, () -> {
+            onServer((player, s) -> {
+                kept.clear();
+                s.limb(BodyPart.LEFT_FOREARM).splint = s.limb(BodyPart.LEFT_FOREARM).tourniquet = false;
+                s.limb(BodyPart.LEFT_FOREARM).dressing = 0;
+                for (int i = 0; i < 36; i++) kept.add(player.getInventory().items.set(i, ItemStack.EMPTY));
+                for (var item : List.of(net.minecraft.world.item.Items.STICK, net.minecraft.world.item.Items.STRING, net.minecraft.world.item.Items.LEATHER, net.minecraft.world.item.Items.WHITE_WOOL,
+                        net.minecraft.world.item.Items.HONEY_BOTTLE, net.minecraft.world.item.Items.TORCH, net.minecraft.world.item.Items.SHEARS, net.minecraft.world.item.Items.IRON_AXE)) player.getInventory().add(new ItemStack(item, item.getDefaultInstance().isDamageableItem() ? 1 : 8));
+            });
+            HealthScreen panel = new HealthScreen(minecraft.player);
+            panel.show(BodyPart.LEFT_FOREARM, BodyRenderer.Layer.SKIN);
+            minecraft.setScreen(new Screen(Component.empty()) {
+                @Override
+                protected void init() {
+                    panel.init(minecraft, width, height);
+                }
+
+                @Override
+                public void render(GuiGraphics g, int mouseX, int mouseY, float partialTick) {
+                    panel.render(g, width * 7 / 10, height * 62 / 100, partialTick);
+                }
+            });
+        }));
+        steps.add(new Step("02_panel_makeshift_gone", 5, () -> onServer((player, s) -> {
+            for (int i = 0; i < kept.size(); i++) player.getInventory().items.set(i, kept.get(i));
+        })));
+        steps.add(new Step("02_panel_again", 5, () -> panel(minecraft, BodyPart.RIGHT_UPPER_ARM, BodyRenderer.Layer.SKIN)));
         steps.add(new Step("03_after_antiseptic", 12, () -> {
             ((HealthScreen) minecraft.screen).show(HealthScreen.Page.VITALS);
             Network.requestTreatment(minecraft.player, BodyPart.LEFT_THIGH, Treatment.ANTISEPTIC);
@@ -521,9 +576,9 @@ final class Showcase {
             if (MinigameScreen.playing() instanceof com.catastrophic.procedure.DefibrillateProcedure game) game.pacing = true;
         }));
         // Name, experience, part, chapter, spread of the chapter.
-        Object[][] pages = {{"title", 400, -1, 0, 0}, {"contents", 5000, 0, -1, 0}, {"start", 5000, 0, 0, 0}, {"reading", 5000, 0, 1, 0}, {"organs", 5000, 0, 3, 0}, {"wounds", 5000, 0, 9, 0}, {"wounds_more", 5000, 0, 9, 1},
-                {"mind", 5000, 0, 11, 0}, {"doses", 5000, 0, 13, 0}, {"limbs", 5000, 0, 15, 0}, {"equipment", 5000, 1, -1, 0}, {"defibrillator", 5000, 1, 9, 0}, {"procedures", 5000, 2, -1, 0}, {"inject", 5000, 2, 3, 0},
-                {"diagnose", 5000, 2, 15, 0}, {"diagnose_more", 5000, 2, 15, 1}, {"medicines", 400, 3, -1, 0}, {"ibuprofen", 5000, 3, 7, 0}, {"vancomycin", 5000, 3, 31, 0}, {"epinephrine", 5000, 3, 32, 0}, {"sealed", 400, 3, 40, 0}};
+        Object[][] pages = {{"title", 400, -1, 0, 0}, {"contents", 5000, 0, -1, 0}, {"start", 5000, 0, 0, 0}, {"reading", 5000, 0, 1, 0}, {"organs", 5000, 0, 3, 0}, {"food", 5000, 0, 8, 0}, {"food_more", 5000, 0, 8, 1}, {"wounds", 5000, 0, 10, 0}, {"wounds_more", 5000, 0, 10, 1}, {"improvise", 5000, 0, 11, 0}, {"improvise_more", 5000, 0, 11, 1}, {"garden", 5000, 0, 17, 0}, {"garden_more", 5000, 0, 17, 1}, {"yarrow", 5000, 3, 6, 0},
+                {"mind", 5000, 0, 13, 0}, {"doses", 5000, 0, 15, 0}, {"limbs", 5000, 0, 18, 0}, {"equipment", 5000, 1, -1, 0}, {"defibrillator", 5000, 1, 9, 0}, {"procedures", 5000, 2, -1, 0}, {"inject", 5000, 2, 3, 0},
+                {"diagnose", 5000, 2, 15, 0}, {"diagnose_more", 5000, 2, 15, 1}, {"medicines", 400, 3, -1, 0}, {"ibuprofen", 5000, 3, 15, 0}, {"vancomycin", 5000, 3, 39, 0}, {"epinephrine", 5000, 3, 40, 0}, {"sealed", 400, 3, 48, 0}};
         for (Object[] page : pages) steps.add(new Step("40_manual_" + page[0], 14, () -> ManualScreen.open((int) page[1], (int) page[2], (int) page[3], (int) page[4])));
         steps.add(new Step("40_manual_parts", 14, () -> {
             var misfits = ManualScreen.misfits();
@@ -545,7 +600,7 @@ final class Showcase {
                 var usual = List.of(Blocks.BROWN_MUSHROOM, Blocks.DEAD_BUSH, Blocks.ALLIUM, Blocks.SWEET_BERRY_BUSH, Blocks.FERN);
                 int i = 0;
                 for (var plant : com.catastrophic.world.ModPlants.BLOCKS.getEntries()) {
-                    if (plant.get().defaultBlockState().hasProperty(BlockStateProperties.HANGING)) continue;
+                    if (plant.get().defaultBlockState().hasProperty(BlockStateProperties.HANGING) || com.catastrophic.world.ModPlants.HERBS.containsValue(plant)) continue;
                     BlockPos here = at.relative(side, i);
                     for (int row = 0; row < 3; row++) {
                         BlockPos each = here.relative(ahead, row);
@@ -556,6 +611,22 @@ final class Showcase {
                 }
             });
         }));
+        // A garden: every herb from the sprout to the flower.
+        steps.add(new Step("39_garden", 40, () -> onServer((player, s) -> {
+            clearAhead(player);
+            var level = player.serverLevel();
+            Direction ahead = player.getDirection(), side = ahead.getClockWise();
+            BlockPos at = player.blockPosition().relative(ahead, 2).relative(side, -3);
+            int i = 0;
+            for (var herb : com.catastrophic.world.ModPlants.HERBS.values()) {
+                for (int age = 0; age < 4; age++) {
+                    BlockPos each = at.relative(side, i).relative(ahead, age);
+                    level.setBlock(each.below(), Blocks.FARMLAND.defaultBlockState(), 2);
+                    level.setBlock(each, herb.get().defaultBlockState().setValue(BlockStateProperties.AGE_3, age), 2);
+                }
+                i++;
+            }
+        })));
         steps.add(new Step("39_plants_gone", 5, () -> onServer((player, s) -> clearAhead(player))));
         steps.add(new Step("39_trees", 40, () -> {
             minecraft.player.setXRot(-12);
@@ -581,6 +652,22 @@ final class Showcase {
             minecraft.options.hideGui = false;
             minecraft.player.setXRot(0);
             onServer((player, s) -> clearAhead(player));
+        }));
+        // Crouching with a snowball and a swollen arm: it goes on the arm, not through the air.
+        steps.add(new Step("41_crouch_before", 20, () -> {
+            minecraft.setScreen(null);
+            minecraft.options.keyShift.setDown(true);
+            onServer((player, s) -> {
+                s.load(new HealthState().save());
+                s.limb(BodyPart.LEFT_FOREARM).swelling = 60;
+                player.getInventory().setItem(player.getInventory().selected, new ItemStack(net.minecraft.world.item.Items.SNOWBALL, 8));
+            });
+        }));
+        steps.add(new Step("41_crouch", 20, () -> minecraft.gameMode.useItem(minecraft.player, net.minecraft.world.InteractionHand.MAIN_HAND)));
+        steps.add(new Step("41_crouch_after", 5, () -> {
+            if (wanted("41_crouch")) LOGGER.info("SHOWCASE crouching judged {}", minecraft.screen instanceof HealthScreen && minecraft.player.getMainHandItem().getCount() == 8 ? "right" : "WRONG");
+            minecraft.options.keyShift.setDown(false);
+            minecraft.setScreen(null);
         }));
         steps.add(new Step("41_thirst", 20, () -> {
             minecraft.setScreen(null);
@@ -700,6 +787,53 @@ final class Showcase {
             Trauma.sever(s, BodyPart.RIGHT_FOOT, 0);
             s.limb(BodyPart.RIGHT_FOOT).dressing = 0.8F;
         })));
+        steps.add(new Step("45_hand_wall", 40, () -> {
+            minecraft.options.setCameraType(CameraType.FIRST_PERSON);
+            minecraft.player.setXRot(40);
+            onServer((player, s) -> {
+                s.load(new HealthState().save());
+                player.setItemInHand(net.minecraft.world.InteractionHand.MAIN_HAND, ItemStack.EMPTY);
+                player.getInventory().selected = 0;
+                for (Direction side : Direction.Plane.HORIZONTAL) player.serverLevel().setBlockAndUpdate(player.blockPosition().relative(side), Blocks.STONE.defaultBlockState());
+            });
+        }));
+        steps.add(new Step("45_hand_bleeding", 60, () -> onServer((player, s) -> {
+            s.limb(BodyPart.LEFT_FOREARM).bleed = 1.4F;
+            s.limb(BodyPart.LEFT_FOREARM).skin = 20;
+        })));
+        steps.add(new Step("45_hand_cold", 60, () -> onServer((player, s) -> {
+            s.load(new HealthState().save());
+            s.temperature = 34;
+        })));
+        steps.add(new Step("45_hand_concussed", 40, () -> onServer((player, s) -> {
+            s.load(new HealthState().save());
+            s.brain.concussion = 80;
+        })));
+        steps.add(new Step("45_hand_fallen", 40, () -> onServer((player, s) -> {
+            s.load(new HealthState().save());
+            s.sprawled = 8;
+        })));
+        if (net.minecraftforge.fml.ModList.get().isLoaded("oculus")) steps.add(new Step("45_hand_reloaded", 40, () -> {
+            try {
+                Class.forName("net.irisshaders.iris.Iris").getMethod("reload").invoke(null);
+            } catch (ReflectiveOperationException e) {
+                throw new IllegalStateException(e);
+            }
+        }));
+        steps.add(new Step("45_hand_weather", 60, () -> onServer((player, s) -> player.serverLevel().setWeatherParameters(0, 6000, true, false))));
+        steps.add(new Step("45_hand_water", 60, () -> onServer((player, s) -> flood(player, true))));
+        steps.add(new Step("45_hand_night", 60, () -> onServer((player, s) -> {
+            flood(player, false);
+            player.serverLevel().setWeatherParameters(6000, 0, false, false);
+            player.serverLevel().setDayTime(18000);
+        })));
+        steps.add(new Step("45_hand_gone", 2, () -> {
+            minecraft.player.setXRot(0);
+            onServer((player, s) -> {
+                s.load(new HealthState().save());
+                for (Direction side : Direction.Plane.HORIZONTAL) player.serverLevel().setBlockAndUpdate(player.blockPosition().relative(side), Blocks.AIR.defaultBlockState());
+            });
+        }));
         steps.add(new Step("42_first_person", 30, () -> minecraft.options.setCameraType(CameraType.FIRST_PERSON)));
         if (net.minecraftforge.fml.ModList.get().isLoaded("jade")) {
             steps.add(new Step("43_jade", 40, () -> {
@@ -840,6 +974,8 @@ final class Showcase {
             throw new IllegalStateException(e);
         }
     }
+
+    private static final List<ItemStack> kept = new ArrayList<>();
 
     /** What the tooltips of food and drink say about water. */
     private static void foods(Minecraft minecraft) {

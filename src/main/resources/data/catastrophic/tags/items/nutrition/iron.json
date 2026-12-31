@@ -1,0 +1,31 @@
+{
+  "values": [
+    "minecraft:beef",
+    "minecraft:cooked_beef",
+    "minecraft:mutton",
+    "minecraft:cooked_mutton",
+    "minecraft:porkchop",
+    "minecraft:cooked_porkchop",
+    "minecraft:rabbit_stew",
+    "minecraft:mushroom_stew",
+    "minecraft:dried_kelp",
+    "minecraft:golden_apple",
+    "minecraft:enchanted_golden_apple",
+    "minecraft:golden_carrot",
+    "minecraft:cooked_salmon",
+    "minecraft:beetroot_soup",
+    "minecraft:bread",
+    {
+      "id": "#forge:cooked_beef",
+      "required": false
+    },
+    {
+      "id": "#forge:raw_beef",
+      "required": false
+    },
+    {
+      "id": "#forge:nuts",
+      "required": false
+    }
+  ]
+}

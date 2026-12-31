@@ -4,6 +4,7 @@ import com.catastrophic.Catastrophic;
 import com.catastrophic.Config;
 import com.catastrophic.health.Hardship;
 import com.catastrophic.item.Hydration;
+import com.catastrophic.item.Nutrition;
 import com.mojang.datafixers.util.Either;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.Font;
@@ -46,6 +47,7 @@ record DropsTooltip(int halves) implements TooltipComponent, ClientTooltipCompon
         @SubscribeEvent
         static void register(RegisterClientTooltipComponentFactoriesEvent event) {
             event.register(DropsTooltip.class, drops -> drops);
+            event.register(NutrientTooltip.class, nutrients -> nutrients);
         }
     }
 
@@ -54,9 +56,11 @@ record DropsTooltip(int halves) implements TooltipComponent, ClientTooltipCompon
         @SubscribeEvent(priority = EventPriority.LOW)
         static void gather(RenderTooltipEvent.GatherComponents event) {
             Minecraft minecraft = Minecraft.getInstance();
-            if (minecraft.level == null || Hardship.off(minecraft.level) || Config.THIRST.get() <= 0) return;
+            if (minecraft.level == null || Hardship.off(minecraft.level)) return;
+            var nutrients = Nutrition.of(event.getItemStack());
+            if (!nutrients.isEmpty() && Config.NUTRITION.get() > 0) event.getTooltipElements().add(Either.right(new NutrientTooltip(nutrients)));
             float water = Hydration.of(event.getItemStack());
-            if (water != 0) event.getTooltipElements().add(Either.right(new DropsTooltip((int) Math.signum(water) * Mth.ceil(Math.abs(water) / 5))));
+            if (water != 0 && Config.THIRST.get() > 0) event.getTooltipElements().add(Either.right(new DropsTooltip((int) Math.signum(water) * Mth.ceil(Math.abs(water) / 5))));
         }
     }
 }

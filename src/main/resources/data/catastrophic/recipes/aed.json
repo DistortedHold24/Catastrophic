@@ -20,7 +20,7 @@
       "item": "catastrophic:defibrillator"
     },
     "I": {
-      "tag": "forge:ingots/iron"
+      "item": "catastrophic:battery"
     }
   },
   "result": {

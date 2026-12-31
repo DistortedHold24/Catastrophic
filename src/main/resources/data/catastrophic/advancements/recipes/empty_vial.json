@@ -6,7 +6,9 @@
       "conditions": {
         "items": [
           {
-            "tag": "forge:nuggets/iron"
+            "items": [
+              "minecraft:glass_pane"
+            ]
           }
         ]
       }

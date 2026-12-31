@@ -10,6 +10,7 @@ import com.catastrophic.health.HealthState;
 import com.catastrophic.health.Illness;
 import com.catastrophic.item.Hydration;
 import com.catastrophic.item.MedicalItem;
+import com.catastrophic.item.Nutrition;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Holder;
 import net.minecraft.server.level.ServerPlayer;
@@ -49,6 +50,7 @@ public final class Contagion {
         boolean drink = stack.getUseAnimation() == UseAnim.DRINK;
         if (!drink && !stack.isEdible() || stack.getItem() instanceof MedicalItem) return; // What a medicine does is up to its treatment.
         state.drink(Hydration.of(stack));
+        Nutrition.of(stack).forEach(state::feed);
         Item item = stack.getItem();
         if (item == Items.CHICKEN) perhaps(player, state, Illness.SALMONELLA, 0.22F);
         else if (item == Items.ROTTEN_FLESH) perhaps(player, state, Illness.SALMONELLA, 0.15F);

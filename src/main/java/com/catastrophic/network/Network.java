@@ -15,6 +15,7 @@ import com.catastrophic.health.HealthState;
 import com.catastrophic.health.MedicalRecord;
 import com.catastrophic.health.Minigame;
 import com.catastrophic.health.Treatment;
+import com.catastrophic.item.Improvised;
 import com.catastrophic.item.MedicalItem;
 import com.catastrophic.item.ModItems;
 import com.catastrophic.item.MonitorSlot;
@@ -39,6 +40,7 @@ import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundEvent;
+import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.util.Mth;
 import net.minecraft.world.entity.player.Inventory;
@@ -55,7 +57,7 @@ import net.minecraftforge.network.simple.SimpleChannel;
 import net.minecraftforge.server.ServerLifecycleHooks;
 
 public final class Network {
-    private static final String PROTOCOL = "8";
+    private static final String PROTOCOL = "9";
     private static final double REACH = 5;
     private static final SimpleChannel CHANNEL = NetworkRegistry.newSimpleChannel(
             new ResourceLocation(Catastrophic.MOD_ID, "main"), () -> PROTOCOL, PROTOCOL::equals, PROTOCOL::equals);
@@ -88,7 +90,7 @@ public final class Network {
     public enum Work { DONE, LEFT, RUINED }
 
     /** Something everyone nearby should see, drawn by the client's Vfx. */
-    public enum Effect { BLOOD, SPURT, BONE, HEAD, SHOCK, VOMIT, COUGH, COMPRESSION, HEARTBEAT, STROKE, ARTERY, EYE, WATER, LAPSE }
+    public enum Effect { BLOOD, SPURT, BONE, HEAD, SHOCK, VOMIT, COUGH, COMPRESSION, HEARTBEAT, STROKE, ARTERY, EYE, WATER, LAPSE, NOD }
 
     /** Server to client. */
     private record ShowEffect(int entityId, Effect effect, BodyPart part) {}
@@ -462,13 +464,21 @@ public final class Network {
         if (!Float.isFinite(quality) || !Float.isFinite(dose)) return false;
         HealthState state = HealthCapability.get(patient);
         if (!able(medic, patient) || !treatment.examination() && !treatment.usable(state, part) || !has(medic, treatment)) return false;
+        float material = 1, dirt = 0;
         if (!treatment.byHand()) {
             ItemStack stack = find(medic.getInventory(), treatment);
-            if (treatment.dressing()) dose = MedicalItem.quality(stack);
+            boolean makeshift = Improvised.standsIn(stack, treatment);
+            if (makeshift) material = Improvised.quality(medic, stack, treatment);
+            if (treatment.dressing()) {
+                dose = makeshift ? material : MedicalItem.quality(stack);
+                material = 1; // Said by the dose.
+            }
+            if (makeshift) dirt = Improvised.dirt(stack, treatment);
             // A vial is as long as the fluid in it: ten marks to the millilitre.
             if (treatment.measured()) dose = Math.min(dose, MedicalItem.millilitres(stack));
             if (!medic.getAbilities().instabuild) {
-                if (treatment.measured()) {
+                if (makeshift) Improvised.spend(medic, stack, treatment);
+                else if (treatment.measured()) {
                     stack.hurtAndBreak(Mth.ceil(dose * 10), medic, user -> {});
                     syringe(medic).hurtAndBreak(1, medic, user -> {});
                 }
@@ -477,7 +487,8 @@ public final class Network {
             }
         }
         if (work != Work.DONE) treatment.abandon(state, part, work == Work.RUINED, medic.getRandom());
-        else treatment.apply(state, part, Mth.clamp(quality, 0, 1), Mth.clamp(dose, 0, treatment.measured() ? Treatment.SYRINGE : 1), medic.getRandom());
+        else treatment.apply(state, part, Mth.clamp(quality, 0, 1), Mth.clamp(dose, 0, treatment.measured() ? Treatment.SYRINGE : 1), material, medic.getRandom());
+        state.limb(part).dirt = Math.min(100, state.limb(part).dirt + dirt);
         Records.treatment(medic, patient, part, treatment, quality, dose, work);
         SoundEvent sound = sound(treatment);
         if (sound != null) patient.level().playSound(null, patient.blockPosition(), sound, SoundSource.PLAYERS, 0.7F, 1);
@@ -492,19 +503,20 @@ public final class Network {
     private static SoundEvent sound(Treatment treatment) {
         return switch (treatment) {
             case RIPPED_DRESSING, STERILE_DRESSING, TOURNIQUET, BRUISE_KIT, BURN_GEL, SPLINT, REMOVE_SPLINT, REMOVE_TOURNIQUET, EMERGENCY_BLANKET,
-                    PROSTHESIS -> ModSounds.WRAP.get();
+                    PROSTHESIS, YARROW_POULTICE, COMFREY_POULTICE -> ModSounds.WRAP.get();
             case AMOXICILLIN, DOXYCYCLINE, CIPROFLOXACIN, IBUPROFEN, PARACETAMOL, ANTIHISTAMINE, CAFFEINE, CHARCOAL, CODEINE, ASPIRIN, MELATONIN, AMPHETAMINE,
                     OSELTAMIVIR, ALBENDAZOLE, QUININE, PSILOCYBIN, LYSERGIDE, MESCALINE, SALVINORIN, IBOGAINE, DRAGONFLY, YOPO,
-                    NAPROXEN, GABAPENTIN, SUMATRIPTAN, ONDANSETRON, NITROGLYCERIN, MODAFINIL -> ModSounds.PILLS.get();
+                    NAPROXEN, GABAPENTIN, SUMATRIPTAN, ONDANSETRON, NITROGLYCERIN, MODAFINIL, GLUCOSE, SUPPLEMENTS -> ModSounds.PILLS.get();
             case SALBUTAMOL -> ModSounds.INHALER.get();
             case NITROUS_OXIDE, DIMETHYLTRYPTAMINE -> ModSounds.GAS.get();
-            case LIDOCAINE_PATCH -> ModSounds.PATCH.get();
-            case REHYDRATION_SALTS, AYAHUASCA -> ModSounds.SWALLOW.get();
+            case LIDOCAINE_PATCH, CALENDULA_SALVE -> ModSounds.PATCH.get();
+            case REHYDRATION_SALTS, AYAHUASCA, CHAMOMILE_TEA, MEADOWSWEET_TEA, THYME_SYRUP -> ModSounds.SWALLOW.get();
             case HEMOSTATIC_POWDER -> ModSounds.POWDER.get();
             case ICE_PACK -> ModSounds.ICE_CRUNCH.get();
             case ANTISEPTIC -> ModSounds.POUR.get();
             case AIRWAY_TUBE -> ModSounds.LUNG_STRAIN.get();
             case EYE_WASH -> ModSounds.DRIP.get();
+            case CAUTERY -> SoundEvents.FIRE_EXTINGUISH;
             case EXAMINE, CULTURE_KIT -> ModSounds.CLICK.get();
             case SUTURE -> ModSounds.CLAMP.get();
             case HEART_LUNG_MACHINE -> ModSounds.PUMP_START.get();
@@ -521,7 +533,7 @@ public final class Network {
         return ItemStack.EMPTY;
     }
 
-    /** What the medic carries for this treatment: what is in the hand, else the best dressing or the fullest vial. */
+    /** What the medic carries for this treatment: what is in the hand, else the best dressing or the fullest vial, else something that will do. */
     public static ItemStack find(Inventory inventory, Treatment treatment) {
         ItemStack best = inventory.getSelected();
         if (best.getItem() instanceof MedicalItem item && item.treatment == treatment) return best;
@@ -531,6 +543,6 @@ public final class Network {
             if (stack.getItem() instanceof MedicalItem item && item.treatment == treatment && (best.isEmpty()
                     || (treatment.dressing() ? MedicalItem.quality(stack) > MedicalItem.quality(best) : stack.getDamageValue() < best.getDamageValue()))) best = stack;
         }
-        return best;
+        return best.isEmpty() ? Improvised.find(inventory.player, treatment) : best;
     }
 }

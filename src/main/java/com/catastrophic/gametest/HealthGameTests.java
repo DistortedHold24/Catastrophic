@@ -5,6 +5,7 @@ import com.catastrophic.Config;
 import com.catastrophic.Catastrophic;
 import com.catastrophic.crisis.Crisis;
 import com.catastrophic.health.BodyPart;
+import com.catastrophic.health.Climate;
 import com.catastrophic.health.Condition;
 import com.catastrophic.health.DeathCause;
 import com.catastrophic.health.Dosage;
@@ -20,15 +21,18 @@ import com.catastrophic.health.Lobe;
 import com.catastrophic.health.MedicalEvent;
 import com.catastrophic.health.MedicalRecord;
 import com.catastrophic.health.Minigame;
+import com.catastrophic.health.Nutrient;
 import com.catastrophic.health.Organ;
 import com.catastrophic.health.Physiology;
 import com.catastrophic.health.Response;
 import com.catastrophic.health.Trauma;
 import com.catastrophic.health.Treatment;
 import com.catastrophic.health.Strain;
+import com.catastrophic.item.Improvised;
 import com.catastrophic.item.MedicalItem;
 import com.catastrophic.item.MedicalManualItem;
 import com.catastrophic.item.ModItems;
+import com.catastrophic.item.Nutrition;
 import com.catastrophic.item.MonitorSlot;
 import com.catastrophic.network.Network;
 import com.catastrophic.procedure.DiagnoseProcedure;
@@ -81,11 +85,13 @@ import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.inventory.AbstractContainerMenu;
 import net.minecraft.world.inventory.TransientCraftingContainer;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.Item;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.item.crafting.Recipe;
 import net.minecraft.world.item.crafting.RecipeType;
 import net.minecraft.world.item.crafting.ShapedRecipe;
 import net.minecraft.world.level.GameType;
+import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.phys.Vec3;
 import net.minecraftforge.common.MinecraftForge;
@@ -550,7 +556,7 @@ public final class HealthGameTests {
         helper.getLevel().getServer().getCommands().performPrefixedCommand(source, "catastrophic reset manual @s");
         check(Manual.experience(player) == 0, "The command changed nothing");
         for (Treatment treatment : Treatment.ALL) {
-            boolean product = !treatment.byHand() && java.util.EnumSet.of(Minigame.NONE, Minigame.WRAP, Minigame.INJECT, Minigame.TRANSFUSE).contains(treatment.minigame);
+            boolean product = treatment.hasItem() && java.util.EnumSet.of(Minigame.NONE, Minigame.WRAP, Minigame.INJECT, Minigame.TRANSFUSE).contains(treatment.minigame);
             check(MedicalManualItem.MEDICINES.contains(treatment) == (product && !treatment.opiate() && !treatment.psychedelic()), treatment + " is on the wrong side of the manual");
         }
         for (Minigame game : Minigame.values()) check(game == Minigame.NONE || MedicalManualItem.PROCEDURES.contains(game), game + " is missing in the manual");
@@ -1344,14 +1350,13 @@ public final class HealthGameTests {
                 HealthState s = new HealthState();
                 if (episode == Episode.FADING) s.unconscious = true;
                 s.begin(episode);
-                Physiology.Surroundings around = new Physiology.Surroundings(true, 0, fight || episode != Episode.LOW_SUGAR ? 1 : 0, false, 0,
-                        false, 0, false);
+                Physiology.Surroundings around = REST;
                 if (episode == Episode.DROWNING) around = UNDER_WATER;
                 RandomSource random = RandomSource.create(4);
                 for (int i = 0; i < 240 && s.ended == null; i++) {
                     if (fight) Episode.respond(s, 1, true);
                     if (episode == Episode.FADING) s.consciousness = 0;
-                    // Food alone decides this one.
+                    if (fight && episode == Episode.LOW_SUGAR && i == 10) s.feed(Nutrient.SUGAR, 12); // Food alone decides this one.
                     Physiology.step(s, around, random);
                     if (episode == Episode.FADING && i > 60) break;
                 }
@@ -1527,8 +1532,8 @@ public final class HealthGameTests {
             need(lang, "condition.catastrophic.", condition, ".desc");
         }
         for (Treatment treatment : Treatment.ALL) {
-            need(lang, treatment.byHand() ? "treatment.catastrophic." : "item.catastrophic.", treatment, "");
-            if (!treatment.byHand()) need(lang, "item.catastrophic.", treatment, ".desc");
+            need(lang, treatment.hasItem() ? "item.catastrophic." : "treatment.catastrophic.", treatment, "");
+            if (treatment.hasItem()) need(lang, "item.catastrophic.", treatment, ".desc");
         }
         need(lang, "item.catastrophic.vital_monitor", "");
         need(lang, "item.catastrophic.vital_monitor", ".desc");
@@ -1537,6 +1542,7 @@ public final class HealthGameTests {
         for (Lobe lobe : Lobe.ALL) for (String suffix : new String[] {"", ".desc"}) need(lang, "lobe.catastrophic.", lobe, suffix);
         for (ResourceLocation sound : ForgeRegistries.SOUND_EVENTS.getKeys()) if (sound.getNamespace().equals(Catastrophic.MOD_ID)) need(lang, "subtitles.catastrophic." + sound.getPath(), "");
         for (MedicalEvent event : MedicalEvent.values()) {
+            if (event == MedicalEvent.NODDED_OFF) continue; // Only felt.
             need(lang, "event.catastrophic.", event, "");
             if (event != MedicalEvent.HEAD_STRUCK && event != MedicalEvent.MALPRACTICE) need(lang, "record.catastrophic.event.", event, "");
         }
@@ -1610,7 +1616,7 @@ public final class HealthGameTests {
     public static void tabletsNeedNoPanel(GameTestHelper helper) {
         ServerPlayer player = player(helper);
         for (Treatment treatment : Treatment.ALL) {
-            if (treatment.byHand()) continue;
+            if (!treatment.hasItem()) continue;
             HealthCapability.get(player).load(new HealthState().save());
             HealthCapability.get(player).hydration = 40;
             player.getInventory().clearContent();
@@ -1637,12 +1643,201 @@ public final class HealthGameTests {
         helper.succeed();
     }
 
+    /** Sticks hold a leg if something ties them, a strap wants a stick, a wet torch burns nothing, and the real thing always comes first. */
+    @GameTest(template = EMPTY)
+    public static void whatIsAtHandWillDo(GameTestHelper helper) {
+        ServerPlayer player = player(helper);
+        HealthState s = HealthCapability.get(player);
+        BodyPart shin = BodyPart.LEFT_SHIN;
+        s.limb(shin).fracture = 60;
+        s.limb(shin).bleed = 0.4F;
+        s.limb(shin).skin = 60;
+        check(!Network.has(player, Treatment.SPLINT), "A splint out of nothing");
+        ItemStack sticks = new ItemStack(Items.STICK, 4), string = new ItemStack(Items.STRING, 4);
+        player.getInventory().setItem(3, sticks);
+        float loose = Improvised.quality(player, sticks, Treatment.SPLINT);
+        player.getInventory().setItem(4, string);
+        float tied = Improvised.quality(player, sticks, Treatment.SPLINT);
+        check(loose > 0 && tied > loose * 1.5F && tied < 0.8F, "Sticks are worth " + loose + " loose and " + tied + " tied");
+        check(Network.find(player.getInventory(), Treatment.SPLINT) == sticks && Network.treat(player, player, shin, Treatment.SPLINT, 1, 1, Network.Work.DONE), "Refused the sticks");
+        check(s.limb(shin).splint && Math.abs(s.limb(shin).fit - tied) < 0.01F && sticks.getCount() == 3 && string.getCount() == 3, "Fits " + s.limb(shin).fit + ", left " + sticks + string);
+        check(Network.treat(player, player, shin, Treatment.TOURNIQUET, 1, 1, Network.Work.DONE) && s.limb(shin).tourniquet && string.getCount() == 2 && sticks.getCount() == 2, "String and a stick hold no blood");
+
+        player.getInventory().setItem(5, new ItemStack(Items.WHITE_WOOL));
+        float dirt = s.limb(shin).dirt;
+        check(Network.treat(player, player, shin, Treatment.RIPPED_DRESSING, 1, 1, Network.Work.DONE) && s.limb(shin).dressing > 0.2F && s.limb(shin).dressing < 0.5F && s.limb(shin).dirt > dirt, "Wool dresses to " + s.limb(shin).dressing);
+        ItemStack real = new ItemStack(ModItems.BY_TREATMENT.get(Treatment.SPLINT).get());
+        player.getInventory().setItem(9, real);
+        check(Network.find(player.getInventory(), Treatment.SPLINT) == real, "Sticks before a splint");
+
+        player.getInventory().setItem(6, new ItemStack(Items.HONEY_BOTTLE));
+        check(Network.treat(player, player, shin, Treatment.ANTISEPTIC, 1, 1, Network.Work.DONE) && s.limb(shin).antiseptic > 200 && s.limb(shin).antiseptic < 400 && player.getInventory().countItem(Items.GLASS_BOTTLE) == 1, "Honey keeps it clean for " + s.limb(shin).antiseptic);
+        ItemStack torch = new ItemStack(Items.TORCH);
+        player.getInventory().setItem(7, torch);
+        s.limb(shin).bleed = 0.4F;
+        check(Network.treat(player, player, shin, Treatment.CAUTERY, 1, 1, Network.Work.DONE) && s.limb(shin).bleed < 0.25F && s.limb(shin).burn > 15 && torch.isEmpty(), "Burned shut to " + s.limb(shin).bleed);
+        ItemStack shears = new ItemStack(Items.SHEARS), worn = new ItemStack(Items.SHEARS);
+        worn.setDamageValue(worn.getMaxDamage() - 1);
+        check(Improvised.quality(player, worn, Treatment.FORCEPS) < Improvised.quality(player, shears, Treatment.FORCEPS) * 0.6F, "Worn shears are as good as new ones");
+        check(Improvised.quality(player, new ItemStack(ModItems.PARTS.get("needle").get()), Treatment.SUTURE) > 0, "Needle and string sew nothing");
+        player.getInventory().clearContent();
+        check(Improvised.quality(player, new ItemStack(ModItems.PARTS.get("needle").get()), Treatment.SUTURE) == 0, "A needle sews without thread");
+        for (Treatment treatment : Treatment.ALL) check(Improvised.quality(player, new ItemStack(Items.DIRT), treatment) == 0, "Dirt is a " + treatment);
+
+        s.load(new HealthState().save());
+        player.setShiftKeyDown(true);
+        check(Improvised.meant(player, player, new ItemStack(Items.SNOWBALL)) == null && Improvised.meant(player, player, new ItemStack(Items.STRING)) == null, "A healthy body wants treatment");
+        s.limb(shin).swelling = 40;
+        check(Improvised.meant(player, player, new ItemStack(Items.SNOWBALL)) == shin, "Nobody cools a swollen leg");
+        player.setShiftKeyDown(false);
+        check(Improvised.meant(player, player, new ItemStack(Items.SNOWBALL)) == null, "Snowballs cannot be thrown any more");
+        helper.succeed();
+    }
+
+    /** A herb grows on any soil and faster on a field, gives itself back, more of it in flower, and what is made of it differs from cup to cup. */
+    @GameTest(template = EMPTY)
+    public static void herbsGrowBack(GameTestHelper helper) {
+        var level = helper.getLevel();
+        BlockPos at = helper.absolutePos(new BlockPos(1, 2, 1));
+        ModItems.HERBS.forEach((name, herb) -> {
+            Block plant = com.catastrophic.world.ModPlants.HERBS.get(name).get();
+            for (Block soil : new Block[] {Blocks.GRASS_BLOCK, Blocks.FARMLAND}) {
+                level.setBlock(at.below(), soil.defaultBlockState(), 2);
+                level.setBlock(at, Blocks.AIR.defaultBlockState(), 2);
+                ServerPlayer gardener = player(helper);
+                ItemStack sprig = new ItemStack(herb.get());
+                gardener.setItemInHand(net.minecraft.world.InteractionHand.MAIN_HAND, sprig);
+                sprig.useOn(new net.minecraft.world.item.context.UseOnContext(gardener, net.minecraft.world.InteractionHand.MAIN_HAND,
+                        new net.minecraft.world.phys.BlockHitResult(at.below().getCenter().add(0, 0.5, 0), net.minecraft.core.Direction.UP, at.below(), false)));
+                check(level.getBlockState(at).is(plant), name + " cannot be planted on " + soil);
+            }
+            int young = 0, ripe = 0;
+            for (int stage = 0; stage < 3; stage++) {
+                check(((net.minecraft.world.level.block.BonemealableBlock) plant).isValidBonemealTarget(level, at, level.getBlockState(at), false), name + " stops at " + stage);
+                for (ItemStack each : Block.getDrops(level.getBlockState(at), level, at, null)) young += each.getCount();
+                ((net.minecraft.world.level.block.BonemealableBlock) plant).performBonemeal(level, level.random, at, level.getBlockState(at));
+            }
+            for (int i = 0; i < 20; i++) for (ItemStack each : Block.getDrops(level.getBlockState(at), level, at, null)) ripe += each.is(herb.get()) ? each.getCount() : 0;
+            check(young == 3 && ripe >= 40 && ripe <= 60, name + " gives " + young + " in three stages and " + ripe + " in twenty harvests");
+            level.setBlock(at, Blocks.AIR.defaultBlockState(), 2);
+        });
+        level.setBlock(at.below(), Blocks.AIR.defaultBlockState(), 2);
+        float least = 99, most = 0;
+        RandomSource random = RandomSource.create(1);
+        for (int i = 0; i < 40; i++) {
+            HealthState s = new HealthState();
+            s.limb(BodyPart.LEFT_SHIN).bleed = 1;
+            Treatment.YARROW_POULTICE.apply(s, BodyPart.LEFT_SHIN, 1, 1, random);
+            least = Math.min(least, s.limb(BodyPart.LEFT_SHIN).bleed);
+            most = Math.max(most, s.limb(BodyPart.LEFT_SHIN).bleed);
+        }
+        check(least > 0.35F && most > least + 0.2F && most < 0.85F, "Yarrow leaves between " + least + " and " + most);
+        ItemStack mortar = new ItemStack(ModItems.PARTS.get("mortar_and_pestle").get());
+        check(mortar.getCraftingRemainingItem().getDamageValue() == 1, "The mortar is gone");
+        mortar.setDamageValue(mortar.getMaxDamage() - 1);
+        check(mortar.getCraftingRemainingItem().isEmpty(), "The mortar never breaks");
+        helper.succeed();
+    }
+
+    /** The place for v1.5: whatever is registered for a creature is asked after the wound, and only for that creature. */
+    @GameTest(template = EMPTY)
+    public static void creaturesCanLeaveASignature(GameTestHelper helper) {
+        ServerPlayer player = player(helper);
+        int[] asked = new int[1];
+        var type = net.minecraft.world.entity.EntityType.SILVERFISH;
+        com.catastrophic.server.Signatures.set(type, (body, part, amount, random) -> asked[0]++);
+        try {
+            for (var each : List.of(type, net.minecraft.world.entity.EntityType.ENDERMITE)) {
+                var creature = (net.minecraft.world.entity.LivingEntity) each.create(helper.getLevel());
+                player.invulnerableTime = 0;
+                player.hurt(helper.getLevel().damageSources().mobAttack(creature), 2);
+            }
+        } finally {
+            com.catastrophic.server.Signatures.set(type, null);
+        }
+        check(asked[0] == 1, "Asked " + asked[0] + " times");
+        helper.succeed();
+    }
+
     /** The year is warmest in midsummer, coldest in midwinter, and has no jump at its end. */
     @GameTest(template = EMPTY)
     public static void theYearHasSeasons(GameTestHelper helper) {
-        check(Math.abs(Seasons.warmth(0.375F, false) - 7) < 0.1F && Math.abs(Seasons.warmth(0.875F, false) + 15) < 0.1F, "Summer or winter is wrong");
+        check(Math.abs(Seasons.warmth(0.375F, false) - 6) < 0.1F && Math.abs(Seasons.warmth(0.875F, false) + 10) < 0.1F, "Summer or winter is wrong");
         check(Seasons.warmth(0.5F, true) > 2 && Seasons.warmth(0, true) < -1, "The dry season is not the warm one");
         for (boolean tropical : new boolean[] {false, true}) check(Math.abs(Seasons.warmth(0, tropical) - Seasons.warmth(1, tropical)) < 0.01F, "New year jumps");
+        helper.succeed();
+    }
+
+    /** Everything that burns warms, only torches do not. */
+    @GameTest(template = EMPTY)
+    public static void whatBurnsWarms(GameTestHelper helper) {
+        var lit = net.minecraft.world.level.block.state.properties.BlockStateProperties.LIT;
+        for (Block block : new Block[] {Blocks.FURNACE, Blocks.SMOKER, Blocks.BLAST_FURNACE, Blocks.CAMPFIRE, Blocks.SOUL_CAMPFIRE, Blocks.CANDLE, Blocks.REDSTONE_LAMP}) {
+            check(Climate.warmthOf(block.defaultBlockState().setValue(lit, true)) > 0, block + " burns and does not warm");
+            check(Climate.warmthOf(block.defaultBlockState().setValue(lit, false)) == 0, block + " warms without burning");
+        }
+        for (Block block : new Block[] {Blocks.FIRE, Blocks.SOUL_FIRE, Blocks.LAVA, Blocks.LAVA_CAULDRON, Blocks.MAGMA_BLOCK, Blocks.BREWING_STAND, Blocks.LANTERN})
+            check(Climate.warmthOf(block.defaultBlockState()) > 0, block + " does not warm");
+        for (Block block : new Block[] {Blocks.TORCH, Blocks.WALL_TORCH, Blocks.SOUL_TORCH, Blocks.SOUL_WALL_TORCH, Blocks.REDSTONE_TORCH, Blocks.REDSTONE_WALL_TORCH, Blocks.GLOWSTONE, Blocks.STONE})
+            check(Climate.warmthOf(block.defaultBlockState()) == 0, block + " warms");
+        helper.succeed();
+    }
+
+    /** A few days on bread alone show, a mixed table does not, and a fight on an empty stomach ends with shaking hands. */
+    @GameTest(template = EMPTY)
+    public static void foodIsMoreThanAFullStomach(GameTestHelper helper) {
+        var level = helper.getLevel();
+        Item[][] tables = {{Items.BREAD}, {Items.COOKED_BEEF}, {Items.BREAD, Items.COOKED_BEEF, Items.APPLE}};
+        for (int table = 0; table < tables.length; table++) {
+            HealthState s = new HealthState();
+            for (int i = 0; i < 8 * 2400; i++) { // Eight days, a meal every five minutes.
+                s.hydration = s.energy = 100;
+                s.awake = 0;
+                if (i % 600 == 0) Nutrition.of(new ItemStack(tables[table][i / 600 % tables[table].length])).forEach(s::feed);
+                Physiology.step(s, new Physiology.Surroundings(true, 0.2F, 0.9F, false, 0), null);
+            }
+            boolean scurvy = Condition.SCURVY.severity(s) > 0, wasting = Condition.WASTING.severity(s) > 0;
+            LOGGER.info("Eight days at table {} leave {}", table, Arrays.stream(Nutrient.ALL).map(each -> each + " " + s.nutrient(each)).toList());
+            check(scurvy == (table < 2) && wasting == (table == 0), "Table " + table + " gives scurvy=" + scurvy + " wasting=" + wasting);
+            check(!s.isDead() && !s.unconscious, "Food alone killed at table " + table);
+            HealthState copy = new HealthState();
+            copy.load(s.save());
+            for (Nutrient each : Nutrient.ALL) check(copy.nutrient(each) == s.nutrient(each), each + " was not saved");
+        }
+        HealthState s = new HealthState(), old = new HealthState();
+        for (int i = 0; i < 12 * 120; i++) Physiology.step(s, new Physiology.Surroundings(true, 1, 0.1F, false, 0), null);
+        check(Condition.LOW_SUGAR.severity(s) > 0 && s.tremor() > new HealthState().tremor(), "A long fight leaves sugar at " + s.nutrient(Nutrient.SUGAR));
+        var tag = s.save();
+        tag.remove("nutrients");
+        old.load(tag);
+        check(old.nutrient(Nutrient.IRON) == 75, "An older body wakes up starved");
+        for (Item item : ForgeRegistries.ITEMS) {
+            ItemStack stack = new ItemStack(item);
+            if (stack.isEdible() && !(item instanceof MedicalItem)) check(!Nutrition.of(stack).isEmpty(), item + " feeds nothing");
+        }
+        helper.succeed();
+    }
+
+    /** Whoever does not sleep closes the eyes for a moment, again and again, and stays on their feet. */
+    @GameTest(template = EMPTY)
+    public static void nobodyFaintsFromTiredness(GameTestHelper helper) {
+        for (float days : new float[] {4, 6, 8}) {
+            HealthState s = new HealthState();
+            RandomSource random = RandomSource.create(3);
+            int nods = 0;
+            for (int i = 0; i < 10 * 120; i++) {
+                s.awake = days * HealthState.DAY;
+                s.hydration = 100;
+                s.episode = null;
+                s.brain.seizure = 0;
+                Physiology.step(s, REST, random);
+                if (s.events.contains(MedicalEvent.NODDED_OFF)) nods++;
+                check(!s.events.contains(MedicalEvent.FAINTED) && !s.unconscious, "Faints after " + days + " days without sleep");
+                s.events.clear();
+            }
+            LOGGER.info("{} days without sleep close the eyes {} times in ten minutes", days, nods);
+            check(nods > 0 && nods < 60, days + " days without sleep close the eyes " + nods + " times");
+        }
         helper.succeed();
     }
 
@@ -1997,7 +2192,7 @@ public final class HealthGameTests {
             }
         });
         for (Treatment treatment : Treatment.ALL) {
-            if (treatment.byHand() || treatment.opiate() || treatment.psychedelic() || MedicalManualItem.MEDICINES.contains(treatment)) continue;
+            if (!treatment.hasItem() || treatment.opiate() || treatment.psychedelic() || MedicalManualItem.MEDICINES.contains(treatment)) continue;
             check(MedicalManualItem.EQUIPMENT.contains(treatment.name().toLowerCase(Locale.ROOT)), treatment + " is not in the manual");
         }
         helper.succeed();
@@ -2126,11 +2321,11 @@ public final class HealthGameTests {
         helper.succeed();
     }
 
-    /** Naked in the snow is a matter of minutes, leather makes it bearable, and a mild night kills nobody. */
+    /** Naked in the snow is a matter of time, leather makes it bearable, and a night in winter is cold but kills nobody. */
     @GameTest(template = EMPTY)
     public static void coldIsQuick(GameTestHelper helper) {
-        // Air of a snowy plain at noon and at midnight, of a forest at midnight, of a desert at noon.
-        float[] air = {-3, -11, 6.5F, 40};
+        // Air of a snowy plain at noon and at midnight, of plains at midnight in winter, of a desert at noon.
+        float[] air = {-3, -11, -1, 40};
         for (float each : air) for (float kept : new float[] {0, 0.68F}) {
             HealthState s = new HealthState();
             float three = 0, lowest = 37;
@@ -2144,9 +2339,9 @@ public final class HealthGameTests {
                 lowest = Math.min(lowest, s.temperature);
             }
             LOGGER.info("Air of {} with {} kept: {} after three minutes, {} at the lowest, {} after {}", each, kept, three, lowest, s.temperature, minutes);
-            if (each == -3) check(kept > 0 ? three > 36 : three < 35.5F && lowest > 31, "A snowy plain by day leaves " + three + ", then " + lowest);
-            if (each == -11) check(kept > 0 ? lowest > 34 : lowest < 31, "A snowy plain at night leaves " + lowest);
-            if (each == 6.5F) check(lowest > 35.5F, "A forest at night leaves " + lowest);
+            if (each == -3) check(kept > 0 ? three > 36.4F : three > 35.5F && lowest < 35.8F && lowest > 33, "A snowy plain by day leaves " + three + ", then " + lowest);
+            if (each == -11) check(kept > 0 ? lowest > 35.5F : three > 34.5F && lowest < 33.5F, "A snowy plain at night leaves " + lowest);
+            if (each == -1) check(kept > 0 ? lowest > 36.3F : lowest > 34.8F, "A winter night on the plains leaves " + lowest);
             if (each == 40) check(three > 37.3F && s.temperature < 40, "A desert leaves " + s.temperature);
         }
         helper.succeed();

@@ -1,0 +1,27 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "MM ",
+    "T S",
+    "B B"
+  ],
+  "key": {
+    "M": {
+      "item": "catastrophic:meadowsweet"
+    },
+    "T": {
+      "item": "catastrophic:tea_bag"
+    },
+    "S": {
+      "item": "minecraft:sugar"
+    },
+    "B": {
+      "item": "minecraft:glass_bottle"
+    }
+  },
+  "result": {
+    "item": "catastrophic:meadowsweet_tea",
+    "count": 2
+  }
+}

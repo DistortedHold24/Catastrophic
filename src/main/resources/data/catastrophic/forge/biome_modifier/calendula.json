@@ -1,0 +1,6 @@
+{
+  "type": "forge:add_features",
+  "biomes": "#catastrophic:has_calendula",
+  "features": "catastrophic:calendula",
+  "step": "vegetal_decoration"
+}
