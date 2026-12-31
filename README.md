@@ -136,10 +136,6 @@ Needs JDK 17.
 | `./gradlew runClient` | Starts the game with the mod |
 | `./gradlew runGameTestServer` | Runs the tests |
 | `./gradlew runClient -Pshowcase` | Opens every screen, saves screenshots to `run/showcase/screenshots`, quits |
-| `python tools/gen_assets.py` | Regenerates textures, models, recipes, tags and sounds |
-
-The simulation is in `health/` and knows nothing about the game around it. To add a treatment, add a constant to
-`Treatment`, then a texture and recipe in `tools/gen_assets.py` and text in `en_us.json`; the item registers itself.
 
 ## License
 
