@@ -1,0 +1,62 @@
+name: Crash
+description: The game or the server closes or does not start
+title: "[Crash] "
+labels: ["bug", "crash"]
+body:
+  - type: markdown
+    attributes:
+      value: A crash can hardly be solved without its report. Everything you write here is public.
+  - type: textarea
+    id: when
+    attributes:
+      label: What were you doing when it crashed?
+    validations:
+      required: true
+  - type: textarea
+    id: report
+    attributes:
+      label: Crash report or log
+      description: Drag in the newest file from crash-reports, or logs/latest.log if there is none. Remove names or addresses you do not want to share.
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Catastrophic version
+      placeholder: "1.4"
+    validations:
+      required: true
+  - type: input
+    id: forge
+    attributes:
+      label: Forge and Lodestone version
+      placeholder: Forge 47.4.32, Lodestone 1.20.1-1.6.4
+    validations:
+      required: true
+  - type: dropdown
+    id: again
+    attributes:
+      label: Does it happen again?
+      options:
+        - Every time
+        - Sometimes
+        - Only once so far
+    validations:
+      required: true
+  - type: dropdown
+    id: alone
+    attributes:
+      label: Does it also crash with only Catastrophic and Lodestone?
+      options:
+        - "Yes"
+        - "No"
+        - I have not tried
+    validations:
+      required: true
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: Before you send it
+      options:
+        - label: I searched the existing issues and did not find this one
+          required: true

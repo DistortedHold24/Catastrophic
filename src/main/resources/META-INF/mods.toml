@@ -1,13 +1,13 @@
 modLoader="javafml"
 loaderVersion="${loader_version_range}"
 license="${mod_license}"
-issueTrackerURL="https://github.com/DistortedHold24/Catastrophic-Issues/issues"
+issueTrackerURL="https://github.com/DistortedHold24/Catastrophic/issues"
 
 [[mods]]
 modId="${mod_id}"
 version="${mod_version}"
 displayName="${mod_name}"
-displayURL="https://github.com/DistortedHold24/Catastrophic-Issues"
+displayURL="https://github.com/DistortedHold24/Catastrophic"
 authors="${mod_authors}"
 credits="Inspired by Casualties: Unknown by Orsoniks. All code, text, art and sound here are original."
 description='''${mod_description}'''
